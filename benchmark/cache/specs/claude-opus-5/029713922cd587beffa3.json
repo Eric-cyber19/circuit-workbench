@@ -1,0 +1,49 @@
+{
+ "spec": {
+  "description": "For a series RLC with the output taken across R, the peak occurs at f0 = 1/(2*pi*sqrt(L*C)) and the gain there is exactly unity (0 dB) because the reactances cancel and all of Vin appears across R. Your target f0 = 1.6 kHz with R = 1 k requires sqrt(L/C) ~ 1 k (Q = (1/R)*sqrt(L/C) = 1), i.e. L ~ 100 mH with C ~ 0.1 uF, which gives f0 = 1/(2*pi*sqrt(0.1*1e-7)) = 1592 Hz. With Q = 1 the response at 100 Hz is |H| = R/|1/(wC) - wL| = 1000/15852 = 0.063, about -24 dB, which satisfies the >= 20 dB rejection requirement; a much lower Q (broad response) would only give a few dB of rejection there.",
+  "analyses": {
+   "op": false,
+   "ac": {
+    "start": 10,
+    "stop": 100000,
+    "points_per_decade": 50
+   }
+  },
+  "assertions": [
+   {
+    "type": "peak_freq",
+    "description": "Band-pass center frequency is near 1.6 kHz",
+    "node": "out",
+    "input": "in",
+    "expected": 1592,
+    "tol_pct": 10
+   },
+   {
+    "type": "ac_gain_db",
+    "description": "Unity gain (0 dB) at the 1.6 kHz center frequency",
+    "node": "out",
+    "input": "in",
+    "freq": 1592,
+    "expected": 0,
+    "tol": 1
+   },
+   {
+    "type": "ac_gain_db",
+    "description": "At least 20 dB of rejection at 100 Hz",
+    "node": "out",
+    "input": "in",
+    "freq": 100,
+    "max": -20
+   },
+   {
+    "type": "ac_gain_db",
+    "description": "Roll-off on the high side too: attenuation at 25 kHz",
+    "node": "out",
+    "input": "in",
+    "freq": 25000,
+    "max": -20
+   }
+  ]
+ },
+ "cost_usd": 0.046009
+}

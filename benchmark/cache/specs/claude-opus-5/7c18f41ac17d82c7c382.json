@@ -1,0 +1,43 @@
+{
+ "spec": {
+  "description": "With the transistor saturated, V(c) is the saturation voltage (~0.1-0.2 V) and the red LED drops ~1.8-2.0 V, so the LED current is I = (5 V - V_LED - V_CE,sat)/R = (5 - 1.9 - 0.15)/220 ohm \u2248 13-14 mA, comfortably inside the 10-20 mA target. Base drive is I_B = (5 V - 0.7 V)/4.7k \u2248 0.9 mA, which gives forced beta \u2248 15 \u2014 plenty for a 2N3904 to saturate, so V(c) should sit below ~0.4 V. The checks are therefore: LED current between 10 and 20 mA, collector node in saturation, and a base-emitter voltage near 0.8 V proving the transistor is driven on.",
+  "analyses": {
+   "op": true
+  },
+  "assertions": [
+   {
+    "type": "dc_current",
+    "description": "LED current through the 220 ohm series resistor is in the 10-20 mA range",
+    "element": "RLED",
+    "expected": 0.014,
+    "min": 0.01,
+    "max": 0.02
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Transistor is saturated: collector node sits below ~0.4 V",
+    "node": "c",
+    "ref_node": "0",
+    "min": 0,
+    "max": 0.4
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Base-emitter junction is forward biased (~0.7-0.9 V), so the logic input is actually driving the transistor on",
+    "node": "b",
+    "ref_node": "0",
+    "expected": 0.8,
+    "tol": 0.15
+   },
+   {
+    "type": "dc_current",
+    "description": "Base drive current from the 5 V logic through RB is roughly 0.9 mA, enough to saturate the transistor",
+    "element": "RB",
+    "expected": 0.00091,
+    "min": 0.0004,
+    "max": 0.002
+   }
+  ]
+ },
+ "cost_usd": 0.044975
+}

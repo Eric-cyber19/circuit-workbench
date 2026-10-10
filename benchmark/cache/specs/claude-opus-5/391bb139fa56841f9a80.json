@@ -1,0 +1,36 @@
+{
+ "spec": {
+  "description": "Half-wave rectifier with reservoir cap: the capacitor charges to the input peak minus one diode drop, Vpk \\u2248 10 \\u2212 0.7 = 9.3 V. Between peaks the 1 k load discharges C for roughly one period, so ripple \\u0394V \\u2248 I/(f\\u00b7C) = (9.3 mA)/(60 Hz \\u00b7 100 \\u00b5F) \\u2248 1.55 V, which meets the \\\"under 2 V\\\" goal, and the average output is about 9.3 \\u2212 \\u0394V/2 \\u2248 8.5\\u20139 V. Note the diode must conduct from 'in' to 'out' (anode on the source side) for this to happen at all.",
+  "analyses": {
+   "op": false,
+   "tran": {
+    "step": 5e-05,
+    "stop": 0.5,
+    "start": 0.3
+   }
+  },
+  "assertions": [
+   {
+    "type": "tran_mean",
+    "description": "Average DC output is about 9 V",
+    "node": "out",
+    "expected": 8.7,
+    "tol": 1.0
+   },
+   {
+    "type": "tran_pkpk",
+    "description": "Ripple at the output is under 2 V peak-to-peak",
+    "node": "out",
+    "max": 2.0
+   },
+   {
+    "type": "tran_max",
+    "description": "Output peak reaches input peak minus one diode drop (~9.3 V)",
+    "node": "out",
+    "expected": 9.3,
+    "tol": 0.7
+   }
+  ]
+ },
+ "cost_usd": 0.031324
+}

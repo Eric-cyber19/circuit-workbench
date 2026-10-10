@@ -1,0 +1,44 @@
+{
+ "spec": {
+  "description": "Relaxation oscillator: the comparator's positive feedback divider R1/R2 (10k/10k) sets beta = 0.5, so the timing cap Ct charges through Rt between +/-0.5*Vsat, giving f = 1/(2*Rt*Ct*ln((1+beta)/(1-beta))) = 1/(2*Rt*Ct*ln3). With Rt = 10k and Ct = 100n: 2*10e3*100e-9*1.0986 = 2.197 ms, i.e. f = 455 Hz. The output is a square wave slamming between the rails, so it should sit within ~0.1 V of +12 V and -12 V, giving about 23.8 Vpk-pk. Note that the timing capacitor must connect the inverting input to ground for this to work.",
+  "analyses": {
+   "op": false,
+   "tran": {
+    "step": 5e-06,
+    "stop": 0.05,
+    "start": 0.01
+   }
+  },
+  "assertions": [
+   {
+    "type": "tran_frequency",
+    "description": "Output oscillates near 455 Hz as set by f = 1/(2*Rt*Ct*ln3)",
+    "node": "out",
+    "expected": 455,
+    "tol_pct": 10
+   },
+   {
+    "type": "tran_pkpk",
+    "description": "Square-wave output swings nearly rail-to-rail on +/-12 V supplies (~23.8 Vpk-pk)",
+    "node": "out",
+    "expected": 23.8,
+    "tol": 1.5
+   },
+   {
+    "type": "tran_max",
+    "description": "Positive output level reaches at least +11 V",
+    "node": "out",
+    "min": 11,
+    "max": 12.1
+   },
+   {
+    "type": "tran_min",
+    "description": "Negative output level reaches at least -11 V",
+    "node": "out",
+    "min": -12.1,
+    "max": -11
+   }
+  ]
+ },
+ "cost_usd": 0.030689
+}

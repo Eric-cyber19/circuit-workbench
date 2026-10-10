@@ -1,0 +1,44 @@
+{
+ "spec": {
+  "description": "For the classic op-amp relaxation oscillator the comparator trip ratio is beta = R2/(R1+R2) = 0.5, giving f = 1/(2*Rt*Ct*ln((1+beta)/(1-beta))) = 1/(2*Rt*Ct*ln 3). With Rt*Ct = 10k*100n = 1 ms, f = 1/(2*1e-3*1.0986) = 455 Hz. The output is a square wave that slams between the supply rails, so with the ideal-ish op-amp model it should reach about +11.9 V and -11.9 V, i.e. roughly 23.8 Vpp, and its mean should be near 0 V because the duty cycle is 50 %.",
+  "analyses": {
+   "op": false,
+   "tran": {
+    "step": 2e-06,
+    "stop": 0.04,
+    "start": 0.01
+   }
+  },
+  "assertions": [
+   {
+    "type": "tran_frequency",
+    "description": "Output oscillates at about 455 Hz (f = 1/(2*Rt*Ct*ln3))",
+    "node": "out",
+    "expected": 455,
+    "tol_pct": 10
+   },
+   {
+    "type": "tran_pkpk",
+    "description": "Square wave swings nearly rail-to-rail on +/-12 V supplies (~23.8 Vpp)",
+    "node": "out",
+    "min": 22.5,
+    "max": 24.2
+   },
+   {
+    "type": "tran_max",
+    "description": "Positive peak of the output reaches close to the +12 V rail",
+    "node": "out",
+    "min": 11.3,
+    "max": 12.1
+   },
+   {
+    "type": "tran_min",
+    "description": "Negative peak of the output reaches close to the -12 V rail",
+    "node": "out",
+    "min": -12.1,
+    "max": -11.3
+   }
+  ]
+ },
+ "cost_usd": 0.030069
+}

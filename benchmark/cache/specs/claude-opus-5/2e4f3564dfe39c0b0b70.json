@@ -1,0 +1,34 @@
+{
+ "spec": {
+  "description": "Intended divider: 9 V source at node in, R1 = 12 k from in to out, R2 = 6.8 k from out to ground. V(out) = 9 x 6.8k/(12k+6.8k) = 3.26 V, and the string current is 9 V / 18.8 k = 0.479 mA, comfortably under the 1 mA budget. Targets below come from the stated 9 V supply and the ~3.3 V goal, with ~8 % tolerance for resistor spread.",
+  "analyses": {
+   "op": true
+  },
+  "assertions": [
+   {
+    "type": "dc_voltage",
+    "description": "Supply node 'in' sits at the 9 V battery voltage",
+    "node": "in",
+    "ref_node": "0",
+    "expected": 9.0,
+    "tol": 0.3
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Divider output is about 3.3 V",
+    "node": "out",
+    "ref_node": "0",
+    "expected": 3.26,
+    "tol_pct": 8.0
+   },
+   {
+    "type": "dc_current",
+    "description": "Current drawn through the divider (R1) is about 0.48 mA and under 1 mA",
+    "element": "R1",
+    "min": 0.0003,
+    "max": 0.001
+   }
+  ]
+ },
+ "cost_usd": 0.021474
+}

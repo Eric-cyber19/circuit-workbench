@@ -1,0 +1,32 @@
+{
+ "spec": {
+  "description": "A two-resistor divider gives V(out) = 9 V x R2/(R1+R2), so for 3.3 V we need R2/(R1+R2) = 0.367 (e.g. R1 = 11.4 k with R2 = 6.6 k, or any pair in that ratio). The supply current is 9 V/(R1+R2), which must stay under 1 mA, so R1+R2 must be at least 9 kohm; the values used give roughly 0.5 mA, comfortably inside the budget. I check the output node voltage against 3.3 V with 10 % tolerance and the battery current against the 1 mA ceiling.",
+  "analyses": {
+   "op": true
+  },
+  "assertions": [
+   {
+    "type": "dc_voltage",
+    "description": "Divider output sits at about 3.3 V",
+    "node": "out",
+    "expected": 3.3,
+    "tol": 0.33
+   },
+   {
+    "type": "dc_current",
+    "description": "Total current drawn from the 9 V battery is under 1 mA",
+    "element": "V1",
+    "min": 0.0001,
+    "max": 0.001
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Input node is at the 9 V battery voltage",
+    "node": "in",
+    "expected": 9.0,
+    "tol": 0.1
+   }
+  ]
+ },
+ "cost_usd": 0.022034
+}

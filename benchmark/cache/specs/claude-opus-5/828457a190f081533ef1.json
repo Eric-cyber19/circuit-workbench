@@ -1,0 +1,33 @@
+{
+ "spec": {
+  "description": "With all four arms nominally equal (~1 k), each leg is a 50/50 divider across the 10 V supply, so V(a) = V(b) = 10*R_bottom/(R_top+R_bottom) = 5 V. A balanced bridge therefore gives V(a)-V(b) = 0 V. Tolerances of \u00b10.25 V on each midpoint (5 % of 5 V) cover real resistor spread, while the differential is held to \u00b10.2 V, which a mismatched/mis-valued arm (e.g. a 10x or 2x error) would blow past.",
+  "analyses": {
+   "op": true
+  },
+  "assertions": [
+   {
+    "type": "dc_voltage",
+    "description": "Left midpoint a sits at half the 10 V supply",
+    "node": "a",
+    "expected": 5.0,
+    "tol": 0.25
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Right midpoint b sits at half the 10 V supply",
+    "node": "b",
+    "expected": 5.0,
+    "tol": 0.25
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Bridge is balanced: differential output V(a)-V(b) is essentially zero",
+    "node": "a",
+    "ref_node": "b",
+    "expected": 0.0,
+    "tol": 0.2
+   }
+  ]
+ },
+ "cost_usd": 0.026444
+}

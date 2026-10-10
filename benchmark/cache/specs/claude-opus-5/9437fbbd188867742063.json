@@ -1,0 +1,39 @@
+{
+ "spec": {
+  "description": "With the 47k/10k divider on 12 V, VB = 12*10/57 = 2.11 V, so VE = 2.11-0.7 = 1.4 V and the emitter resistor must set IC ~ 1.4 mA (i.e. RE = 1.4 V/1.4 mA = 1 k, not 1 Meg). Then VC = 12 - 1.4 mA*4.7 k = 5.4 V, nicely near mid-supply, and gm = IC/VT = 1.4m/26m = 54 mA/V so Av = gm*(RC||RL) = 54m*(4.7k||100k = 4.49k) = 242, i.e. about 47.7 dB at 1 kHz (well above the 40 dB claim; the 10u/100u caps put all corner frequencies far below 1 kHz).",
+  "analyses": {
+   "op": true,
+   "ac": {
+    "start": 10,
+    "stop": 1000000,
+    "points_per_decade": 50
+   }
+  },
+  "assertions": [
+   {
+    "type": "dc_voltage",
+    "description": "Collector DC bias sits near mid-supply (~5.4 V on a 12 V rail)",
+    "node": "c",
+    "expected": 5.4,
+    "tol": 1.5
+   },
+   {
+    "type": "dc_current",
+    "description": "Collector bias current through RC is about 1.4 mA",
+    "element": "RC",
+    "expected": 0.0014,
+    "tol_pct": 35
+   },
+   {
+    "type": "ac_gain_db",
+    "description": "Midband voltage gain at 1 kHz exceeds 40 dB",
+    "node": "out",
+    "input": "in",
+    "freq": 1000,
+    "min": 40,
+    "max": 56
+   }
+  ]
+ },
+ "cost_usd": 0.031879
+}

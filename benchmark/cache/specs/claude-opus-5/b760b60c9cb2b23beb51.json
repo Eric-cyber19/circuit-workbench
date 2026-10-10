@@ -1,0 +1,51 @@
+{
+ "spec": {
+  "description": "Gain is set by -R2/R1 = -47k/10k = -4.7, i.e. |A| = 20*log10(4.7) = 13.44 dB. With a 1 Vpp (0.5 V amplitude) 1 kHz input the output should be 4.7 Vpp (\u00b12.35 V peaks) centered on 0 V, which requires both rails (+15 V and -15 V) to be properly referenced to ground. Transient is run for 5 ms with a 5 us step and measured after 2 ms so the output has settled.",
+  "analyses": {
+   "op": false,
+   "ac": {
+    "start": 10,
+    "stop": 100000,
+    "points_per_decade": 50
+   },
+   "tran": {
+    "step": 5e-06,
+    "stop": 0.005,
+    "start": 0.002
+   }
+  },
+  "assertions": [
+   {
+    "type": "ac_gain_db",
+    "description": "Closed-loop gain at 1 kHz is |-R2/R1| = 4.7 = 13.44 dB",
+    "node": "out",
+    "input": "in",
+    "freq": 1000,
+    "expected": 13.44,
+    "tol": 0.6
+   },
+   {
+    "type": "tran_pkpk",
+    "description": "1 Vpp input gives about 4.7 Vpp at the output",
+    "node": "out",
+    "expected": 4.7,
+    "tol_pct": 8
+   },
+   {
+    "type": "tran_mean",
+    "description": "Output swing is centered on 0 V (no DC offset)",
+    "node": "out",
+    "expected": 0,
+    "tol": 0.2
+   },
+   {
+    "type": "tran_max",
+    "description": "Positive peak of the output is about +2.35 V (not clipped or stuck at a rail)",
+    "node": "out",
+    "expected": 2.35,
+    "tol_pct": 10
+   }
+  ]
+ },
+ "cost_usd": 0.027019
+}

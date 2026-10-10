@@ -1,0 +1,36 @@
+{
+ "spec": {
+  "description": "With a 10 V peak input and one silicon diode drop (~0.7 V), the capacitor charges to about 9.3 V, so the output sits near 9 V DC. For a half-wave rectifier the ripple is roughly dV = I_load/(f*C) = (9.3 V/1 k)/(60 Hz * C); keeping dV < 2 V requires C > 9.3 mA/(60*2) ~ 78 uF, i.e. a reservoir cap on the order of 100 uF (a 100 nF cap is ~1000x too small and would let the output follow the sine back down to 0 V). Measurements are taken from 150-200 ms, after the 100 ms RC settling transient.",
+  "analyses": {
+   "op": false,
+   "tran": {
+    "step": 2e-05,
+    "stop": 0.2,
+    "start": 0.15
+   }
+  },
+  "assertions": [
+   {
+    "type": "tran_max",
+    "description": "Peak output is input peak minus one diode drop (10 - 0.7 = 9.3 V)",
+    "node": "out",
+    "expected": 9.3,
+    "tol": 0.6
+   },
+   {
+    "type": "tran_pkpk",
+    "description": "Ripple at the 1 k load stays under 2 V peak-to-peak",
+    "node": "out",
+    "max": 2.0
+   },
+   {
+    "type": "tran_mean",
+    "description": "Average DC output level is around 9 V",
+    "node": "out",
+    "min": 8.0,
+    "max": 9.6
+   }
+  ]
+ },
+ "cost_usd": 0.031249
+}

@@ -1,0 +1,44 @@
+{
+ "spec": {
+  "description": "For this classic op-amp astable, the positive-feedback divider gives beta = R2/(R1+R2) = 10k/20k = 0.5, so the comparator thresholds are +/-0.5*Vsat and f = 1/(2*Rt*Ct*ln((1+beta)/(1-beta))) = 1/(2*10k*100n*ln3) = 1/2.197ms = 455 Hz. The output is a square wave that slams to each rail, so with +/-12 V supplies (model saturating within ~0.1 V) expect about +11.9 V and -11.9 V, i.e. ~23.8 V peak-to-peak and a mean near 0 V because the 50% duty cycle is symmetric. Transient is measured from 10 ms onward so the initial capacitor condition has washed out.",
+  "analyses": {
+   "op": false,
+   "tran": {
+    "step": 5e-06,
+    "stop": 0.05,
+    "start": 0.01
+   }
+  },
+  "assertions": [
+   {
+    "type": "tran_frequency",
+    "description": "Oscillation frequency at the output is about 455 Hz",
+    "node": "out",
+    "expected": 455,
+    "tol_pct": 10
+   },
+   {
+    "type": "tran_pkpk",
+    "description": "Output square wave is nearly rail-to-rail (~23.8 Vpp on +/-12 V rails)",
+    "node": "out",
+    "expected": 23.8,
+    "tol": 1.2
+   },
+   {
+    "type": "tran_max",
+    "description": "Positive output level reaches close to the +12 V rail",
+    "node": "out",
+    "min": 11.4,
+    "max": 12.1
+   },
+   {
+    "type": "tran_min",
+    "description": "Negative output level reaches close to the -12 V rail",
+    "node": "out",
+    "min": -12.1,
+    "max": -11.4
+   }
+  ]
+ },
+ "cost_usd": 0.030514
+}

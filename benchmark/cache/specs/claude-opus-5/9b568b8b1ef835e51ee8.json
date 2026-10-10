@@ -1,0 +1,41 @@
+{
+ "spec": {
+  "description": "With the 12 V supply applied correctly, the Zener clamps the output at its 5.1 V rating, so V(out) should sit near 5.1 V (allow ~6 % for Zener tolerance and knee slope). The 1 k load then draws 5.1 V / 1 k = 5.1 mA, and the series resistor passes (12 - 5.1)/470 = 14.7 mA, leaving about 9.6 mA through the Zener - comfortably above the 1 mA minimum holding current you specified. Note the supply must be oriented so node 'in' is +12 V with respect to ground.",
+  "analyses": {
+   "op": true
+  },
+  "assertions": [
+   {
+    "type": "dc_voltage",
+    "description": "Input rail sits at +12 V with respect to ground",
+    "node": "in",
+    "ref_node": "0",
+    "expected": 12.0,
+    "tol": 0.3
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Regulated output is about 5.1 V",
+    "node": "out",
+    "ref_node": "0",
+    "expected": 5.1,
+    "tol": 0.35
+   },
+   {
+    "type": "dc_current",
+    "description": "Zener keeps at least 1 mA of holding current with the 1 k load connected",
+    "element": "D1",
+    "min": 0.001,
+    "max": 0.03
+   },
+   {
+    "type": "dc_current",
+    "description": "1 k load draws about 5.1 mA at the regulated output",
+    "element": "RL",
+    "expected": 0.0051,
+    "tol_pct": 8.0
+   }
+  ]
+ },
+ "cost_usd": 0.028799
+}

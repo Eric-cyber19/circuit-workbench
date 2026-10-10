@@ -1,0 +1,33 @@
+{
+ "spec": {
+  "description": "Each arm of the bridge is a divider across the 10 V supply, so a balanced bridge (R1/R2 = R3/Rx) puts both midpoints at 10 V x R_bottom/(R_top+R_bottom) = 5 V. With the netlist values a = 10*975/(962+975) = 5.03 V and b = 10*1040/(1020+1040) = 5.05 V, so a correctly balanced bridge gives a differential output of only a few tens of mV. Tolerances: 0.25 V (5 % of 5 V) on each midpoint and 0.2 V on the differential, which passes real 1-5 % resistors but fails any arm ratio error of 2x.",
+  "analyses": {
+   "op": true
+  },
+  "assertions": [
+   {
+    "type": "dc_voltage",
+    "description": "Midpoint a sits at half the 10 V supply",
+    "node": "a",
+    "expected": 5.0,
+    "tol": 0.25
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Midpoint b sits at half the 10 V supply",
+    "node": "b",
+    "expected": 5.0,
+    "tol": 0.25
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Differential bridge output V(a)-V(b) is essentially zero (balanced bridge)",
+    "node": "a",
+    "ref_node": "b",
+    "expected": 0.0,
+    "tol": 0.2
+   }
+  ]
+ },
+ "cost_usd": 0.025194
+}

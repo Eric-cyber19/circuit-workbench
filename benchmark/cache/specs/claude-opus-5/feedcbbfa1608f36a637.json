@@ -1,0 +1,42 @@
+{
+ "spec": {
+  "description": "A bridge rectifier passes the input through two diodes in series each half-cycle, so the peak output is 12 V - 2x0.7 V = 10.6 V, and with the reservoir capacitor the average sits near 10.4-10.5 V. The ripple repeats twice per 60 Hz cycle, i.e. 120 Hz, and its size is Vr = I/(f*C) = (10.5 V/1 k)/(120 Hz * C); keeping Vr < 1 V needs C >= ~88 uF, so a 100-220 uF reservoir is required (22 uF would give ~4 V of ripple). Transient is run to 300 ms and measured after 250 ms so the capacitor is fully charged.",
+  "analyses": {
+   "op": false,
+   "tran": {
+    "step": 2e-05,
+    "stop": 0.3,
+    "start": 0.25
+   }
+  },
+  "assertions": [
+   {
+    "type": "tran_mean",
+    "description": "Average DC output across the 1 k load is about 10.5 V (12 V peak minus two diode drops)",
+    "node": "out",
+    "expected": 10.5,
+    "tol": 1.0
+   },
+   {
+    "type": "tran_pkpk",
+    "description": "Peak-to-peak ripple on the output is under 1 V",
+    "node": "out",
+    "max": 1.0
+   },
+   {
+    "type": "tran_frequency",
+    "description": "Ripple frequency is 120 Hz (full-wave, twice the 60 Hz line frequency)",
+    "node": "out",
+    "expected": 120.0,
+    "tol_pct": 8.0
+   },
+   {
+    "type": "tran_min",
+    "description": "Output never droops far below the DC level, staying above 9.8 V",
+    "node": "out",
+    "min": 9.8
+   }
+  ]
+ },
+ "cost_usd": 0.036409
+}

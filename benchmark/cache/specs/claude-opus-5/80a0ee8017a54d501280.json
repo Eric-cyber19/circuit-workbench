@@ -1,0 +1,51 @@
+{
+ "spec": {
+  "description": "For an ideal inverting amp the closed-loop gain is -R2/R1 = -47k/10k = -4.7, i.e. |gain| = 4.7 which is 20*log10(4.7) = 13.44 dB. A 1 Vpp (0.5 V amplitude) 1 kHz input should therefore give 4.7 Vpp at the output, inverted but still centred on 0 V since the non-inverting input is grounded and the supplies are +/-15 V (no clipping). The transient is run for 5 ms (5 periods) and measured after 2 ms so any startup transient has died out.",
+  "analyses": {
+   "op": false,
+   "ac": {
+    "start": 10,
+    "stop": 100000,
+    "points_per_decade": 50
+   },
+   "tran": {
+    "step": 5e-06,
+    "stop": 0.005,
+    "start": 0.002
+   }
+  },
+  "assertions": [
+   {
+    "type": "ac_gain_db",
+    "description": "Closed-loop gain at 1 kHz is 20*log10(4.7) = 13.4 dB",
+    "node": "out",
+    "input": "in",
+    "freq": 1000.0,
+    "expected": 13.44,
+    "tol": 0.8
+   },
+   {
+    "type": "tran_pkpk",
+    "description": "1 Vpp input produces about 4.7 Vpp at the output",
+    "node": "out",
+    "expected": 4.7,
+    "tol_pct": 8.0
+   },
+   {
+    "type": "tran_mean",
+    "description": "Output sine is centred on 0 V (no DC offset)",
+    "node": "out",
+    "expected": 0.0,
+    "tol": 0.15
+   },
+   {
+    "type": "tran_frequency",
+    "description": "Output follows the 1 kHz input frequency",
+    "node": "out",
+    "expected": 1000.0,
+    "tol_pct": 5.0
+   }
+  ]
+ },
+ "cost_usd": 0.028494
+}

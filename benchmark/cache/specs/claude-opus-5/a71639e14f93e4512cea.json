@@ -1,0 +1,35 @@
+{
+ "spec": {
+  "description": "With a 5 V rail and a red LED dropping about 1.8-2.0 V, the resistor sees roughly 5 - 1.9 = 3.1 V, so I = 3.1/220 ohm = 14 mA, comfortably inside the 10-20 mA target window. The LED must return to ground for any current to flow, so the current is checked through both R1 and D1, and the anode node 'a' should sit at the LED forward drop (about 1.7-2.0 V) above ground.",
+  "analyses": {
+   "op": true
+  },
+  "assertions": [
+   {
+    "type": "dc_current",
+    "description": "LED current is in the safe 10-20 mA range (nominally ~14 mA)",
+    "element": "D1",
+    "expected": 0.014,
+    "min": 0.01,
+    "max": 0.02
+   },
+   {
+    "type": "dc_current",
+    "description": "Series resistor carries the same 10-20 mA LED current",
+    "element": "R1",
+    "expected": 0.014,
+    "min": 0.01,
+    "max": 0.02
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Anode node 'a' sits at the red LED forward drop above ground (~1.7-2.0 V), showing the LED is conducting to ground",
+    "node": "a",
+    "ref_node": "0",
+    "min": 1.6,
+    "max": 2.1
+   }
+  ]
+ },
+ "cost_usd": 0.020254
+}

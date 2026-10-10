@@ -1,0 +1,33 @@
+{
+ "spec": {
+  "description": "Each arm is a 1k/1k divider across the 10 V supply, so V(a) = V(b) = 10 x 1k/(1k+1k) = 5 V. Because both arms divide identically, the differential output V(a) - V(b) = 0 V. I allow +/-5 % on each midpoint (0.25 V) and a tight +/-0.15 V on the differential, which still catches any single resistor being off by 2x.",
+  "analyses": {
+   "op": true
+  },
+  "assertions": [
+   {
+    "type": "dc_voltage",
+    "description": "Midpoint a sits at half the 10 V supply",
+    "node": "a",
+    "expected": 5.0,
+    "tol": 0.25
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Midpoint b sits at half the 10 V supply",
+    "node": "b",
+    "expected": 5.0,
+    "tol": 0.25
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Bridge is balanced: differential output between a and b is zero",
+    "node": "a",
+    "ref_node": "b",
+    "expected": 0.0,
+    "tol": 0.15
+   }
+  ]
+ },
+ "cost_usd": 0.017584
+}

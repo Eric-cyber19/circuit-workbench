@@ -1,0 +1,49 @@
+{
+ "spec": {
+  "description": "For a series RLC with the output taken across R, the center frequency is f0 = 1/(2*pi*sqrt(L*C)) and at f0 the L and C reactances cancel, so V(out)/V(in) = 1 (0 dB). With f0 = 1.59 kHz and Q = (1/R)*sqrt(L/C) = 1, the pair L = 10 mH, C = 1 uF gives sqrt(L*C) = 1e-4 s -> f0 = 1592 Hz and Q = (1/100)*sqrt(0.01/1e-6) = 1. At 100 Hz the detuning term Q*(f/f0 - f0/f) = 0.063 - 15.9 = -15.8, so |H| = 1/sqrt(1+15.8^2) = 0.063, i.e. about -24 dB, comfortably past the required 20 dB rejection.",
+  "analyses": {
+   "op": false,
+   "ac": {
+    "start": 10,
+    "stop": 100000,
+    "points_per_decade": 50
+   }
+  },
+  "assertions": [
+   {
+    "type": "peak_freq",
+    "description": "Band-pass response peaks at the 1.6 kHz center frequency",
+    "node": "out",
+    "input": "in",
+    "expected": 1592,
+    "tol_pct": 10
+   },
+   {
+    "type": "ac_gain_db",
+    "description": "Unity gain (0 dB) at the 1.6 kHz center frequency",
+    "node": "out",
+    "input": "in",
+    "freq": 1592,
+    "expected": 0,
+    "tol": 1.0
+   },
+   {
+    "type": "ac_gain_db",
+    "description": "At least 20 dB of rejection at 100 Hz",
+    "node": "out",
+    "input": "in",
+    "freq": 100,
+    "max": -20
+   },
+   {
+    "type": "ac_gain_db",
+    "description": "Roll-off above the passband: well attenuated at 25 kHz",
+    "node": "out",
+    "input": "in",
+    "freq": 25000,
+    "max": -20
+   }
+  ]
+ },
+ "cost_usd": 0.039929
+}

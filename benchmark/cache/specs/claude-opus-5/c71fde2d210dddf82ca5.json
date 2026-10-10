@@ -1,0 +1,32 @@
+{
+ "spec": {
+  "description": "The inverting summer gives out = -(Rf/R1)*V1 - (Rf/R2)*V2. With Rf = R1 = 10k and R2 = 20k this is -(1*V1 + 0.5*V2) = -(1 V + 0.5*0.5 V) = -1.25 V, so each input source must drive its own input resistor into the summing node. The summing node is a virtual ground (op-amp inverting input with the non-inverting input at 0 V), so V(sum) should sit within a few mV of 0, and the feedback current is 1.25 V / 10 k = 125 uA.",
+  "analyses": {
+   "op": true
+  },
+  "assertions": [
+   {
+    "type": "dc_voltage",
+    "description": "Output equals -(V1 + 0.5*V2) = -1.25 V",
+    "node": "out",
+    "expected": -1.25,
+    "tol": 0.07
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Summing node is a virtual ground (near 0 V)",
+    "node": "sum",
+    "expected": 0.0,
+    "tol": 0.05
+   },
+   {
+    "type": "dc_current",
+    "description": "Feedback current through Rf is 1.25 V / 10 k = 125 uA",
+    "element": "Rf",
+    "expected": 0.000125,
+    "tol_pct": 10.0
+   }
+  ]
+ },
+ "cost_usd": 0.023344
+}

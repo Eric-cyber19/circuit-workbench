@@ -1,0 +1,44 @@
+{
+ "spec": {
+  "description": "For the classic op-amp relaxation oscillator with positive-feedback divider R1 = R2 = 10 k, the trip points are at +/-Vsat/2 and the period is T = 2*Rt*Ct*ln(1 + 2*R2/R1) = 2*Rt*Ct*ln3. To get f = 455 Hz with Rt = 10 k you need Ct = 1/(2*10k*455*1.0986) = 1.0e-7 F = 100 nF, so the timing capacitor must be 100 n (not 100 p, which would give ~455 kHz). The output should slam between the supplies, i.e. about +/-11.9 V with the ideal-ish op-amp macromodel, giving ~23.8 V peak-to-peak. Transient is measured from 10 ms to 50 ms so the start-up transient from the .ic has died out (about 18 cycles of 2.2 ms).",
+  "analyses": {
+   "op": false,
+   "tran": {
+    "step": 5e-06,
+    "stop": 0.05,
+    "start": 0.01
+   }
+  },
+  "assertions": [
+   {
+    "type": "tran_frequency",
+    "description": "Output oscillates near 455 Hz as set by T = 2*Rt*Ct*ln3",
+    "node": "out",
+    "expected": 455,
+    "tol_pct": 10
+   },
+   {
+    "type": "tran_pkpk",
+    "description": "Square-wave output swings nearly rail-to-rail on +/-12 V supplies (~23.8 Vpp)",
+    "node": "out",
+    "expected": 23.8,
+    "tol_pct": 8
+   },
+   {
+    "type": "tran_max",
+    "description": "Positive output level reaches close to the +12 V rail",
+    "node": "out",
+    "min": 11.0,
+    "max": 12.1
+   },
+   {
+    "type": "tran_min",
+    "description": "Negative output level reaches close to the -12 V rail",
+    "node": "out",
+    "min": -12.1,
+    "max": -11.0
+   }
+  ]
+ },
+ "cost_usd": 0.034914
+}

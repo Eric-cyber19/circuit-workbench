@@ -1,0 +1,41 @@
+{
+ "spec": {
+  "description": "For a series RLC with the output taken across R, the center frequency is f0 = 1/(2*pi*sqrt(L*C)) = 1/(2*pi*sqrt(10 mH * 1 uF)) = 1591 Hz, and at f0 the reactances cancel so V(out)/V(in) = R/R = 1 (0 dB) regardless of R. At 100 Hz the capacitor dominates, |Z| ~ 1/(2*pi*100*1u) = 1.59 kOhm, so the gain is 100/1591 = 0.063, about -24 dB, which satisfies the 'at least 20 dB rejection' requirement. The drive must be applied at node 'in' and the response read at 'out' across R1 for this to hold.",
+  "analyses": {
+   "op": false,
+   "ac": {
+    "start": 10,
+    "stop": 100000,
+    "points_per_decade": 50
+   }
+  },
+  "assertions": [
+   {
+    "type": "peak_freq",
+    "description": "Band-pass response peaks near the 1.6 kHz center frequency",
+    "node": "out",
+    "input": "in",
+    "expected": 1591,
+    "tol_pct": 10
+   },
+   {
+    "type": "ac_gain_db",
+    "description": "Unity gain (0 dB) at the 1.59 kHz center frequency",
+    "node": "out",
+    "input": "in",
+    "freq": 1591,
+    "expected": 0,
+    "tol": 1.5
+   },
+   {
+    "type": "ac_gain_db",
+    "description": "At least 20 dB of rejection at 100 Hz",
+    "node": "out",
+    "input": "in",
+    "freq": 100,
+    "max": -20
+   }
+  ]
+ },
+ "cost_usd": 0.029604
+}

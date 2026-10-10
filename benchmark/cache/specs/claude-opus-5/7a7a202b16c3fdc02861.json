@@ -1,0 +1,40 @@
+{
+ "spec": {
+  "description": "The bridge is two identical 1k/1k dividers across the same 10 V supply node, so each midpoint sits at 10 V x 1k/(1k+1k) = 5.0 V and the differential output V(a)-V(b) is 0 V. Checks: the supply rail node 'top' must be at the full 10 V, each midpoint at 5 V (+/-5 % for resistor tolerance), and the a-b difference within +/-0.3 V of zero (a 2x resistor error would give ~1.7 V and fail).",
+  "analyses": {
+   "op": true
+  },
+  "assertions": [
+   {
+    "type": "dc_voltage",
+    "description": "Top of the bridge is driven by the 10 V supply",
+    "node": "top",
+    "expected": 10.0,
+    "tol": 0.2
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Midpoint a sits at half the 10 V supply",
+    "node": "a",
+    "expected": 5.0,
+    "tol": 0.25
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Midpoint b sits at half the 10 V supply",
+    "node": "b",
+    "expected": 5.0,
+    "tol": 0.25
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Bridge is balanced: differential output between a and b is zero",
+    "node": "a",
+    "ref_node": "b",
+    "expected": 0.0,
+    "tol": 0.3
+   }
+  ]
+ },
+ "cost_usd": 0.024709
+}

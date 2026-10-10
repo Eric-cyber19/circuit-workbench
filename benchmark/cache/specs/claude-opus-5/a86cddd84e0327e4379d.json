@@ -1,0 +1,49 @@
+{
+ "spec": {
+  "description": "Series RLC bandpass with the output taken across R1: f0 = 1/(2*pi*sqrt(L*C)) = 1/(2*pi*sqrt(10mH*1uF)) = 1591 Hz, where the reactances cancel so V(out)/V(in) = R/R = 1 (0 dB). Q = (1/R)*sqrt(L/C) = (1/100)*sqrt(10e-3/1e-6) = 1. At 100 Hz the capacitor dominates (1/(wC) = 1592 ohm vs wL = 6.3 ohm), so |H| = 100/1586 = 0.063, i.e. about -24 dB, comfortably past the 20 dB rejection requirement.",
+  "analyses": {
+   "op": false,
+   "ac": {
+    "start": 10,
+    "stop": 100000,
+    "points_per_decade": 50
+   }
+  },
+  "assertions": [
+   {
+    "type": "peak_freq",
+    "description": "Band-pass center frequency near 1.59 kHz",
+    "node": "out",
+    "input": "in",
+    "expected": 1591,
+    "tol_pct": 12
+   },
+   {
+    "type": "ac_gain_db",
+    "description": "Unity gain (0 dB) at the 1.59 kHz center frequency",
+    "node": "out",
+    "input": "in",
+    "freq": 1591,
+    "expected": 0,
+    "tol": 1.5
+   },
+   {
+    "type": "ac_gain_db",
+    "description": "At least 20 dB of rejection at 100 Hz",
+    "node": "out",
+    "input": "in",
+    "freq": 100,
+    "max": -20
+   },
+   {
+    "type": "ac_gain_db",
+    "description": "Stopband rejection well above the passband, checked at 20 kHz",
+    "node": "out",
+    "input": "in",
+    "freq": 20000,
+    "max": -20
+   }
+  ]
+ },
+ "cost_usd": 0.032599
+}

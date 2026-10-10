@@ -1,0 +1,51 @@
+{
+ "spec": {
+  "description": "Gain is set by -R2/R1, so for -4.7 with R1 = 10 k you need R2 = 47 k; the magnitude in dB is 20*log10(4.7) = 13.44 dB at 1 kHz (well inside the op-amp's flat band). With a 1 Vpp (0.5 V amplitude) input, the output should be 4.7 Vpp and, since the + input is grounded and there is no DC path offset, centered on 0 V. Transient is stepped at 5 us (1/200 of the 1 ms period) and measured from 2 ms onward so startup transients have died out.",
+  "analyses": {
+   "op": false,
+   "ac": {
+    "start": 10,
+    "stop": 100000,
+    "points_per_decade": 50
+   },
+   "tran": {
+    "step": 5e-06,
+    "stop": 0.005,
+    "start": 0.002
+   }
+  },
+  "assertions": [
+   {
+    "type": "ac_gain_db",
+    "description": "Closed-loop gain magnitude at 1 kHz is 20*log10(4.7) = 13.4 dB",
+    "node": "out",
+    "input": "in",
+    "freq": 1000,
+    "expected": 13.44,
+    "tol": 1.0
+   },
+   {
+    "type": "tran_pkpk",
+    "description": "1 Vpp sine in gives about 4.7 Vpp at the output (no clipping)",
+    "node": "out",
+    "expected": 4.7,
+    "tol_pct": 10
+   },
+   {
+    "type": "tran_mean",
+    "description": "Output is centered on 0 V (no DC offset)",
+    "node": "out",
+    "expected": 0,
+    "tol": 0.15
+   },
+   {
+    "type": "tran_max",
+    "description": "Output peak is about +2.35 V, i.e. the amplifier stays far from the 15 V rails",
+    "node": "out",
+    "expected": 2.35,
+    "tol": 0.3
+   }
+  ]
+ },
+ "cost_usd": 0.026944
+}

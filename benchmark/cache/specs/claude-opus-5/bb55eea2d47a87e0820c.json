@@ -1,0 +1,43 @@
+{
+ "spec": {
+  "description": "Half-wave rectifier with reservoir cap: the output charges to Vpeak minus one diode drop, 10 V - ~0.7 V = ~9.3 V. Ripple for a half-wave rectifier is roughly Vr = I_load/(f*C) = (9.3 V/1 k)/(60 Hz * 100 uF) = 1.55 V, which meets the 'under 2 V' requirement, and the mean DC level is about 9.3 - 1.55/2 = 8.5-8.8 V. The load time constant RC = 1k*100u = 100 ms, so the transient is run to 650 ms and measured only after 500 ms (5 time constants) so the cap is fully charged; note that the source must return to ground (node 0) for any of this to work.",
+  "analyses": {
+   "op": false,
+   "tran": {
+    "step": 5e-05,
+    "stop": 0.65,
+    "start": 0.5
+   }
+  },
+  "assertions": [
+   {
+    "type": "tran_max",
+    "description": "Peak output is one diode drop below the 10 V input peak (~9.3 V)",
+    "node": "out",
+    "expected": 9.3,
+    "tol": 0.8
+   },
+   {
+    "type": "tran_pkpk",
+    "description": "Ripple on the 1 k load is under 2 V peak-to-peak",
+    "node": "out",
+    "min": 0.4,
+    "max": 2.0
+   },
+   {
+    "type": "tran_mean",
+    "description": "Average DC output is around 9 V",
+    "node": "out",
+    "expected": 8.8,
+    "tol": 1.0
+   },
+   {
+    "type": "tran_min",
+    "description": "Output never droops far below the DC target between charging pulses",
+    "node": "out",
+    "min": 7.3
+   }
+  ]
+ },
+ "cost_usd": 0.034874
+}

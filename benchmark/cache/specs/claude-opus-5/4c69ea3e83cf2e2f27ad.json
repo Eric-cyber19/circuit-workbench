@@ -1,0 +1,42 @@
+{
+ "spec": {
+  "description": "For a first-order RC high-pass the corner is fc = 1/(2*pi*R*C); with the intended ~1.6 kHz target the stopband rolls off at 20 dB/decade, so at 10 Hz the attenuation is about 20*log10(10/1600) = -44 dB, comfortably past the 40 dB requirement. Well above fc the gain must approach unity (0 dB), so I check 50 kHz is within 1 dB of 0 dB, and the -3 dB point is checked against 1.6 kHz with 12 % tolerance since the spec says 'roughly'.",
+  "analyses": {
+   "op": false,
+   "ac": {
+    "start": 1.0,
+    "stop": 1000000.0,
+    "points_per_decade": 50
+   }
+  },
+  "assertions": [
+   {
+    "type": "cutoff_freq",
+    "description": "-3 dB high-pass corner frequency is about 1.6 kHz",
+    "node": "out",
+    "input": "in",
+    "response": "highpass",
+    "expected": 1600.0,
+    "tol_pct": 12.0
+   },
+   {
+    "type": "ac_gain_db",
+    "description": "10 Hz is attenuated by at least 40 dB",
+    "node": "out",
+    "input": "in",
+    "freq": 10.0,
+    "max": -40.0
+   },
+   {
+    "type": "ac_gain_db",
+    "description": "Passband gain well above the corner (50 kHz) is essentially 0 dB",
+    "node": "out",
+    "input": "in",
+    "freq": 50000.0,
+    "expected": 0.0,
+    "tol": 1.0
+   }
+  ]
+ },
+ "cost_usd": 0.048327999999999996
+}

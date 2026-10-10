@@ -1,0 +1,39 @@
+{
+ "spec": {
+  "description": "Divider bias: V(b) = 12 x 10k/(47k+10k) = 2.11 V, so V(e) = 2.11 - 0.7 = 1.4 V and IC ~= IE = 1.4 V/1k = 1.4 mA, giving V(c) = 12 - 1.4 mA x 4.7k = 5.4 V (near mid-supply). With the emitter bypassed, gm = IC/VT = 1.4 mA/26 mV = 54 mS and Av = gm x (RC||RL) = 54 mS x (4.7k||100k = 4.49k) = 241, i.e. about 47.6 dB at 1 kHz, comfortably over the 40 dB target. Checks are the collector DC level, the emitter DC level, and the midband gain at 1 kHz (coupling caps with 10u are well below cutoff there).",
+  "analyses": {
+   "op": true,
+   "ac": {
+    "start": 10,
+    "stop": 1000000,
+    "points_per_decade": 50
+   }
+  },
+  "assertions": [
+   {
+    "type": "dc_voltage",
+    "description": "Collector DC bias sits near mid-supply (~5.4 V on a 12 V rail)",
+    "node": "c",
+    "expected": 5.4,
+    "tol": 1.5
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Emitter DC voltage set by divider bias: ~2.11 V - 0.7 V = 1.4 V",
+    "node": "e",
+    "expected": 1.4,
+    "tol": 0.4
+   },
+   {
+    "type": "ac_gain_db",
+    "description": "Midband voltage gain at 1 kHz exceeds 40 dB (design value ~47.6 dB)",
+    "node": "out",
+    "input": "in",
+    "freq": 1000,
+    "min": 40,
+    "max": 56
+   }
+  ]
+ },
+ "cost_usd": 0.031319
+}

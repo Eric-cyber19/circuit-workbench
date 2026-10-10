@@ -1,0 +1,32 @@
+{
+ "spec": {
+  "description": "With the Zener cathode at the output and anode at ground, the output clamps at the 5.1 V Zener voltage. The 1 k load then draws 5.1 V / 1 k = 5.1 mA, while the series resistor supplies (12 - 5.1)/470 = 14.7 mA, leaving about 9.6 mA through the Zener - comfortably above the 1 mA minimum needed to stay in regulation. Checks are therefore: V(out) = 5.1 V, I(RL) = 5.1 mA, and I(D1) >= 1 mA.",
+  "analyses": {
+   "op": true
+  },
+  "assertions": [
+   {
+    "type": "dc_voltage",
+    "description": "Output regulated at the 5.1 V Zener voltage",
+    "node": "out",
+    "expected": 5.1,
+    "tol": 0.35
+   },
+   {
+    "type": "dc_current",
+    "description": "Zener carries at least 1 mA so it stays in regulation",
+    "element": "D1",
+    "min": 0.001,
+    "max": 0.025
+   },
+   {
+    "type": "dc_current",
+    "description": "1 k load draws about 5.1 mA at the regulated output",
+    "element": "RL",
+    "expected": 0.0051,
+    "tol_pct": 8
+   }
+  ]
+ },
+ "cost_usd": 0.025934
+}

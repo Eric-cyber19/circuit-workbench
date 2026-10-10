@@ -1,0 +1,42 @@
+{
+ "spec": {
+  "description": "Bridge rectifier: the load sees the input peak minus two diode drops, so Vpk \\u2248 12 - 2(0.7) \\u2248 10.6 V, matching the claimed ~10.5 V DC. Ripple into a 1 k load with a 220 \\u00b5F reservoir is \\u0394V \\u2248 I/(f_ripple\\u00b7C) = (10.5 mA)/(120 Hz \\u00b7 220 \\u00b5F) \\u2248 0.40 V, comfortably under the 1 V budget, and the ripple repeats at twice the line frequency, 120 Hz. Transient window starts at 100 ms so the cap is fully charged before statistics are taken.",
+  "analyses": {
+   "op": false,
+   "tran": {
+    "step": 2e-05,
+    "stop": 0.2,
+    "start": 0.1
+   }
+  },
+  "assertions": [
+   {
+    "type": "tran_mean",
+    "description": "Average DC output across the 1 k load is about 10.5 V (12 V peak minus two diode drops)",
+    "node": "out",
+    "expected": 10.4,
+    "tol": 1.0
+   },
+   {
+    "type": "tran_pkpk",
+    "description": "Peak-to-peak ripple on the output stays under 1 V",
+    "node": "out",
+    "max": 1.0
+   },
+   {
+    "type": "tran_min",
+    "description": "Output never droops far below the DC level (no negative or half-wave behavior)",
+    "node": "out",
+    "min": 9.2
+   },
+   {
+    "type": "tran_frequency",
+    "description": "Ripple repeats at 120 Hz, twice the 60 Hz line frequency (full-wave operation)",
+    "node": "out",
+    "expected": 120.0,
+    "tol_pct": 10.0
+   }
+  ]
+ },
+ "cost_usd": 0.036254
+}

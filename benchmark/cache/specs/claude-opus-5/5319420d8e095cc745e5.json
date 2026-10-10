@@ -1,0 +1,32 @@
+{
+ "spec": {
+  "description": "Shunt regulator: the series resistor must drop 12 V - 5.1 V = 6.9 V while supplying both the load and the Zener. With a 1 k load the load draws 5.1 V / 1 k = 5.1 mA, so for at least 1 mA of Zener bias the series resistor must pass >6.1 mA, i.e. R1 <= 6.9 V / 6.1 mA ~ 1.1 k; the standard choice is 470 ohm, giving 6.9/470 = 14.7 mA total and ~9.6 mA through the Zener. Checks: V(out) ~ 5.1 V, I(RL) ~ 5.1 mA, and I(D1) between 1 mA and 30 mA.",
+  "analyses": {
+   "op": true
+  },
+  "assertions": [
+   {
+    "type": "dc_voltage",
+    "description": "Regulated output sits at the 5.1 V Zener voltage",
+    "node": "out",
+    "expected": 5.1,
+    "tol": 0.35
+   },
+   {
+    "type": "dc_current",
+    "description": "Zener keeps at least 1 mA of bias current (and is not overdriven)",
+    "element": "D1",
+    "min": 0.001,
+    "max": 0.03
+   },
+   {
+    "type": "dc_current",
+    "description": "1 k load draws about 5.1 mA from the regulated node",
+    "element": "RL",
+    "expected": 0.0051,
+    "tol_pct": 10
+   }
+  ]
+ },
+ "cost_usd": 0.025484
+}

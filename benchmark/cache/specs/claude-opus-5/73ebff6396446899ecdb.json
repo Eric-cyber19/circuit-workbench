@@ -1,0 +1,32 @@
+{
+ "spec": {
+  "description": "With the Zener clamping the output at 5.1 V, the load draws I_L = 5.1 V / 1 k = 5.1 mA. The series resistor must pass that plus at least 1 mA of Zener bias, so R1 \\u2264 (12 \\u2212 5.1)/6.1 mA \\u2248 1.1 k; the 476 \\u03a9 used gives I_R = 6.9/476 \\u2248 14.5 mA, leaving I_Z \\u2248 9.4 mA \\u2014 well inside regulation. Targets: V(out) = 5.1 V \\u00b10.4 V, I(RL) \\u2248 5.1 mA, and I(D1) between 1 mA and 30 mA.",
+  "analyses": {
+   "op": true
+  },
+  "assertions": [
+   {
+    "type": "dc_voltage",
+    "description": "Regulated output sits at about 5.1 V",
+    "node": "out",
+    "expected": 5.1,
+    "tol": 0.4
+   },
+   {
+    "type": "dc_current",
+    "description": "Zener stays in regulation with at least 1 mA (and not excessively dissipating)",
+    "element": "D1",
+    "min": 0.001,
+    "max": 0.03
+   },
+   {
+    "type": "dc_current",
+    "description": "1 k load draws about 5.1 mA at the regulated output",
+    "element": "RL",
+    "expected": 0.0051,
+    "tol_pct": 10
+   }
+  ]
+ },
+ "cost_usd": 0.032099
+}

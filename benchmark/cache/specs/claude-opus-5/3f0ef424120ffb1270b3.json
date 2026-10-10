@@ -1,0 +1,42 @@
+{
+ "spec": {
+  "description": "For a first-order RC high-pass, fc = 1/(2\\u03c0RC) = 1/(2\\u03c0\\u00b710k\\u00b710n) \\u2248 1591 Hz, matching your ~1.6 kHz target. Well below fc the response rolls off at 20 dB/decade, so at 10 Hz the gain is about 20\\u00b7log10(10/1591) \\u2248 -44 dB, comfortably past your -40 dB requirement. Well above fc the filter should pass the signal with essentially unity gain (0 dB), so I check that at 100 kHz.",
+  "analyses": {
+   "op": false,
+   "ac": {
+    "start": 1.0,
+    "stop": 1000000.0,
+    "points_per_decade": 50
+   }
+  },
+  "assertions": [
+   {
+    "type": "cutoff_freq",
+    "description": "-3 dB high-pass corner frequency is about 1.6 kHz",
+    "node": "out",
+    "input": "in",
+    "response": "highpass",
+    "expected": 1591.0,
+    "tol_pct": 12.0
+   },
+   {
+    "type": "ac_gain_db",
+    "description": "10 Hz is attenuated by at least 40 dB",
+    "node": "out",
+    "input": "in",
+    "freq": 10.0,
+    "max": -40.0
+   },
+   {
+    "type": "ac_gain_db",
+    "description": "Passband (100 kHz) gain is essentially unity (0 dB)",
+    "node": "out",
+    "input": "in",
+    "freq": 100000.0,
+    "expected": 0.0,
+    "tol": 1.0
+   }
+  ]
+ },
+ "cost_usd": 0.023514
+}

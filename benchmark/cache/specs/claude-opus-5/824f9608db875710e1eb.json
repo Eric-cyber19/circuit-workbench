@@ -1,0 +1,32 @@
+{
+ "spec": {
+  "description": "With a 5.1 V Zener the output should sit at ~5.1 V, so the 1 k load draws 5.1 V/1 k = 5.1 mA. The series resistor must pass that load current plus the Zener keep-alive current: with R1 = 470 Ohm the total is (12 - 5.1)/470 = 14.7 mA, leaving about 9.6 mA in the Zener, comfortably above the 1 mA minimum. A much smaller series resistor would drive excessive Zener current and lose regulation, so the Zener current is bounded above as well.",
+  "analyses": {
+   "op": true
+  },
+  "assertions": [
+   {
+    "type": "dc_voltage",
+    "description": "Regulated output sits at about 5.1 V",
+    "node": "out",
+    "expected": 5.1,
+    "tol": 0.35
+   },
+   {
+    "type": "dc_current",
+    "description": "Zener current stays above 1 mA (in regulation) and within a sane range",
+    "element": "D1",
+    "min": 0.001,
+    "max": 0.03
+   },
+   {
+    "type": "dc_current",
+    "description": "1 k load draws about 5.1 mA at the regulated output",
+    "element": "RL",
+    "expected": 0.0051,
+    "tol_pct": 8
+   }
+  ]
+ },
+ "cost_usd": 0.022159
+}

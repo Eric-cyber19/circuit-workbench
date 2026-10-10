@@ -1,0 +1,32 @@
+{
+ "spec": {
+  "description": "With the Zener holding Vout at its 5.1 V knee, the load draws 5.1 V / 1 k = 5.1 mA and the series resistor must pass (12 - 5.1)/R1; with R1 = 470 Ohm that is 14.7 mA, leaving 14.7 - 5.1 = 9.6 mA through the Zener, comfortably above the 1 mA needed to stay in regulation. The checks therefore are: Vout = 5.1 V, load current = 5.1 mA, and Zener current at least 1 mA (and below a sane dissipation limit).",
+  "analyses": {
+   "op": true
+  },
+  "assertions": [
+   {
+    "type": "dc_voltage",
+    "description": "Regulated output sits at about 5.1 V",
+    "node": "out",
+    "expected": 5.1,
+    "tol": 0.35
+   },
+   {
+    "type": "dc_current",
+    "description": "Zener keeps at least 1 mA of bias current (and is not grossly overdriven)",
+    "element": "d1",
+    "min": 0.001,
+    "max": 0.03
+   },
+   {
+    "type": "dc_current",
+    "description": "1 k load draws 5.1 V / 1 k = 5.1 mA",
+    "element": "rl",
+    "expected": 0.0051,
+    "tol_pct": 8
+   }
+  ]
+ },
+ "cost_usd": 0.025504
+}

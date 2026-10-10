@@ -1,0 +1,40 @@
+{
+ "spec": {
+  "description": "Each arm is a 1 k/1 k divider across the 10 V supply, so each midpoint sits at V1*R_bottom/(R_top+R_bottom) = 10*1k/2k = 5 V. With both arms matched the differential voltage V(a)-V(b) is 0 V. Branch current is 10 V / 2 k = 5 mA per arm.",
+  "analyses": {
+   "op": true
+  },
+  "assertions": [
+   {
+    "type": "dc_voltage",
+    "description": "Midpoint a sits at half the 10 V supply",
+    "node": "a",
+    "expected": 5.0,
+    "tol": 0.25
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Midpoint b sits at half the 10 V supply",
+    "node": "b",
+    "expected": 5.0,
+    "tol": 0.25
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Bridge is balanced: differential output between a and b is zero",
+    "node": "a",
+    "ref_node": "b",
+    "expected": 0.0,
+    "tol": 0.1
+   },
+   {
+    "type": "dc_current",
+    "description": "Each 1k/1k arm draws 10 V / 2 k = 5 mA, so R1 carries 5 mA",
+    "element": "R1",
+    "expected": 0.005,
+    "tol_pct": 10.0
+   }
+  ]
+ },
+ "cost_usd": 0.021314
+}

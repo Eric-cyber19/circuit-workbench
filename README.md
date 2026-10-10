@@ -62,6 +62,34 @@ suspect components, and optionally a fix as structured edits. The grader then me
 
 Results, with 95 % confidence intervals, are in [benchmark/RESULTS.md](benchmark/RESULTS.md).
 
+### Findings (Claude Opus 5, 315 cases)
+
+| Method | Detection | False alarm | Fix passes sim | LLM $/case |
+|---|---|---|---|---|
+| Rules only (no AI) | 46.3 % | 6.8 % | 1.2 % | – |
+| LLM only (no simulator) | 99.2 % | 0.0 % | 99.2 % | $0.013 |
+| LLM + simulation + verify-and-retry | 99.2 % | 2.7 % | 97.1 % | $0.076 |
+| LLM-compiled spec + repair search | 99.2 % | 4.1 % | 93.0 % | $0.029 |
+
+1. **A frontier LLM nearly saturates single-fault textbook circuits by reading alone.**
+   Every fault type except one is solved at ~100 % without a simulator. This benchmark is
+   too easy to show that simulation helps on average; harder cases (several faults at once,
+   subtle 2x errors, larger circuits) are the next step.
+2. **Simulation catches what reading misses.** The one fault type the LLM got wrong on its
+   own was swapped op-amp inputs (2 of 4 missed: it declared the wiring correct). With the
+   simulator in the loop, all 4 were caught, because a latched rail is unmistakable in
+   the measurements. Small sample, but it is the failure mode the design targets.
+3. **The LLM-written spec is the weak link, and it fails on dynamic circuits.** Almost every
+   `llm_sim` failure is the relaxation oscillator: both false alarms, 5 of 7 failed fixes,
+   and all 10 runaway responses. A DC operating point is meaningless for an oscillator,
+   but the pipeline still showed one to the model, and the compiled spec sometimes rejected
+   correct fixes. That is why the first-attempt fix (99.2 %) beat the final one (97.1 %):
+   verify-and-retry against a wrong spec throws away good answers. Outside the oscillator,
+   `llm_sim` failed 2 of 219 faulty cases.
+4. **Intent beats brute force at localization.** Repair search with even the *oracle* spec
+   names the faulty part first only 85 % of the time (R1 too small and R2 too big look the
+   same to a spec). The LLM, reading the circuit, reaches 96–98 %.
+
 Diagnosers:
 
 * **`llm_sim`** (the workbench itself): Claude compiles the description into a spec, ngspice

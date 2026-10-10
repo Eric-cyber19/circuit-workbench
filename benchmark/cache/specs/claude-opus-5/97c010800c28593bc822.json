@@ -1,0 +1,32 @@
+{
+ "spec": {
+  "description": "Target output is the Zener voltage, V(out) \u2248 5.1 V. With 12 V in and the 470 \u03a9 series resistor, the total current from the supply is (12 \u2212 5.1)/470 \u2248 14.7 mA; the 1 k load takes 5.1/1000 = 5.1 mA, leaving about 9.6 mA through the Zener \u2014 comfortably above the 1 mA minimum needed to stay in regulation. The checks therefore are: out \u2248 5.1 V, load current \u2248 5.1 mA, and Zener current between 1 mA and ~25 mA (any shunt path that steals this current, e.g. an extra low-value resistor across the output, will collapse V(out)).",
+  "analyses": {
+   "op": true
+  },
+  "assertions": [
+   {
+    "type": "dc_voltage",
+    "description": "Regulated output sits at about 5.1 V (the Zener voltage)",
+    "node": "out",
+    "expected": 5.1,
+    "tol": 0.35
+   },
+   {
+    "type": "dc_current",
+    "description": "Zener current stays at or above 1 mA (in regulation) and below ~25 mA",
+    "element": "D1",
+    "min": 0.001,
+    "max": 0.025
+   },
+   {
+    "type": "dc_current",
+    "description": "1 k load draws about 5.1 mA at the regulated output",
+    "element": "RL",
+    "expected": 0.0051,
+    "tol_pct": 10
+   }
+  ]
+ },
+ "cost_usd": 0.030954
+}

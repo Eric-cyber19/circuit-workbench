@@ -1,0 +1,9742 @@
+{
+ "diagnoser": "llm_spec_search",
+ "split": "all",
+ "n_cases": 315,
+ "model": "claude-opus-5",
+ "effort": "high",
+ "actual_spend": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "cache_read_tokens": 0,
+  "cache_write_tokens": 0,
+  "cost_usd": 0.0
+ },
+ "summary": {
+  "overall": {
+   "detection": {
+    "k": 240,
+    "n": 242,
+    "rate": 0.9917355371900827,
+    "ci95": [
+     0.9703723385196874,
+     0.9977307001849094
+    ]
+   },
+   "top1": {
+    "k": 206,
+    "n": 242,
+    "rate": 0.8512396694214877,
+    "ci95": [
+     0.8009303694592573,
+     0.8905718010440262
+    ]
+   },
+   "top3": {
+    "k": 240,
+    "n": 242,
+    "rate": 0.9917355371900827,
+    "ci95": [
+     0.9703723385196874,
+     0.9977307001849094
+    ]
+   },
+   "fix_pass": {
+    "k": 225,
+    "n": 242,
+    "rate": 0.9297520661157025,
+    "ci95": [
+     0.8903915352699827,
+     0.955681708639917
+    ]
+   },
+   "fix_exact": {
+    "k": 194,
+    "n": 242,
+    "rate": 0.8016528925619835,
+    "ci95": [
+     0.7468703062217611,
+     0.8470080284457647
+    ]
+   },
+   "false_alarm": {
+    "k": 3,
+    "n": 73,
+    "rate": 0.0410958904109589,
+    "ci95": [
+     0.01407368523428873,
+     0.1140027733506444
+    ]
+   }
+  },
+  "by_split": {
+   "dev": {
+    "detection": {
+     "k": 74,
+     "n": 75,
+     "rate": 0.9866666666666667,
+     "ci95": [
+      0.9282646257525621,
+      0.997642509566863
+     ]
+    },
+    "top1": {
+     "k": 64,
+     "n": 75,
+     "rate": 0.8533333333333334,
+     "ci95": [
+      0.7561502569307123,
+      0.9160836906299664
+     ]
+    },
+    "top3": {
+     "k": 74,
+     "n": 75,
+     "rate": 0.9866666666666667,
+     "ci95": [
+      0.9282646257525621,
+      0.997642509566863
+     ]
+    },
+    "fix_pass": {
+     "k": 74,
+     "n": 75,
+     "rate": 0.9866666666666667,
+     "ci95": [
+      0.9282646257525621,
+      0.997642509566863
+     ]
+    },
+    "fix_exact": {
+     "k": 64,
+     "n": 75,
+     "rate": 0.8533333333333334,
+     "ci95": [
+      0.7561502569307123,
+      0.9160836906299664
+     ]
+    },
+    "false_alarm": {
+     "k": 0,
+     "n": 25,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.13319649395317873
+     ]
+    }
+   },
+   "test": {
+    "detection": {
+     "k": 166,
+     "n": 167,
+     "rate": 0.9940119760479041,
+     "ci95": [
+      0.9668647121590099,
+      0.9989422107450134
+     ]
+    },
+    "top1": {
+     "k": 142,
+     "n": 167,
+     "rate": 0.8502994011976048,
+     "ci95": [
+      0.7883453040288122,
+      0.8964996049394953
+     ]
+    },
+    "top3": {
+     "k": 166,
+     "n": 167,
+     "rate": 0.9940119760479041,
+     "ci95": [
+      0.9668647121590099,
+      0.9989422107450134
+     ]
+    },
+    "fix_pass": {
+     "k": 151,
+     "n": 167,
+     "rate": 0.9041916167664671,
+     "ci95": [
+      0.8500409073086164,
+      0.9401647568855847
+     ]
+    },
+    "fix_exact": {
+     "k": 130,
+     "n": 167,
+     "rate": 0.7784431137724551,
+     "ci95": [
+      0.7095927655928813,
+      0.8347711364075683
+     ]
+    },
+    "false_alarm": {
+     "k": 3,
+     "n": 48,
+     "rate": 0.0625,
+     "ci95": [
+      0.021482843131227225,
+      0.1683569766274222
+     ]
+    }
+   }
+  },
+  "by_fault_type": {
+   "miswire": {
+    "detection": {
+     "k": 45,
+     "n": 45,
+     "rate": 1.0,
+     "ci95": [
+      0.9213457380593594,
+      1.0
+     ]
+    },
+    "top1": {
+     "k": 43,
+     "n": 45,
+     "rate": 0.9555555555555556,
+     "ci95": [
+      0.8517222081611939,
+      0.9877261309595557
+     ]
+    },
+    "top3": {
+     "k": 45,
+     "n": 45,
+     "rate": 1.0,
+     "ci95": [
+      0.9213457380593594,
+      1.0
+     ]
+    },
+    "fix_pass": {
+     "k": 42,
+     "n": 45,
+     "rate": 0.9333333333333333,
+     "ci95": [
+      0.8214312561135918,
+      0.977068383537853
+     ]
+    },
+    "fix_exact": {
+     "k": 40,
+     "n": 45,
+     "rate": 0.8888888888888888,
+     "ci95": [
+      0.7650062450910905,
+      0.9515959956217445
+     ]
+    }
+   },
+   "open": {
+    "detection": {
+     "k": 45,
+     "n": 45,
+     "rate": 1.0,
+     "ci95": [
+      0.9213457380593594,
+      1.0
+     ]
+    },
+    "top1": {
+     "k": 39,
+     "n": 45,
+     "rate": 0.8666666666666667,
+     "ci95": [
+      0.738224177587027,
+      0.9374293636565033
+     ]
+    },
+    "top3": {
+     "k": 45,
+     "n": 45,
+     "rate": 1.0,
+     "ci95": [
+      0.9213457380593594,
+      1.0
+     ]
+    },
+    "fix_pass": {
+     "k": 44,
+     "n": 45,
+     "rate": 0.9777777777777777,
+     "ci95": [
+      0.8843305361128119,
+      0.9960665024772425
+     ]
+    },
+    "fix_exact": {
+     "k": 36,
+     "n": 45,
+     "rate": 0.8,
+     "ci95": [
+      0.6617674868607056,
+      0.8910399559749099
+     ]
+    }
+   },
+   "reversed": {
+    "detection": {
+     "k": 25,
+     "n": 25,
+     "rate": 1.0,
+     "ci95": [
+      0.8668035060468213,
+      1.0
+     ]
+    },
+    "top1": {
+     "k": 24,
+     "n": 25,
+     "rate": 0.96,
+     "ci95": [
+      0.8045552759497747,
+      0.9929039496133008
+     ]
+    },
+    "top3": {
+     "k": 25,
+     "n": 25,
+     "rate": 1.0,
+     "ci95": [
+      0.8668035060468213,
+      1.0
+     ]
+    },
+    "fix_pass": {
+     "k": 22,
+     "n": 25,
+     "rate": 0.88,
+     "ci95": [
+      0.7004380781662651,
+      0.9583325864293191
+     ]
+    },
+    "fix_exact": {
+     "k": 22,
+     "n": 25,
+     "rate": 0.88,
+     "ci95": [
+      0.7004380781662651,
+      0.9583325864293191
+     ]
+    }
+   },
+   "short": {
+    "detection": {
+     "k": 38,
+     "n": 38,
+     "rate": 1.0,
+     "ci95": [
+      0.90818706741616,
+      0.9999999999999999
+     ]
+    },
+    "top1": {
+     "k": 38,
+     "n": 38,
+     "rate": 1.0,
+     "ci95": [
+      0.90818706741616,
+      0.9999999999999999
+     ]
+    },
+    "top3": {
+     "k": 38,
+     "n": 38,
+     "rate": 1.0,
+     "ci95": [
+      0.90818706741616,
+      0.9999999999999999
+     ]
+    },
+    "fix_pass": {
+     "k": 34,
+     "n": 38,
+     "rate": 0.8947368421052632,
+     "ci95": [
+      0.7586916879980553,
+      0.9582981020673341
+     ]
+    },
+    "fix_exact": {
+     "k": 34,
+     "n": 38,
+     "rate": 0.8947368421052632,
+     "ci95": [
+      0.7586916879980553,
+      0.9582981020673341
+     ]
+    }
+   },
+   "swapped_inputs": {
+    "detection": {
+     "k": 4,
+     "n": 4,
+     "rate": 1.0,
+     "ci95": [
+      0.5100999795960008,
+      1.0
+     ]
+    },
+    "top1": {
+     "k": 4,
+     "n": 4,
+     "rate": 1.0,
+     "ci95": [
+      0.5100999795960008,
+      1.0
+     ]
+    },
+    "top3": {
+     "k": 4,
+     "n": 4,
+     "rate": 1.0,
+     "ci95": [
+      0.5100999795960008,
+      1.0
+     ]
+    },
+    "fix_pass": {
+     "k": 4,
+     "n": 4,
+     "rate": 1.0,
+     "ci95": [
+      0.5100999795960008,
+      1.0
+     ]
+    },
+    "fix_exact": {
+     "k": 4,
+     "n": 4,
+     "rate": 1.0,
+     "ci95": [
+      0.5100999795960008,
+      1.0
+     ]
+    }
+   },
+   "unit_error": {
+    "detection": {
+     "k": 43,
+     "n": 44,
+     "rate": 0.9772727272727273,
+     "ci95": [
+      0.8819202086846235,
+      0.9959768516143629
+     ]
+    },
+    "top1": {
+     "k": 31,
+     "n": 44,
+     "rate": 0.7045454545454546,
+     "ci95": [
+      0.5577952061434273,
+      0.818446391127567
+     ]
+    },
+    "top3": {
+     "k": 43,
+     "n": 44,
+     "rate": 0.9772727272727273,
+     "ci95": [
+      0.8819202086846235,
+      0.9959768516143629
+     ]
+    },
+    "fix_pass": {
+     "k": 40,
+     "n": 44,
+     "rate": 0.9090909090909091,
+     "ci95": [
+      0.7884048060208251,
+      0.9640783885211635
+     ]
+    },
+    "fix_exact": {
+     "k": 31,
+     "n": 44,
+     "rate": 0.7045454545454546,
+     "ci95": [
+      0.5577952061434273,
+      0.818446391127567
+     ]
+    }
+   },
+   "wrong_value": {
+    "detection": {
+     "k": 40,
+     "n": 41,
+     "rate": 0.975609756097561,
+     "ci95": [
+      0.8740465298832192,
+      0.9956815797292835
+     ]
+    },
+    "top1": {
+     "k": 27,
+     "n": 41,
+     "rate": 0.6585365853658537,
+     "ci95": [
+      0.5054955435372689,
+      0.7844138263335655
+     ]
+    },
+    "top3": {
+     "k": 40,
+     "n": 41,
+     "rate": 0.975609756097561,
+     "ci95": [
+      0.8740465298832192,
+      0.9956815797292835
+     ]
+    },
+    "fix_pass": {
+     "k": 39,
+     "n": 41,
+     "rate": 0.9512195121951219,
+     "ci95": [
+      0.8386073303764864,
+      0.9865193377174265
+     ]
+    },
+    "fix_exact": {
+     "k": 27,
+     "n": 41,
+     "rate": 0.6585365853658537,
+     "ci95": [
+      0.5054955435372689,
+      0.7844138263335655
+     ]
+    }
+   }
+  },
+  "mean_sims_per_case": 48.60634920634921,
+  "mean_cost_per_case": 0.02940361904761905,
+  "errors": 0,
+  "no_answer": 0
+ },
+ "records": [
+  {
+   "id": "bjt_led_switch/clean-0",
+   "base": "bjt_led_switch",
+   "split": "test",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "cost_usd": 0.04498,
+   "fix": null,
+   "notes": [
+    "circuit meets the spec"
+   ],
+   "seconds": 0.16
+  },
+  {
+   "id": "bjt_led_switch/clean-1",
+   "base": "bjt_led_switch",
+   "split": "test",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "cost_usd": 0.04442,
+   "fix": null,
+   "notes": [
+    "circuit meets the spec"
+   ],
+   "seconds": 0.17
+  },
+  {
+   "id": "bjt_led_switch/clean-2",
+   "base": "bjt_led_switch",
+   "split": "test",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "cost_usd": 0.04893,
+   "fix": null,
+   "notes": [
+    "circuit meets the spec"
+   ],
+   "seconds": 0.16
+  },
+  {
+   "id": "bjt_led_switch/clean-3",
+   "base": "bjt_led_switch",
+   "split": "test",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": true,
+   "suspects": [
+    "RB"
+   ],
+   "sims": 69,
+   "cost_usd": 0.04498,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "set_value",
+     "ref": "RB",
+     "value": "46.6k"
+    }
+   ],
+   "notes": [
+    "spec violation score 0.13; tried 68 single edits, 1 pass",
+    "best verified fix: set RB to 46.6k"
+   ],
+   "seconds": 7.38
+  },
+  {
+   "id": "bjt_led_switch/clean-4",
+   "base": "bjt_led_switch",
+   "split": "test",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "cost_usd": 0.04537,
+   "fix": null,
+   "notes": [
+    "circuit meets the spec"
+   ],
+   "seconds": 0.16
+  },
+  {
+   "id": "bjt_led_switch/wrong_value-1",
+   "base": "bjt_led_switch",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "wrong_value",
+   "predicted_faulty": true,
+   "suspects": [
+    "RLED",
+    "V1",
+    "D1",
+    "RB",
+    "Vctl"
+   ],
+   "sims": 69,
+   "cost_usd": 0.04138,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "set_value",
+     "ref": "RLED",
+     "value": "220"
+    }
+   ],
+   "notes": [
+    "spec violation score 6.04; tried 68 single edits, 1 pass",
+    "best verified fix: set RLED to 220"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 7.4
+  },
+  {
+   "id": "bjt_led_switch/wrong_value-2",
+   "base": "bjt_led_switch",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "wrong_value",
+   "predicted_faulty": true,
+   "suspects": [
+    "RLED",
+    "V1",
+    "Vctl",
+    "D1",
+    "RB"
+   ],
+   "sims": 69,
+   "cost_usd": 0.04186,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "set_value",
+     "ref": "RLED",
+     "value": "220"
+    }
+   ],
+   "notes": [
+    "spec violation score 0.46; tried 68 single edits, 1 pass",
+    "best verified fix: set RLED to 220"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 7.55
+  },
+  {
+   "id": "bjt_led_switch/unit_error-1",
+   "base": "bjt_led_switch",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "unit_error",
+   "predicted_faulty": true,
+   "suspects": [
+    "RLED",
+    "V1",
+    "D1",
+    "RB",
+    "Q1"
+   ],
+   "sims": 69,
+   "cost_usd": 0.04373,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "set_value",
+     "ref": "RLED",
+     "value": "220"
+    }
+   ],
+   "notes": [
+    "spec violation score 10.36; tried 68 single edits, 1 pass",
+    "best verified fix: set RLED to 220"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 7.49
+  },
+  {
+   "id": "bjt_led_switch/unit_error-2",
+   "base": "bjt_led_switch",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "unit_error",
+   "predicted_faulty": true,
+   "suspects": [
+    "RB",
+    "V1",
+    "Vctl",
+    "Q1",
+    "D1"
+   ],
+   "sims": 69,
+   "cost_usd": 0.0235,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "set_value",
+     "ref": "RB",
+     "value": "4.7k"
+    }
+   ],
+   "notes": [
+    "spec violation score 9.74; tried 68 single edits, 6 pass",
+    "best verified fix: set RB to 4.7k"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 7.54
+  },
+  {
+   "id": "bjt_led_switch/unit_error-3",
+   "base": "bjt_led_switch",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "unit_error",
+   "predicted_faulty": true,
+   "suspects": [
+    "RLED",
+    "V1",
+    "D1",
+    "Q1"
+   ],
+   "sims": 69,
+   "cost_usd": 0.02592,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "set_value",
+     "ref": "RLED",
+     "value": "220"
+    }
+   ],
+   "notes": [
+    "spec violation score 0.60; tried 68 single edits, 1 pass",
+    "best verified fix: set RLED to 220"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 7.49
+  },
+  {
+   "id": "bjt_led_switch/reversed-1",
+   "base": "bjt_led_switch",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "reversed",
+   "predicted_faulty": true,
+   "suspects": [
+    "D1",
+    "RLED",
+    "Q1",
+    "V1",
+    "RB"
+   ],
+   "sims": 69,
+   "cost_usd": 0.03149,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "swap_pins",
+     "ref": "D1",
+     "pins": [
+      0,
+      1
+     ]
+    }
+   ],
+   "notes": [
+    "spec violation score 2.47; tried 68 single edits, 1 pass",
+    "best verified fix: swap D1 pins 0 and 1"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 7.54
+  },
+  {
+   "id": "bjt_led_switch/reversed-2",
+   "base": "bjt_led_switch",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "reversed",
+   "predicted_faulty": true,
+   "suspects": [
+    "RB",
+    "Vctl",
+    "D1",
+    "RLED",
+    "Q1"
+   ],
+   "sims": 69,
+   "cost_usd": 0.03266,
+   "truncated": false,
+   "fix": null,
+   "notes": [
+    "spec violation score 17.19; tried 68 single edits, 0 pass"
+   ],
+   "top1": false,
+   "top3": true,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 7.37
+  },
+  {
+   "id": "bjt_led_switch/reversed-3",
+   "base": "bjt_led_switch",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "reversed",
+   "predicted_faulty": true,
+   "suspects": [
+    "Q1",
+    "V1",
+    "D1",
+    "Vctl",
+    "RLED"
+   ],
+   "sims": 69,
+   "cost_usd": 0.03176,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "swap_pins",
+     "ref": "Q1",
+     "pins": [
+      0,
+      2
+     ]
+    }
+   ],
+   "notes": [
+    "spec violation score 8.75; tried 68 single edits, 4 pass",
+    "best verified fix: swap Q1 pins 0 and 2"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 7.52
+  },
+  {
+   "id": "bjt_led_switch/open-1",
+   "base": "bjt_led_switch",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "open",
+   "predicted_faulty": true,
+   "suspects": [
+    "V1",
+    "RLED",
+    "D1"
+   ],
+   "sims": 82,
+   "cost_usd": 0.03121,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "rewire",
+     "ref": "V1",
+     "pin": 0,
+     "node": "n100"
+    }
+   ],
+   "notes": [
+    "spec violation score 1.79; tried 81 single edits, 3 pass",
+    "best verified fix: move V1 pin 0 to node n100"
+   ],
+   "top1": false,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": false,
+   "seconds": 8.05
+  },
+  {
+   "id": "bjt_led_switch/open-2",
+   "base": "bjt_led_switch",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "open",
+   "predicted_faulty": true,
+   "suspects": [
+    "D1",
+    "RLED",
+    "Q1",
+    "V1",
+    "RB"
+   ],
+   "sims": 82,
+   "cost_usd": 0.03085,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "rewire",
+     "ref": "D1",
+     "pin": 1,
+     "node": "0"
+    }
+   ],
+   "notes": [
+    "spec violation score 2.42; tried 81 single edits, 2 pass",
+    "best verified fix: move D1 pin 1 to node 0"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": false,
+   "seconds": 8.05
+  },
+  {
+   "id": "bjt_led_switch/open-3",
+   "base": "bjt_led_switch",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "open",
+   "predicted_faulty": true,
+   "suspects": [
+    "RLED",
+    "D1",
+    "Q1",
+    "V1",
+    "RB"
+   ],
+   "sims": 82,
+   "cost_usd": 0.02797,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "rewire",
+     "ref": "RLED",
+     "pin": 1,
+     "node": "n100"
+    }
+   ],
+   "notes": [
+    "spec violation score 1.60; tried 81 single edits, 2 pass",
+    "best verified fix: move RLED pin 1 to node n100"
+   ],
+   "top1": false,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": false,
+   "seconds": 8.18
+  },
+  {
+   "id": "bjt_led_switch/short-1",
+   "base": "bjt_led_switch",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "short",
+   "predicted_faulty": true,
+   "suspects": [
+    "R1",
+    "RLED",
+    "D1"
+   ],
+   "sims": 84,
+   "cost_usd": 0.02843,
+   "truncated": false,
+   "fix": null,
+   "notes": [
+    "spec violation score 1.53; tried 83 single edits, 0 pass"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 8.1
+  },
+  {
+   "id": "bjt_led_switch/short-2",
+   "base": "bjt_led_switch",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "short",
+   "predicted_faulty": true,
+   "suspects": [
+    "R1",
+    "V1",
+    "D1",
+    "RB",
+    "Q1"
+   ],
+   "sims": 84,
+   "cost_usd": 0.03149,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "remove",
+     "ref": "R1"
+    }
+   ],
+   "notes": [
+    "spec violation score 14.13; tried 83 single edits, 3 pass",
+    "best verified fix: remove R1"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 8.21
+  },
+  {
+   "id": "bjt_led_switch/miswire-1",
+   "base": "bjt_led_switch",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "miswire",
+   "predicted_faulty": true,
+   "suspects": [
+    "Q1",
+    "RB",
+    "V1",
+    "Vctl",
+    "RLED"
+   ],
+   "sims": 69,
+   "cost_usd": 0.02817,
+   "truncated": false,
+   "fix": null,
+   "notes": [
+    "spec violation score 16.27; tried 68 single edits, 0 pass"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 7.65
+  },
+  {
+   "id": "bjt_led_switch/miswire-2",
+   "base": "bjt_led_switch",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "miswire",
+   "predicted_faulty": true,
+   "suspects": [
+    "V1",
+    "Vctl"
+   ],
+   "sims": 69,
+   "cost_usd": 0.03254,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "rewire",
+     "ref": "V1",
+     "pin": 0,
+     "node": "ctl"
+    }
+   ],
+   "notes": [
+    "spec violation score 1000.00; tried 68 single edits, 2 pass",
+    "best verified fix: move V1 pin 0 to node ctl"
+   ],
+   "top1": false,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": false,
+   "seconds": 7.88
+  },
+  {
+   "id": "bjt_led_switch/miswire-3",
+   "base": "bjt_led_switch",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "miswire",
+   "predicted_faulty": true,
+   "suspects": [
+    "V1",
+    "Vctl"
+   ],
+   "sims": 69,
+   "cost_usd": 0.02644,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "rewire",
+     "ref": "V1",
+     "pin": 0,
+     "node": "vcc"
+    }
+   ],
+   "notes": [
+    "spec violation score 1000.00; tried 68 single edits, 2 pass",
+    "best verified fix: move V1 pin 0 to node vcc"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 7.66
+  },
+  {
+   "id": "bridge_rectifier/clean-0",
+   "base": "bridge_rectifier",
+   "split": "test",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "cost_usd": 0.03218,
+   "truncated": false,
+   "fix": null,
+   "notes": [
+    "circuit meets the spec"
+   ],
+   "seconds": 0.5
+  },
+  {
+   "id": "bridge_rectifier/clean-1",
+   "base": "bridge_rectifier",
+   "split": "test",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "cost_usd": 0.03997,
+   "truncated": false,
+   "fix": null,
+   "notes": [
+    "circuit meets the spec"
+   ],
+   "seconds": 0.41
+  },
+  {
+   "id": "bridge_rectifier/clean-2",
+   "base": "bridge_rectifier",
+   "split": "test",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "cost_usd": 0.03925,
+   "truncated": false,
+   "fix": null,
+   "notes": [
+    "circuit meets the spec"
+   ],
+   "seconds": 0.82
+  },
+  {
+   "id": "bridge_rectifier/clean-3",
+   "base": "bridge_rectifier",
+   "split": "test",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "cost_usd": 0.03574,
+   "truncated": false,
+   "fix": null,
+   "notes": [
+    "circuit meets the spec"
+   ],
+   "seconds": 0.4
+  },
+  {
+   "id": "bridge_rectifier/clean-4",
+   "base": "bridge_rectifier",
+   "split": "test",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "cost_usd": 0.03763,
+   "truncated": false,
+   "fix": null,
+   "notes": [
+    "circuit meets the spec"
+   ],
+   "seconds": 0.27
+  },
+  {
+   "id": "bridge_rectifier/wrong_value-1",
+   "base": "bridge_rectifier",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "wrong_value",
+   "predicted_faulty": true,
+   "suspects": [
+    "RL",
+    "C1"
+   ],
+   "sims": 51,
+   "cost_usd": 0.03445,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "set_value",
+     "ref": "RL",
+     "value": "1k"
+    }
+   ],
+   "notes": [
+    "spec violation score 2.01; tried 50 single edits, 2 pass",
+    "best verified fix: set RL to 1k"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 8.06
+  },
+  {
+   "id": "bridge_rectifier/wrong_value-2",
+   "base": "bridge_rectifier",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "wrong_value",
+   "predicted_faulty": true,
+   "suspects": [
+    "RL",
+    "C1"
+   ],
+   "sims": 51,
+   "cost_usd": 0.03641,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "set_value",
+     "ref": "RL",
+     "value": "10k"
+    }
+   ],
+   "notes": [
+    "spec violation score 2.05; tried 50 single edits, 3 pass",
+    "best verified fix: set RL to 10k"
+   ],
+   "top1": false,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": false,
+   "seconds": 7.96
+  },
+  {
+   "id": "bridge_rectifier/unit_error-1",
+   "base": "bridge_rectifier",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "unit_error",
+   "predicted_faulty": true,
+   "suspects": [
+    "RL",
+    "C1",
+    "D4",
+    "D1",
+    "D3"
+   ],
+   "sims": 51,
+   "cost_usd": 0.03691,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "set_value",
+     "ref": "RL",
+     "value": "1Meg"
+    }
+   ],
+   "notes": [
+    "spec violation score 11.11; tried 50 single edits, 2 pass",
+    "best verified fix: set RL to 1Meg"
+   ],
+   "top1": false,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": false,
+   "seconds": 8.45
+  },
+  {
+   "id": "bridge_rectifier/unit_error-2",
+   "base": "bridge_rectifier",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "unit_error",
+   "predicted_faulty": true,
+   "suspects": [
+    "C1",
+    "RL"
+   ],
+   "sims": 51,
+   "cost_usd": 0.03611,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "set_value",
+     "ref": "C1",
+     "value": "220u"
+    }
+   ],
+   "notes": [
+    "spec violation score 10.00; tried 50 single edits, 1 pass",
+    "best verified fix: set C1 to 220u"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 8.28
+  },
+  {
+   "id": "bridge_rectifier/unit_error-3",
+   "base": "bridge_rectifier",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "unit_error",
+   "predicted_faulty": true,
+   "suspects": [
+    "RL",
+    "C1",
+    "D1",
+    "D4",
+    "D2"
+   ],
+   "sims": 51,
+   "cost_usd": 0.03519,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "set_value",
+     "ref": "RL",
+     "value": "1k"
+    }
+   ],
+   "notes": [
+    "spec violation score 10.18; tried 50 single edits, 2 pass",
+    "best verified fix: set RL to 1k"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 8.33
+  },
+  {
+   "id": "bridge_rectifier/reversed-1",
+   "base": "bridge_rectifier",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "reversed",
+   "predicted_faulty": true,
+   "suspects": [
+    "D4",
+    "Vin",
+    "D3",
+    "RL",
+    "C1"
+   ],
+   "sims": 51,
+   "cost_usd": 0.03854,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "swap_pins",
+     "ref": "D4",
+     "pins": [
+      0,
+      1
+     ]
+    }
+   ],
+   "notes": [
+    "spec violation score 1.49; tried 50 single edits, 1 pass",
+    "best verified fix: swap D4 pins 0 and 1"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 8.24
+  },
+  {
+   "id": "bridge_rectifier/reversed-2",
+   "base": "bridge_rectifier",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "reversed",
+   "predicted_faulty": true,
+   "suspects": [
+    "D3",
+    "Vin",
+    "D4",
+    "RL",
+    "C1"
+   ],
+   "sims": 51,
+   "cost_usd": 0.03999,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "swap_pins",
+     "ref": "D3",
+     "pins": [
+      0,
+      1
+     ]
+    }
+   ],
+   "notes": [
+    "spec violation score 1.53; tried 50 single edits, 1 pass",
+    "best verified fix: swap D3 pins 0 and 1"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 8.77
+  },
+  {
+   "id": "bridge_rectifier/reversed-3",
+   "base": "bridge_rectifier",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "reversed",
+   "predicted_faulty": true,
+   "suspects": [
+    "D1",
+    "Vin",
+    "D2",
+    "RL",
+    "D4"
+   ],
+   "sims": 51,
+   "cost_usd": 0.04591,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "swap_pins",
+     "ref": "D1",
+     "pins": [
+      0,
+      1
+     ]
+    }
+   ],
+   "notes": [
+    "spec violation score 1.38; tried 50 single edits, 1 pass",
+    "best verified fix: swap D1 pins 0 and 1"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 7.7
+  },
+  {
+   "id": "bridge_rectifier/open-1",
+   "base": "bridge_rectifier",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "open",
+   "predicted_faulty": true,
+   "suspects": [
+    "D2",
+    "C1",
+    "RL",
+    "D3",
+    "Vin"
+   ],
+   "sims": 65,
+   "cost_usd": 0.03502,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "rewire",
+     "ref": "D2",
+     "pin": 1,
+     "node": "out"
+    }
+   ],
+   "notes": [
+    "spec violation score 0.46; tried 64 single edits, 1 pass",
+    "best verified fix: move D2 pin 1 to node out"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 10.74
+  },
+  {
+   "id": "bridge_rectifier/open-2",
+   "base": "bridge_rectifier",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "open",
+   "predicted_faulty": true,
+   "suspects": [
+    "C1",
+    "D3",
+    "D2",
+    "D4",
+    "D1"
+   ],
+   "sims": 65,
+   "cost_usd": 0.03621,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "rewire",
+     "ref": "C1",
+     "pin": 1,
+     "node": "0"
+    }
+   ],
+   "notes": [
+    "spec violation score 11.19; tried 64 single edits, 1 pass",
+    "best verified fix: move C1 pin 1 to node 0"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 10.43
+  },
+  {
+   "id": "bridge_rectifier/open-3",
+   "base": "bridge_rectifier",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "open",
+   "predicted_faulty": true,
+   "suspects": [
+    "D3",
+    "RL",
+    "C1",
+    "Vin",
+    "D2"
+   ],
+   "sims": 65,
+   "cost_usd": 0.03761,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "rewire",
+     "ref": "D3",
+     "pin": 0,
+     "node": "0"
+    }
+   ],
+   "notes": [
+    "spec violation score 0.49; tried 64 single edits, 1 pass",
+    "best verified fix: move D3 pin 0 to node 0"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 10.69
+  },
+  {
+   "id": "bridge_rectifier/short-1",
+   "base": "bridge_rectifier",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "short",
+   "predicted_faulty": true,
+   "suspects": [
+    "R1",
+    "D1"
+   ],
+   "sims": 62,
+   "cost_usd": 0.03728,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "remove",
+     "ref": "R1"
+    }
+   ],
+   "notes": [
+    "spec violation score 0.46; tried 61 single edits, 2 pass",
+    "best verified fix: remove R1"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 10.71
+  },
+  {
+   "id": "bridge_rectifier/short-2",
+   "base": "bridge_rectifier",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "short",
+   "predicted_faulty": true,
+   "suspects": [
+    "R1",
+    "RL",
+    "D4",
+    "D3",
+    "C1"
+   ],
+   "sims": 62,
+   "cost_usd": 0.05091,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "remove",
+     "ref": "R1"
+    }
+   ],
+   "notes": [
+    "spec violation score 0.46; tried 61 single edits, 2 pass",
+    "best verified fix: remove R1"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 10.64
+  },
+  {
+   "id": "bridge_rectifier/short-3",
+   "base": "bridge_rectifier",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "short",
+   "predicted_faulty": true,
+   "suspects": [
+    "R1",
+    "RL",
+    "D1",
+    "D2",
+    "Vin"
+   ],
+   "sims": 62,
+   "cost_usd": 0.03625,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "remove",
+     "ref": "R1"
+    }
+   ],
+   "notes": [
+    "spec violation score 0.46; tried 61 single edits, 2 pass",
+    "best verified fix: remove R1"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 10.65
+  },
+  {
+   "id": "bridge_rectifier/miswire-1",
+   "base": "bridge_rectifier",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "miswire",
+   "predicted_faulty": true,
+   "suspects": [
+    "D2",
+    "RL",
+    "Vin",
+    "D3"
+   ],
+   "sims": 51,
+   "cost_usd": 0.03337,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "rewire",
+     "ref": "D2",
+     "pin": 1,
+     "node": "out"
+    }
+   ],
+   "notes": [
+    "spec violation score 0.46; tried 50 single edits, 1 pass",
+    "best verified fix: move D2 pin 1 to node out"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 9.79
+  },
+  {
+   "id": "bridge_rectifier/miswire-2",
+   "base": "bridge_rectifier",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "miswire",
+   "predicted_faulty": true,
+   "suspects": [
+    "D3",
+    "RL",
+    "C1"
+   ],
+   "sims": 51,
+   "cost_usd": 0.03353,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "rewire",
+     "ref": "D3",
+     "pin": 0,
+     "node": "0"
+    }
+   ],
+   "notes": [
+    "spec violation score 0.49; tried 50 single edits, 1 pass",
+    "best verified fix: move D3 pin 0 to node 0"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 8.52
+  },
+  {
+   "id": "bridge_rectifier/miswire-3",
+   "base": "bridge_rectifier",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "miswire",
+   "predicted_faulty": true,
+   "suspects": [
+    "D2",
+    "RL",
+    "C1",
+    "Vin",
+    "D3"
+   ],
+   "sims": 51,
+   "cost_usd": 0.03564,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "rewire",
+     "ref": "D2",
+     "pin": 0,
+     "node": "b"
+    }
+   ],
+   "notes": [
+    "spec violation score 0.46; tried 50 single edits, 1 pass",
+    "best verified fix: move D2 pin 0 to node b"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 13.63
+  },
+  {
+   "id": "common_emitter_amp/clean-0",
+   "base": "common_emitter_amp",
+   "split": "test",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "cost_usd": 0.03802,
+   "truncated": false,
+   "fix": null,
+   "notes": [
+    "circuit meets the spec"
+   ],
+   "seconds": 0.41
+  },
+  {
+   "id": "common_emitter_amp/clean-1",
+   "base": "common_emitter_amp",
+   "split": "test",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "cost_usd": 0.04178,
+   "truncated": false,
+   "fix": null,
+   "notes": [
+    "circuit meets the spec"
+   ],
+   "seconds": 0.32
+  },
+  {
+   "id": "common_emitter_amp/clean-2",
+   "base": "common_emitter_amp",
+   "split": "test",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "cost_usd": 0.04278,
+   "truncated": false,
+   "fix": null,
+   "notes": [
+    "circuit meets the spec"
+   ],
+   "seconds": 0.31
+  },
+  {
+   "id": "common_emitter_amp/clean-3",
+   "base": "common_emitter_amp",
+   "split": "test",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "cost_usd": 0.04003,
+   "truncated": false,
+   "fix": null,
+   "notes": [
+    "circuit meets the spec"
+   ],
+   "seconds": 0.3
+  },
+  {
+   "id": "common_emitter_amp/clean-4",
+   "base": "common_emitter_amp",
+   "split": "test",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "cost_usd": 0.04279,
+   "truncated": false,
+   "fix": null,
+   "notes": [
+    "circuit meets the spec"
+   ],
+   "seconds": 0.31
+  },
+  {
+   "id": "common_emitter_amp/wrong_value-1",
+   "base": "common_emitter_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "wrong_value",
+   "predicted_faulty": true,
+   "suspects": [
+    "R2",
+    "R1",
+    "VCC",
+    "Vin",
+    "C1"
+   ],
+   "sims": 172,
+   "cost_usd": 0.04287,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "set_value",
+     "ref": "R2",
+     "value": "10k"
+    }
+   ],
+   "notes": [
+    "spec violation score 0.96; tried 171 single edits, 1 pass",
+    "best verified fix: set R2 to 10k"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 21.22
+  },
+  {
+   "id": "common_emitter_amp/wrong_value-2",
+   "base": "common_emitter_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "wrong_value",
+   "predicted_faulty": true,
+   "suspects": [
+    "R1",
+    "R2",
+    "Vin",
+    "RC",
+    "VCC"
+   ],
+   "sims": 172,
+   "cost_usd": 0.03264,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "set_value",
+     "ref": "R1",
+     "value": "47k"
+    }
+   ],
+   "notes": [
+    "spec violation score 3.41; tried 171 single edits, 2 pass",
+    "best verified fix: set R1 to 47k"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 21.0
+  },
+  {
+   "id": "common_emitter_amp/wrong_value-3",
+   "base": "common_emitter_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "wrong_value",
+   "predicted_faulty": true,
+   "suspects": [
+    "RC",
+    "RE",
+    "R1",
+    "R2",
+    "RL"
+   ],
+   "sims": 172,
+   "cost_usd": 0.04562,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "set_value",
+     "ref": "RC",
+     "value": "47k"
+    }
+   ],
+   "notes": [
+    "spec violation score 0.91; tried 171 single edits, 2 pass",
+    "best verified fix: set RC to 47k"
+   ],
+   "top1": false,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": false,
+   "seconds": 21.1
+  },
+  {
+   "id": "common_emitter_amp/unit_error-1",
+   "base": "common_emitter_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "unit_error",
+   "predicted_faulty": true,
+   "suspects": [
+    "RC",
+    "VCC",
+    "C2",
+    "CE",
+    "C1"
+   ],
+   "sims": 172,
+   "cost_usd": 0.02901,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "set_value",
+     "ref": "RC",
+     "value": "4.7k"
+    }
+   ],
+   "notes": [
+    "spec violation score 1.87; tried 171 single edits, 1 pass",
+    "best verified fix: set RC to 4.7k"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 21.08
+  },
+  {
+   "id": "common_emitter_amp/unit_error-2",
+   "base": "common_emitter_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "unit_error",
+   "predicted_faulty": true,
+   "suspects": [
+    "R1",
+    "R2",
+    "Vin",
+    "VCC",
+    "RC"
+   ],
+   "sims": 172,
+   "cost_usd": 0.03221,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "set_value",
+     "ref": "R1",
+     "value": "47"
+    }
+   ],
+   "notes": [
+    "spec violation score 4.61; tried 171 single edits, 2 pass",
+    "best verified fix: set R1 to 47"
+   ],
+   "top1": false,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": false,
+   "seconds": 20.91
+  },
+  {
+   "id": "common_emitter_amp/unit_error-3",
+   "base": "common_emitter_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "unit_error",
+   "predicted_faulty": true,
+   "suspects": [
+    "RE",
+    "R2",
+    "RC",
+    "VCC",
+    "Q1"
+   ],
+   "sims": 172,
+   "cost_usd": 0.03188,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "set_value",
+     "ref": "RE",
+     "value": "1k"
+    }
+   ],
+   "notes": [
+    "spec violation score 2.43; tried 171 single edits, 1 pass",
+    "best verified fix: set RE to 1k"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 20.94
+  },
+  {
+   "id": "common_emitter_amp/reversed-1",
+   "base": "common_emitter_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "reversed",
+   "predicted_faulty": true,
+   "suspects": [
+    "VCC",
+    "Vin",
+    "RC",
+    "RL",
+    "Q1"
+   ],
+   "sims": 172,
+   "cost_usd": 0.03702,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "swap_pins",
+     "ref": "VCC",
+     "pins": [
+      0,
+      1
+     ]
+    }
+   ],
+   "notes": [
+    "spec violation score 5.34; tried 171 single edits, 1 pass",
+    "best verified fix: swap VCC pins 0 and 1"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 21.3
+  },
+  {
+   "id": "common_emitter_amp/reversed-2",
+   "base": "common_emitter_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "reversed",
+   "predicted_faulty": true,
+   "suspects": [
+    "Q1",
+    "R2",
+    "RC",
+    "R1",
+    "VCC"
+   ],
+   "sims": 172,
+   "cost_usd": 0.03132,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "swap_pins",
+     "ref": "Q1",
+     "pins": [
+      0,
+      2
+     ]
+    }
+   ],
+   "notes": [
+    "spec violation score 1.64; tried 171 single edits, 1 pass",
+    "best verified fix: swap Q1 pins 0 and 2"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 21.27
+  },
+  {
+   "id": "common_emitter_amp/open-1",
+   "base": "common_emitter_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "open",
+   "predicted_faulty": true,
+   "suspects": [
+    "Q1",
+    "R2",
+    "VCC",
+    "Vin",
+    "RC"
+   ],
+   "sims": 195,
+   "cost_usd": 0.03208,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "rewire",
+     "ref": "Q1",
+     "pin": 0,
+     "node": "c"
+    }
+   ],
+   "notes": [
+    "spec violation score 12.13; tried 194 single edits, 1 pass",
+    "best verified fix: move Q1 pin 0 to node c"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 24.08
+  },
+  {
+   "id": "common_emitter_amp/open-2",
+   "base": "common_emitter_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "open",
+   "predicted_faulty": true,
+   "suspects": [
+    "R2",
+    "R1",
+    "RE",
+    "Vin",
+    "RC"
+   ],
+   "sims": 195,
+   "cost_usd": 0.02867,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "rewire",
+     "ref": "R2",
+     "pin": 0,
+     "node": "b"
+    }
+   ],
+   "notes": [
+    "spec violation score 1.22; tried 194 single edits, 1 pass",
+    "best verified fix: move R2 pin 0 to node b"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 24.41
+  },
+  {
+   "id": "common_emitter_amp/open-3",
+   "base": "common_emitter_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "open",
+   "predicted_faulty": true,
+   "suspects": [
+    "C1",
+    "RL",
+    "CE",
+    "R2",
+    "VCC"
+   ],
+   "sims": 195,
+   "cost_usd": 0.03207,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "rewire",
+     "ref": "C1",
+     "pin": 1,
+     "node": "b"
+    }
+   ],
+   "notes": [
+    "spec violation score 11.45; tried 194 single edits, 1 pass",
+    "best verified fix: move C1 pin 1 to node b"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 24.36
+  },
+  {
+   "id": "common_emitter_amp/short-1",
+   "base": "common_emitter_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "short",
+   "predicted_faulty": true,
+   "suspects": [
+    "R3",
+    "Vin",
+    "Q1",
+    "C2",
+    "CE"
+   ],
+   "sims": 189,
+   "cost_usd": 0.03752,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "remove",
+     "ref": "R3"
+    }
+   ],
+   "notes": [
+    "spec violation score 3.71; tried 188 single edits, 3 pass",
+    "best verified fix: remove R3"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 23.89
+  },
+  {
+   "id": "common_emitter_amp/short-2",
+   "base": "common_emitter_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "short",
+   "predicted_faulty": true,
+   "suspects": [
+    "R3",
+    "R1",
+    "VCC",
+    "RC",
+    "Q1"
+   ],
+   "sims": 189,
+   "cost_usd": 0.03534,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "remove",
+     "ref": "R3"
+    }
+   ],
+   "notes": [
+    "spec violation score 2.38; tried 188 single edits, 3 pass",
+    "best verified fix: remove R3"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 23.88
+  },
+  {
+   "id": "common_emitter_amp/short-3",
+   "base": "common_emitter_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "short",
+   "predicted_faulty": true,
+   "suspects": [
+    "R3",
+    "VCC",
+    "C2",
+    "CE",
+    "C1"
+   ],
+   "sims": 189,
+   "cost_usd": 0.0284,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "remove",
+     "ref": "R3"
+    }
+   ],
+   "notes": [
+    "spec violation score 3.23; tried 188 single edits, 4 pass",
+    "best verified fix: remove R3"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 23.99
+  },
+  {
+   "id": "common_emitter_amp/miswire-1",
+   "base": "common_emitter_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "miswire",
+   "predicted_faulty": true,
+   "suspects": [
+    "RC",
+    "CE",
+    "C2",
+    "Vin",
+    "C1"
+   ],
+   "sims": 172,
+   "cost_usd": 0.03017,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "rewire",
+     "ref": "RC",
+     "pin": 1,
+     "node": "c"
+    }
+   ],
+   "notes": [
+    "spec violation score 1.80; tried 171 single edits, 1 pass",
+    "best verified fix: move RC pin 1 to node c"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 20.92
+  },
+  {
+   "id": "common_emitter_amp/miswire-2",
+   "base": "common_emitter_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "miswire",
+   "predicted_faulty": true,
+   "suspects": [
+    "RL",
+    "R2",
+    "Vin",
+    "R1",
+    "CE"
+   ],
+   "sims": 172,
+   "cost_usd": 0.03634,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "rewire",
+     "ref": "RL",
+     "pin": 0,
+     "node": "out"
+    }
+   ],
+   "notes": [
+    "spec violation score 2.24; tried 171 single edits, 2 pass",
+    "best verified fix: move RL pin 0 to node out"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 17.52
+  },
+  {
+   "id": "common_emitter_amp/miswire-3",
+   "base": "common_emitter_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "miswire",
+   "predicted_faulty": true,
+   "suspects": [
+    "C2",
+    "CE",
+    "C1",
+    "RE",
+    "RL"
+   ],
+   "sims": 172,
+   "cost_usd": 0.03112,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "rewire",
+     "ref": "C2",
+     "pin": 0,
+     "node": "c"
+    }
+   ],
+   "notes": [
+    "spec violation score 1.22; tried 171 single edits, 1 pass",
+    "best verified fix: move C2 pin 0 to node c"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 14.57
+  },
+  {
+   "id": "half_wave_rectifier/clean-0",
+   "base": "half_wave_rectifier",
+   "split": "dev",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "cost_usd": 0.03282,
+   "truncated": false,
+   "fix": null,
+   "notes": [
+    "circuit meets the spec"
+   ],
+   "seconds": 0.55
+  },
+  {
+   "id": "half_wave_rectifier/clean-1",
+   "base": "half_wave_rectifier",
+   "split": "dev",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "cost_usd": 0.02908,
+   "truncated": false,
+   "fix": null,
+   "notes": [
+    "circuit meets the spec"
+   ],
+   "seconds": 0.47
+  },
+  {
+   "id": "half_wave_rectifier/clean-2",
+   "base": "half_wave_rectifier",
+   "split": "dev",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "cost_usd": 0.04684,
+   "truncated": false,
+   "fix": null,
+   "notes": [
+    "circuit meets the spec"
+   ],
+   "seconds": 0.52
+  },
+  {
+   "id": "half_wave_rectifier/clean-3",
+   "base": "half_wave_rectifier",
+   "split": "dev",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "cost_usd": 0.03136,
+   "truncated": false,
+   "fix": null,
+   "notes": [
+    "circuit meets the spec"
+   ],
+   "seconds": 0.54
+  },
+  {
+   "id": "half_wave_rectifier/clean-4",
+   "base": "half_wave_rectifier",
+   "split": "dev",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "cost_usd": 0.03282,
+   "truncated": false,
+   "fix": null,
+   "notes": [
+    "circuit meets the spec"
+   ],
+   "seconds": 0.57
+  },
+  {
+   "id": "half_wave_rectifier/wrong_value-1",
+   "base": "half_wave_rectifier",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "wrong_value",
+   "predicted_faulty": true,
+   "suspects": [
+    "RL",
+    "C1",
+    "D1",
+    "Vin"
+   ],
+   "sims": 25,
+   "cost_usd": 0.03172,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "set_value",
+     "ref": "RL",
+     "value": "10k"
+    }
+   ],
+   "notes": [
+    "spec violation score 3.53; tried 24 single edits, 6 pass",
+    "best verified fix: set RL to 10k"
+   ],
+   "top1": false,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": false,
+   "seconds": 4.0
+  },
+  {
+   "id": "half_wave_rectifier/wrong_value-2",
+   "base": "half_wave_rectifier",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "wrong_value",
+   "predicted_faulty": true,
+   "suspects": [
+    "RL",
+    "C1",
+    "D1",
+    "Vin"
+   ],
+   "sims": 25,
+   "cost_usd": 0.03257,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "set_value",
+     "ref": "RL",
+     "value": "1k"
+    }
+   ],
+   "notes": [
+    "spec violation score 3.49; tried 24 single edits, 6 pass",
+    "best verified fix: set RL to 1k"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 4.02
+  },
+  {
+   "id": "half_wave_rectifier/unit_error-1",
+   "base": "half_wave_rectifier",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "unit_error",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "cost_usd": 0.0412,
+   "truncated": false,
+   "fix": null,
+   "notes": [
+    "circuit meets the spec"
+   ],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.32
+  },
+  {
+   "id": "half_wave_rectifier/unit_error-2",
+   "base": "half_wave_rectifier",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "unit_error",
+   "predicted_faulty": true,
+   "suspects": [
+    "RL",
+    "C1",
+    "Vin",
+    "D1"
+   ],
+   "sims": 25,
+   "cost_usd": 0.03125,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "set_value",
+     "ref": "RL",
+     "value": "1Meg"
+    }
+   ],
+   "notes": [
+    "spec violation score 4.39; tried 24 single edits, 2 pass",
+    "best verified fix: set RL to 1Meg"
+   ],
+   "top1": false,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": false,
+   "seconds": 4.26
+  },
+  {
+   "id": "half_wave_rectifier/unit_error-3",
+   "base": "half_wave_rectifier",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "unit_error",
+   "predicted_faulty": true,
+   "suspects": [
+    "RL",
+    "C1",
+    "D1",
+    "Vin"
+   ],
+   "sims": 25,
+   "cost_usd": 0.03127,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "set_value",
+     "ref": "RL",
+     "value": "1k"
+    }
+   ],
+   "notes": [
+    "spec violation score 5.11; tried 24 single edits, 3 pass",
+    "best verified fix: set RL to 1k"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 4.18
+  },
+  {
+   "id": "half_wave_rectifier/reversed-1",
+   "base": "half_wave_rectifier",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "reversed",
+   "predicted_faulty": true,
+   "suspects": [
+    "D1",
+    "Vin",
+    "RL"
+   ],
+   "sims": 25,
+   "cost_usd": 0.03132,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "swap_pins",
+     "ref": "D1",
+     "pins": [
+      0,
+      1
+     ]
+    }
+   ],
+   "notes": [
+    "spec violation score 3.54; tried 24 single edits, 1 pass",
+    "best verified fix: swap D1 pins 0 and 1"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 4.29
+  },
+  {
+   "id": "half_wave_rectifier/open-1",
+   "base": "half_wave_rectifier",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "open",
+   "predicted_faulty": true,
+   "suspects": [
+    "Vin",
+    "RL",
+    "C1"
+   ],
+   "sims": 33,
+   "cost_usd": 0.03487,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "rewire",
+     "ref": "Vin",
+     "pin": 1,
+     "node": "0"
+    }
+   ],
+   "notes": [
+    "spec violation score 3.24; tried 32 single edits, 1 pass",
+    "best verified fix: move Vin pin 1 to node 0"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 5.05
+  },
+  {
+   "id": "half_wave_rectifier/open-2",
+   "base": "half_wave_rectifier",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "open",
+   "predicted_faulty": true,
+   "suspects": [
+    "D1",
+    "RL",
+    "Vin"
+   ],
+   "sims": 33,
+   "cost_usd": 0.03526,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "rewire",
+     "ref": "D1",
+     "pin": 1,
+     "node": "out"
+    }
+   ],
+   "notes": [
+    "spec violation score 3.27; tried 32 single edits, 1 pass",
+    "best verified fix: move D1 pin 1 to node out"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 5.59
+  },
+  {
+   "id": "half_wave_rectifier/open-3",
+   "base": "half_wave_rectifier",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "open",
+   "predicted_faulty": true,
+   "suspects": [
+    "C1",
+    "RL",
+    "Vin",
+    "D1"
+   ],
+   "sims": 33,
+   "cost_usd": 0.03257,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "rewire",
+     "ref": "C1",
+     "pin": 1,
+     "node": "0"
+    }
+   ],
+   "notes": [
+    "spec violation score 5.45; tried 32 single edits, 1 pass",
+    "best verified fix: move C1 pin 1 to node 0"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 5.55
+  },
+  {
+   "id": "half_wave_rectifier/short-1",
+   "base": "half_wave_rectifier",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "short",
+   "predicted_faulty": true,
+   "suspects": [
+    "R1",
+    "C1",
+    "RL"
+   ],
+   "sims": 34,
+   "cost_usd": 0.04571,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "remove",
+     "ref": "R1"
+    }
+   ],
+   "notes": [
+    "spec violation score 1.91; tried 33 single edits, 2 pass",
+    "best verified fix: remove R1"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 5.75
+  },
+  {
+   "id": "half_wave_rectifier/short-2",
+   "base": "half_wave_rectifier",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "short",
+   "predicted_faulty": true,
+   "suspects": [
+    "R1",
+    "C1",
+    "RL"
+   ],
+   "sims": 34,
+   "cost_usd": 0.04571,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "remove",
+     "ref": "R1"
+    }
+   ],
+   "notes": [
+    "spec violation score 1.91; tried 33 single edits, 2 pass",
+    "best verified fix: remove R1"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 5.72
+  },
+  {
+   "id": "half_wave_rectifier/short-3",
+   "base": "half_wave_rectifier",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "short",
+   "predicted_faulty": true,
+   "suspects": [
+    "R1",
+    "Vin",
+    "D1",
+    "RL",
+    "C1"
+   ],
+   "sims": 34,
+   "cost_usd": 0.03192,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "remove",
+     "ref": "R1"
+    }
+   ],
+   "notes": [
+    "spec violation score 12.63; tried 33 single edits, 2 pass",
+    "best verified fix: remove R1"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 5.54
+  },
+  {
+   "id": "half_wave_rectifier/miswire-1",
+   "base": "half_wave_rectifier",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "miswire",
+   "predicted_faulty": true,
+   "suspects": [
+    "C1",
+    "Vin",
+    "RL",
+    "D1"
+   ],
+   "sims": 25,
+   "cost_usd": 0.03142,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "rewire",
+     "ref": "C1",
+     "pin": 1,
+     "node": "0"
+    }
+   ],
+   "notes": [
+    "spec violation score 12.46; tried 24 single edits, 1 pass",
+    "best verified fix: move C1 pin 1 to node 0"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 4.72
+  },
+  {
+   "id": "half_wave_rectifier/miswire-2",
+   "base": "half_wave_rectifier",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "miswire",
+   "predicted_faulty": true,
+   "suspects": [
+    "C1",
+    "D1",
+    "RL"
+   ],
+   "sims": 25,
+   "cost_usd": 0.0294,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "rewire",
+     "ref": "C1",
+     "pin": 0,
+     "node": "out"
+    }
+   ],
+   "notes": [
+    "spec violation score 4.35; tried 24 single edits, 1 pass",
+    "best verified fix: move C1 pin 0 to node out"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 4.25
+  },
+  {
+   "id": "half_wave_rectifier/miswire-3",
+   "base": "half_wave_rectifier",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "miswire",
+   "predicted_faulty": true,
+   "suspects": [
+    "D1",
+    "RL"
+   ],
+   "sims": 25,
+   "cost_usd": 0.03415,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "rewire",
+     "ref": "D1",
+     "pin": 0,
+     "node": "in"
+    }
+   ],
+   "notes": [
+    "spec violation score 3.30; tried 24 single edits, 1 pass",
+    "best verified fix: move D1 pin 0 to node in"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 2.89
+  },
+  {
+   "id": "inverting_amp/clean-0",
+   "base": "inverting_amp",
+   "split": "dev",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "cost_usd": 0.02849,
+   "truncated": false,
+   "fix": null,
+   "notes": [
+    "circuit meets the spec"
+   ],
+   "seconds": 0.66
+  },
+  {
+   "id": "inverting_amp/clean-1",
+   "base": "inverting_amp",
+   "split": "dev",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "cost_usd": 0.03071,
+   "truncated": false,
+   "fix": null,
+   "notes": [
+    "circuit meets the spec"
+   ],
+   "seconds": 0.6
+  },
+  {
+   "id": "inverting_amp/clean-2",
+   "base": "inverting_amp",
+   "split": "dev",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "cost_usd": 0.03498,
+   "truncated": false,
+   "fix": null,
+   "notes": [
+    "circuit meets the spec"
+   ],
+   "seconds": 0.54
+  },
+  {
+   "id": "inverting_amp/clean-3",
+   "base": "inverting_amp",
+   "split": "dev",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "cost_usd": 0.02969,
+   "truncated": false,
+   "fix": null,
+   "notes": [
+    "circuit meets the spec"
+   ],
+   "seconds": 0.55
+  },
+  {
+   "id": "inverting_amp/clean-4",
+   "base": "inverting_amp",
+   "split": "dev",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "cost_usd": 0.02846,
+   "truncated": false,
+   "fix": null,
+   "notes": [
+    "circuit meets the spec"
+   ],
+   "seconds": 0.46
+  },
+  {
+   "id": "inverting_amp/wrong_value-1",
+   "base": "inverting_amp",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "wrong_value",
+   "predicted_faulty": true,
+   "suspects": [
+    "R1",
+    "R2",
+    "Vin",
+    "X1",
+    "VCC"
+   ],
+   "sims": 63,
+   "cost_usd": 0.02694,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "set_value",
+     "ref": "R1",
+     "value": "100k"
+    }
+   ],
+   "notes": [
+    "spec violation score 11.00; tried 62 single edits, 2 pass",
+    "best verified fix: set R1 to 100k"
+   ],
+   "top1": false,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": false,
+   "seconds": 8.81
+  },
+  {
+   "id": "inverting_amp/wrong_value-2",
+   "base": "inverting_amp",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "wrong_value",
+   "predicted_faulty": true,
+   "suspects": [
+    "R1",
+    "R2",
+    "Vin",
+    "X1",
+    "VCC"
+   ],
+   "sims": 63,
+   "cost_usd": 0.02524,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "set_value",
+     "ref": "R1",
+     "value": "10k"
+    }
+   ],
+   "notes": [
+    "spec violation score 11.28; tried 62 single edits, 2 pass",
+    "best verified fix: set R1 to 10k"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 8.81
+  },
+  {
+   "id": "inverting_amp/wrong_value-3",
+   "base": "inverting_amp",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "wrong_value",
+   "predicted_faulty": true,
+   "suspects": [
+    "R1",
+    "R2",
+    "Vin",
+    "X1",
+    "VEE"
+   ],
+   "sims": 63,
+   "cost_usd": 0.02523,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "set_value",
+     "ref": "R1",
+     "value": "1k"
+    }
+   ],
+   "notes": [
+    "spec violation score 2.29; tried 62 single edits, 2 pass",
+    "best verified fix: set R1 to 1k"
+   ],
+   "top1": false,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": false,
+   "seconds": 8.95
+  },
+  {
+   "id": "inverting_amp/unit_error-1",
+   "base": "inverting_amp",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "unit_error",
+   "predicted_faulty": true,
+   "suspects": [
+    "R1",
+    "R2",
+    "Vin",
+    "X1",
+    "VCC"
+   ],
+   "sims": 63,
+   "cost_usd": 0.02534,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "set_value",
+     "ref": "R1",
+     "value": "10k"
+    }
+   ],
+   "notes": [
+    "spec violation score 12.89; tried 62 single edits, 2 pass",
+    "best verified fix: set R1 to 10k"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 8.93
+  },
+  {
+   "id": "inverting_amp/unit_error-2",
+   "base": "inverting_amp",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "unit_error",
+   "predicted_faulty": true,
+   "suspects": [
+    "R1",
+    "R2",
+    "Vin",
+    "X1",
+    "VCC"
+   ],
+   "sims": 63,
+   "cost_usd": 0.02743,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "set_value",
+     "ref": "R1",
+     "value": "10k"
+    }
+   ],
+   "notes": [
+    "spec violation score 5.14; tried 62 single edits, 2 pass",
+    "best verified fix: set R1 to 10k"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 8.98
+  },
+  {
+   "id": "inverting_amp/unit_error-3",
+   "base": "inverting_amp",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "unit_error",
+   "predicted_faulty": true,
+   "suspects": [
+    "R1",
+    "R2",
+    "Vin",
+    "X1"
+   ],
+   "sims": 63,
+   "cost_usd": 0.02439,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "set_value",
+     "ref": "R1",
+     "value": "10"
+    }
+   ],
+   "notes": [
+    "spec violation score 5.10; tried 62 single edits, 2 pass",
+    "best verified fix: set R1 to 10"
+   ],
+   "top1": false,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": false,
+   "seconds": 8.88
+  },
+  {
+   "id": "inverting_amp/reversed-1",
+   "base": "inverting_amp",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "reversed",
+   "predicted_faulty": true,
+   "suspects": [
+    "VCC",
+    "Vin",
+    "X1",
+    "R2",
+    "R1"
+   ],
+   "sims": 63,
+   "cost_usd": 0.02854,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "swap_pins",
+     "ref": "VCC",
+     "pins": [
+      0,
+      1
+     ]
+    }
+   ],
+   "notes": [
+    "spec violation score 27.42; tried 62 single edits, 1 pass",
+    "best verified fix: swap VCC pins 0 and 1"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 10.44
+  },
+  {
+   "id": "inverting_amp/reversed-2",
+   "base": "inverting_amp",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "reversed",
+   "predicted_faulty": true,
+   "suspects": [
+    "VEE",
+    "Vin",
+    "X1",
+    "VCC",
+    "R1"
+   ],
+   "sims": 63,
+   "cost_usd": 0.02764,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "swap_pins",
+     "ref": "VEE",
+     "pins": [
+      0,
+      1
+     ]
+    }
+   ],
+   "notes": [
+    "spec violation score 27.52; tried 62 single edits, 1 pass",
+    "best verified fix: swap VEE pins 0 and 1"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 9.2
+  },
+  {
+   "id": "inverting_amp/swapped_inputs-1",
+   "base": "inverting_amp",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "swapped_inputs",
+   "predicted_faulty": true,
+   "suspects": [
+    "X1",
+    "Vin",
+    "R1",
+    "R2",
+    "VCC"
+   ],
+   "sims": 63,
+   "cost_usd": 0.04249,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "swap_pins",
+     "ref": "X1",
+     "pins": [
+      0,
+      1
+     ]
+    }
+   ],
+   "notes": [
+    "spec violation score 21.05; tried 62 single edits, 1 pass",
+    "best verified fix: swap X1 pins 0 and 1"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 10.8
+  },
+  {
+   "id": "inverting_amp/open-1",
+   "base": "inverting_amp",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "open",
+   "predicted_faulty": true,
+   "suspects": [
+    "VCC",
+    "Vin",
+    "X1",
+    "VEE",
+    "R1"
+   ],
+   "sims": 78,
+   "cost_usd": 0.02702,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "rewire",
+     "ref": "VCC",
+     "pin": 1,
+     "node": "0"
+    }
+   ],
+   "notes": [
+    "spec violation score 24.18; tried 77 single edits, 3 pass",
+    "best verified fix: move VCC pin 1 to node 0"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 11.38
+  },
+  {
+   "id": "inverting_amp/open-2",
+   "base": "inverting_amp",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "open",
+   "predicted_faulty": true,
+   "suspects": [
+    "VEE",
+    "Vin",
+    "X1",
+    "R1",
+    "VCC"
+   ],
+   "sims": 78,
+   "cost_usd": 0.02829,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "rewire",
+     "ref": "VEE",
+     "pin": 1,
+     "node": "0"
+    }
+   ],
+   "notes": [
+    "spec violation score 27.32; tried 77 single edits, 3 pass",
+    "best verified fix: move VEE pin 1 to node 0"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 10.88
+  },
+  {
+   "id": "inverting_amp/open-3",
+   "base": "inverting_amp",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "open",
+   "predicted_faulty": true,
+   "suspects": [
+    "R2",
+    "Vin",
+    "R1",
+    "VEE",
+    "VCC"
+   ],
+   "sims": 78,
+   "cost_usd": 0.0265,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "rewire",
+     "ref": "R2",
+     "pin": 0,
+     "node": "inv"
+    }
+   ],
+   "notes": [
+    "spec violation score 8.28; tried 77 single edits, 1 pass",
+    "best verified fix: move R2 pin 0 to node inv"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 11.1
+  },
+  {
+   "id": "inverting_amp/short-1",
+   "base": "inverting_amp",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "short",
+   "predicted_faulty": true,
+   "suspects": [
+    "R3",
+    "Vin",
+    "X1",
+    "R2",
+    "R1"
+   ],
+   "sims": 78,
+   "cost_usd": 0.02597,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "remove",
+     "ref": "R3"
+    }
+   ],
+   "notes": [
+    "spec violation score 8.28; tried 77 single edits, 4 pass",
+    "best verified fix: remove R3"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 10.85
+  },
+  {
+   "id": "inverting_amp/short-2",
+   "base": "inverting_amp",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "short",
+   "predicted_faulty": true,
+   "suspects": [
+    "R3",
+    "Vin",
+    "X1",
+    "VEE",
+    "R1"
+   ],
+   "sims": 78,
+   "cost_usd": 0.02644,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "remove",
+     "ref": "R3"
+    }
+   ],
+   "notes": [
+    "spec violation score 11.14; tried 77 single edits, 1 pass",
+    "best verified fix: remove R3"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 10.99
+  },
+  {
+   "id": "inverting_amp/miswire-1",
+   "base": "inverting_amp",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "miswire",
+   "predicted_faulty": true,
+   "suspects": [
+    "VCC",
+    "VEE",
+    "R2",
+    "R1",
+    "X1"
+   ],
+   "sims": 63,
+   "cost_usd": 0.04172,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "rewire",
+     "ref": "VCC",
+     "pin": 1,
+     "node": "inv"
+    }
+   ],
+   "notes": [
+    "spec violation score 10.43; tried 62 single edits, 4 pass",
+    "best verified fix: move VCC pin 1 to node inv"
+   ],
+   "top1": false,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": false,
+   "seconds": 9.91
+  },
+  {
+   "id": "inverting_amp/miswire-2",
+   "base": "inverting_amp",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "miswire",
+   "predicted_faulty": true,
+   "suspects": [
+    "VCC",
+    "Vin"
+   ],
+   "sims": 63,
+   "cost_usd": 0.02698,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "rewire",
+     "ref": "VCC",
+     "pin": 0,
+     "node": "vcc"
+    }
+   ],
+   "notes": [
+    "spec violation score 26.05; tried 62 single edits, 1 pass",
+    "best verified fix: move VCC pin 0 to node vcc"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 8.64
+  },
+  {
+   "id": "inverting_amp/miswire-3",
+   "base": "inverting_amp",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "miswire",
+   "predicted_faulty": true,
+   "suspects": [
+    "X1",
+    "R1",
+    "Vin",
+    "R2",
+    "VEE"
+   ],
+   "sims": 63,
+   "cost_usd": 0.03071,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "rewire",
+     "ref": "X1",
+     "pin": 0,
+     "node": "0"
+    }
+   ],
+   "notes": [
+    "spec violation score 2.41; tried 62 single edits, 1 pass",
+    "best verified fix: move X1 pin 0 to node 0"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 4.68
+  },
+  {
+   "id": "led_driver/clean-0",
+   "base": "led_driver",
+   "split": "dev",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "cost_usd": 0.01808,
+   "truncated": false,
+   "fix": null,
+   "notes": [
+    "circuit meets the spec"
+   ],
+   "seconds": 0.63
+  },
+  {
+   "id": "led_driver/clean-1",
+   "base": "led_driver",
+   "split": "dev",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "cost_usd": 0.0228,
+   "truncated": false,
+   "fix": null,
+   "notes": [
+    "circuit meets the spec"
+   ],
+   "seconds": 0.57
+  },
+  {
+   "id": "led_driver/clean-2",
+   "base": "led_driver",
+   "split": "dev",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "cost_usd": 0.0197,
+   "truncated": false,
+   "fix": null,
+   "notes": [
+    "circuit meets the spec"
+   ],
+   "seconds": 0.61
+  },
+  {
+   "id": "led_driver/clean-3",
+   "base": "led_driver",
+   "split": "dev",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "cost_usd": 0.02198,
+   "truncated": false,
+   "fix": null,
+   "notes": [
+    "circuit meets the spec"
+   ],
+   "seconds": 0.6
+  },
+  {
+   "id": "led_driver/clean-4",
+   "base": "led_driver",
+   "split": "dev",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "cost_usd": 0.01985,
+   "truncated": false,
+   "fix": null,
+   "notes": [
+    "circuit meets the spec"
+   ],
+   "seconds": 0.61
+  },
+  {
+   "id": "led_driver/wrong_value-1",
+   "base": "led_driver",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "wrong_value",
+   "predicted_faulty": true,
+   "suspects": [
+    "R1"
+   ],
+   "sims": 17,
+   "cost_usd": 0.01887,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "set_value",
+     "ref": "R1",
+     "value": "220"
+    }
+   ],
+   "notes": [
+    "spec violation score 0.52; tried 16 single edits, 1 pass",
+    "best verified fix: set R1 to 220"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 2.23
+  },
+  {
+   "id": "led_driver/wrong_value-2",
+   "base": "led_driver",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "wrong_value",
+   "predicted_faulty": true,
+   "suspects": [
+    "R1",
+    "D1",
+    "V1"
+   ],
+   "sims": 17,
+   "cost_usd": 0.01875,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "set_value",
+     "ref": "R1",
+     "value": "220"
+    }
+   ],
+   "notes": [
+    "spec violation score 10.76; tried 16 single edits, 1 pass",
+    "best verified fix: set R1 to 220"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 2.2
+  },
+  {
+   "id": "led_driver/unit_error-1",
+   "base": "led_driver",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "unit_error",
+   "predicted_faulty": true,
+   "suspects": [
+    "R1",
+    "D1",
+    "V1"
+   ],
+   "sims": 17,
+   "cost_usd": 0.01861,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "set_value",
+     "ref": "R1",
+     "value": "220"
+    }
+   ],
+   "notes": [
+    "spec violation score 21.54; tried 16 single edits, 1 pass",
+    "best verified fix: set R1 to 220"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 2.54
+  },
+  {
+   "id": "led_driver/unit_error-2",
+   "base": "led_driver",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "unit_error",
+   "predicted_faulty": true,
+   "suspects": [
+    "R1"
+   ],
+   "sims": 17,
+   "cost_usd": 0.01723,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "set_value",
+     "ref": "R1",
+     "value": "220"
+    }
+   ],
+   "notes": [
+    "spec violation score 1.25; tried 16 single edits, 1 pass",
+    "best verified fix: set R1 to 220"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 2.42
+  },
+  {
+   "id": "led_driver/reversed-1",
+   "base": "led_driver",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "reversed",
+   "predicted_faulty": true,
+   "suspects": [
+    "V1",
+    "R1",
+    "D1"
+   ],
+   "sims": 17,
+   "cost_usd": 0.03331,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "swap_pins",
+     "ref": "V1",
+     "pins": [
+      0,
+      1
+     ]
+    }
+   ],
+   "notes": [
+    "spec violation score 5.75; tried 16 single edits, 1 pass",
+    "best verified fix: swap V1 pins 0 and 1"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 2.39
+  },
+  {
+   "id": "led_driver/reversed-2",
+   "base": "led_driver",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "reversed",
+   "predicted_faulty": true,
+   "suspects": [
+    "D1",
+    "V1",
+    "R1"
+   ],
+   "sims": 17,
+   "cost_usd": 0.02107,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "swap_pins",
+     "ref": "D1",
+     "pins": [
+      0,
+      1
+     ]
+    }
+   ],
+   "notes": [
+    "spec violation score 2.68; tried 16 single edits, 1 pass",
+    "best verified fix: swap D1 pins 0 and 1"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 2.78
+  },
+  {
+   "id": "led_driver/open-1",
+   "base": "led_driver",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "open",
+   "predicted_faulty": true,
+   "suspects": [
+    "V1",
+    "D1",
+    "R1"
+   ],
+   "sims": 23,
+   "cost_usd": 0.02348,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "rewire",
+     "ref": "V1",
+     "pin": 1,
+     "node": "0"
+    }
+   ],
+   "notes": [
+    "spec violation score 3.84; tried 22 single edits, 1 pass",
+    "best verified fix: move V1 pin 1 to node 0"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 2.54
+  },
+  {
+   "id": "led_driver/open-2",
+   "base": "led_driver",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "open",
+   "predicted_faulty": true,
+   "suspects": [
+    "D1",
+    "V1",
+    "R1"
+   ],
+   "sims": 23,
+   "cost_usd": 0.02025,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "rewire",
+     "ref": "D1",
+     "pin": 1,
+     "node": "0"
+    }
+   ],
+   "notes": [
+    "spec violation score 3.49; tried 22 single edits, 1 pass",
+    "best verified fix: move D1 pin 1 to node 0"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 2.48
+  },
+  {
+   "id": "led_driver/open-3",
+   "base": "led_driver",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "open",
+   "predicted_faulty": true,
+   "suspects": [
+    "V1",
+    "R1"
+   ],
+   "sims": 23,
+   "cost_usd": 0.0203,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "rewire",
+     "ref": "V1",
+     "pin": 0,
+     "node": "n100"
+    }
+   ],
+   "notes": [
+    "spec violation score 2.06; tried 22 single edits, 2 pass",
+    "best verified fix: move V1 pin 0 to node n100"
+   ],
+   "top1": false,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": false,
+   "seconds": 2.47
+  },
+  {
+   "id": "led_driver/short-1",
+   "base": "led_driver",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "short",
+   "predicted_faulty": true,
+   "suspects": [
+    "R2",
+    "R1",
+    "D1"
+   ],
+   "sims": 26,
+   "cost_usd": 0.0183,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "remove",
+     "ref": "R2"
+    }
+   ],
+   "notes": [
+    "spec violation score 1.86; tried 25 single edits, 2 pass",
+    "best verified fix: remove R2"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 2.13
+  },
+  {
+   "id": "led_driver/short-2",
+   "base": "led_driver",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "short",
+   "predicted_faulty": true,
+   "suspects": [
+    "R2",
+    "V1",
+    "D1",
+    "R1"
+   ],
+   "sims": 26,
+   "cost_usd": 0.01941,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "remove",
+     "ref": "R2"
+    }
+   ],
+   "notes": [
+    "spec violation score 12.16; tried 25 single edits, 2 pass",
+    "best verified fix: remove R2"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 2.31
+  },
+  {
+   "id": "led_driver/miswire-1",
+   "base": "led_driver",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "miswire",
+   "predicted_faulty": true,
+   "suspects": [
+    "D1",
+    "V1",
+    "R1"
+   ],
+   "sims": 17,
+   "cost_usd": 0.02064,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "rewire",
+     "ref": "D1",
+     "pin": 0,
+     "node": "a"
+    }
+   ],
+   "notes": [
+    "spec violation score 12.18; tried 16 single edits, 1 pass",
+    "best verified fix: move D1 pin 0 to node a"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 2.01
+  },
+  {
+   "id": "led_driver/miswire-2",
+   "base": "led_driver",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "miswire",
+   "predicted_faulty": true,
+   "suspects": [
+    "D1",
+    "R1"
+   ],
+   "sims": 17,
+   "cost_usd": 0.02095,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "rewire",
+     "ref": "D1",
+     "pin": 1,
+     "node": "0"
+    }
+   ],
+   "notes": [
+    "spec violation score 2.57; tried 16 single edits, 1 pass",
+    "best verified fix: move D1 pin 1 to node 0"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 1.56
+  },
+  {
+   "id": "led_driver/miswire-3",
+   "base": "led_driver",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "miswire",
+   "predicted_faulty": true,
+   "suspects": [
+    "V1",
+    "R1"
+   ],
+   "sims": 17,
+   "cost_usd": 0.02682,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "rewire",
+     "ref": "V1",
+     "pin": 1,
+     "node": "0"
+    }
+   ],
+   "notes": [
+    "spec violation score 1.70; tried 16 single edits, 1 pass",
+    "best verified fix: move V1 pin 1 to node 0"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 1.45
+  },
+  {
+   "id": "noninverting_amp/clean-0",
+   "base": "noninverting_amp",
+   "split": "test",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "cost_usd": 0.02259,
+   "truncated": false,
+   "fix": null,
+   "notes": [
+    "circuit meets the spec"
+   ],
+   "seconds": 0.56
+  },
+  {
+   "id": "noninverting_amp/clean-1",
+   "base": "noninverting_amp",
+   "split": "test",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "cost_usd": 0.02765,
+   "truncated": false,
+   "fix": null,
+   "notes": [
+    "circuit meets the spec"
+   ],
+   "seconds": 0.27
+  },
+  {
+   "id": "noninverting_amp/clean-2",
+   "base": "noninverting_amp",
+   "split": "test",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "cost_usd": 0.02466,
+   "truncated": false,
+   "fix": null,
+   "notes": [
+    "circuit meets the spec"
+   ],
+   "seconds": 0.22
+  },
+  {
+   "id": "noninverting_amp/clean-3",
+   "base": "noninverting_amp",
+   "split": "test",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "cost_usd": 0.02356,
+   "truncated": false,
+   "fix": null,
+   "notes": [
+    "circuit meets the spec"
+   ],
+   "seconds": 0.24
+  },
+  {
+   "id": "noninverting_amp/clean-4",
+   "base": "noninverting_amp",
+   "split": "test",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "cost_usd": 0.02208,
+   "truncated": false,
+   "fix": null,
+   "notes": [
+    "circuit meets the spec"
+   ],
+   "seconds": 0.25
+  },
+  {
+   "id": "noninverting_amp/wrong_value-1",
+   "base": "noninverting_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "wrong_value",
+   "predicted_faulty": true,
+   "suspects": [
+    "R1",
+    "R2",
+    "VCC",
+    "VEE",
+    "X1"
+   ],
+   "sims": 64,
+   "cost_usd": 0.0225,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "set_value",
+     "ref": "R1",
+     "value": "1k"
+    }
+   ],
+   "notes": [
+    "spec violation score 1.45; tried 63 single edits, 2 pass",
+    "best verified fix: set R1 to 1k"
+   ],
+   "top1": false,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": false,
+   "seconds": 9.76
+  },
+  {
+   "id": "noninverting_amp/wrong_value-2",
+   "base": "noninverting_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "wrong_value",
+   "predicted_faulty": true,
+   "suspects": [
+    "R1",
+    "R2",
+    "Vin",
+    "VCC"
+   ],
+   "sims": 64,
+   "cost_usd": 0.02369,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "set_value",
+     "ref": "R1",
+     "value": "100k"
+    }
+   ],
+   "notes": [
+    "spec violation score 7.43; tried 63 single edits, 2 pass",
+    "best verified fix: set R1 to 100k"
+   ],
+   "top1": false,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": false,
+   "seconds": 10.74
+  },
+  {
+   "id": "noninverting_amp/wrong_value-3",
+   "base": "noninverting_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "wrong_value",
+   "predicted_faulty": true,
+   "suspects": [
+    "R1",
+    "R2",
+    "Vin",
+    "VEE",
+    "VCC"
+   ],
+   "sims": 64,
+   "cost_usd": 0.02231,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "set_value",
+     "ref": "R1",
+     "value": "10k"
+    }
+   ],
+   "notes": [
+    "spec violation score 7.45; tried 63 single edits, 2 pass",
+    "best verified fix: set R1 to 10k"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 10.71
+  },
+  {
+   "id": "noninverting_amp/unit_error-1",
+   "base": "noninverting_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "unit_error",
+   "predicted_faulty": true,
+   "suspects": [
+    "R1",
+    "R2",
+    "Vin",
+    "VCC",
+    "X1"
+   ],
+   "sims": 64,
+   "cost_usd": 0.02461,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "set_value",
+     "ref": "R1",
+     "value": "10k"
+    }
+   ],
+   "notes": [
+    "spec violation score 17.19; tried 63 single edits, 2 pass",
+    "best verified fix: set R1 to 10k"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 10.69
+  },
+  {
+   "id": "noninverting_amp/unit_error-2",
+   "base": "noninverting_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "unit_error",
+   "predicted_faulty": true,
+   "suspects": [
+    "R1",
+    "R2",
+    "VCC",
+    "VEE",
+    "X1"
+   ],
+   "sims": 64,
+   "cost_usd": 0.02126,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "set_value",
+     "ref": "R1",
+     "value": "10"
+    }
+   ],
+   "notes": [
+    "spec violation score 1.64; tried 63 single edits, 2 pass",
+    "best verified fix: set R1 to 10"
+   ],
+   "top1": false,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": false,
+   "seconds": 10.69
+  },
+  {
+   "id": "noninverting_amp/unit_error-3",
+   "base": "noninverting_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "unit_error",
+   "predicted_faulty": true,
+   "suspects": [
+    "R1",
+    "R2",
+    "Vin",
+    "VCC",
+    "X1"
+   ],
+   "sims": 64,
+   "cost_usd": 0.02175,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "set_value",
+     "ref": "R1",
+     "value": "10Meg"
+    }
+   ],
+   "notes": [
+    "spec violation score 17.12; tried 63 single edits, 2 pass",
+    "best verified fix: set R1 to 10Meg"
+   ],
+   "top1": false,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": false,
+   "seconds": 10.69
+  },
+  {
+   "id": "noninverting_amp/reversed-1",
+   "base": "noninverting_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "reversed",
+   "predicted_faulty": true,
+   "suspects": [
+    "VCC",
+    "Vin",
+    "X1",
+    "R2",
+    "R1"
+   ],
+   "sims": 64,
+   "cost_usd": 0.02711,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "swap_pins",
+     "ref": "VCC",
+     "pins": [
+      0,
+      1
+     ]
+    }
+   ],
+   "notes": [
+    "spec violation score 28.31; tried 63 single edits, 1 pass",
+    "best verified fix: swap VCC pins 0 and 1"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 10.69
+  },
+  {
+   "id": "noninverting_amp/reversed-2",
+   "base": "noninverting_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "reversed",
+   "predicted_faulty": true,
+   "suspects": [
+    "VEE",
+    "X1",
+    "Vin",
+    "R2",
+    "R1"
+   ],
+   "sims": 64,
+   "cost_usd": 0.03126,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "swap_pins",
+     "ref": "VEE",
+     "pins": [
+      0,
+      1
+     ]
+    }
+   ],
+   "notes": [
+    "spec violation score 24.05; tried 63 single edits, 1 pass",
+    "best verified fix: swap VEE pins 0 and 1"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 10.68
+  },
+  {
+   "id": "noninverting_amp/reversed-3",
+   "base": "noninverting_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "reversed",
+   "predicted_faulty": true,
+   "suspects": [
+    "Vin",
+    "VEE",
+    "X1",
+    "VCC",
+    "R1"
+   ],
+   "sims": 64,
+   "cost_usd": 0.02181,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "swap_pins",
+     "ref": "Vin",
+     "pins": [
+      0,
+      1
+     ]
+    }
+   ],
+   "notes": [
+    "spec violation score 5.74; tried 63 single edits, 1 pass",
+    "best verified fix: swap Vin pins 0 and 1"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 8.25
+  },
+  {
+   "id": "noninverting_amp/swapped_inputs-1",
+   "base": "noninverting_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "swapped_inputs",
+   "predicted_faulty": true,
+   "suspects": [
+    "X1",
+    "Vin",
+    "VEE",
+    "R2",
+    "R1"
+   ],
+   "sims": 64,
+   "cost_usd": 0.02586,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "swap_pins",
+     "ref": "X1",
+     "pins": [
+      0,
+      1
+     ]
+    }
+   ],
+   "notes": [
+    "spec violation score 25.86; tried 63 single edits, 1 pass",
+    "best verified fix: swap X1 pins 0 and 1"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 12.62
+  },
+  {
+   "id": "noninverting_amp/open-1",
+   "base": "noninverting_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "open",
+   "predicted_faulty": true,
+   "suspects": [
+    "X1",
+    "R1",
+    "R2",
+    "Vin",
+    "VEE"
+   ],
+   "sims": 79,
+   "cost_usd": 0.0222,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "rewire",
+     "ref": "X1",
+     "pin": 0,
+     "node": "in"
+    }
+   ],
+   "notes": [
+    "spec violation score 12.04; tried 78 single edits, 1 pass",
+    "best verified fix: move X1 pin 0 to node in"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 12.9
+  },
+  {
+   "id": "noninverting_amp/open-2",
+   "base": "noninverting_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "open",
+   "predicted_faulty": true,
+   "suspects": [
+    "VEE",
+    "Vin",
+    "R1",
+    "R2",
+    "X1"
+   ],
+   "sims": 79,
+   "cost_usd": 0.02351,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "rewire",
+     "ref": "VEE",
+     "pin": 1,
+     "node": "vcc"
+    }
+   ],
+   "notes": [
+    "spec violation score 22.05; tried 78 single edits, 4 pass",
+    "best verified fix: move VEE pin 1 to node vcc"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": false,
+   "seconds": 12.81
+  },
+  {
+   "id": "noninverting_amp/open-3",
+   "base": "noninverting_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "open",
+   "predicted_faulty": true,
+   "suspects": [
+    "Vin",
+    "R1",
+    "X1",
+    "VEE",
+    "R2"
+   ],
+   "sims": 79,
+   "cost_usd": 0.02304,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "rewire",
+     "ref": "Vin",
+     "pin": 1,
+     "node": "0"
+    }
+   ],
+   "notes": [
+    "spec violation score 11.90; tried 78 single edits, 1 pass",
+    "best verified fix: move Vin pin 1 to node 0"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 12.91
+  },
+  {
+   "id": "noninverting_amp/short-1",
+   "base": "noninverting_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "short",
+   "predicted_faulty": true,
+   "suspects": [
+    "R3",
+    "Vin",
+    "VCC",
+    "X1",
+    "R2"
+   ],
+   "sims": 79,
+   "cost_usd": 0.02474,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "remove",
+     "ref": "R3"
+    }
+   ],
+   "notes": [
+    "spec violation score 17.18; tried 78 single edits, 4 pass",
+    "best verified fix: remove R3"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 12.79
+  },
+  {
+   "id": "noninverting_amp/short-2",
+   "base": "noninverting_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "short",
+   "predicted_faulty": true,
+   "suspects": [
+    "R3",
+    "R1",
+    "Vin",
+    "R2",
+    "VCC"
+   ],
+   "sims": 79,
+   "cost_usd": 0.02219,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "remove",
+     "ref": "R3"
+    }
+   ],
+   "notes": [
+    "spec violation score 1.64; tried 78 single edits, 1 pass",
+    "best verified fix: remove R3"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 12.79
+  },
+  {
+   "id": "noninverting_amp/miswire-1",
+   "base": "noninverting_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "miswire",
+   "predicted_faulty": true,
+   "suspects": [
+    "X1",
+    "Vin",
+    "VCC",
+    "R2",
+    "R1"
+   ],
+   "sims": 64,
+   "cost_usd": 0.02319,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "rewire",
+     "ref": "X1",
+     "pin": 1,
+     "node": "fb"
+    }
+   ],
+   "notes": [
+    "spec violation score 22.07; tried 63 single edits, 1 pass",
+    "best verified fix: move X1 pin 1 to node fb"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 12.33
+  },
+  {
+   "id": "noninverting_amp/miswire-2",
+   "base": "noninverting_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "miswire",
+   "predicted_faulty": true,
+   "suspects": [
+    "VCC",
+    "Vin"
+   ],
+   "sims": 64,
+   "cost_usd": 0.02358,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "rewire",
+     "ref": "VCC",
+     "pin": 0,
+     "node": "vcc"
+    }
+   ],
+   "notes": [
+    "spec violation score 1000.00; tried 63 single edits, 1 pass",
+    "best verified fix: move VCC pin 0 to node vcc"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 8.06
+  },
+  {
+   "id": "noninverting_amp/miswire-3",
+   "base": "noninverting_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "miswire",
+   "predicted_faulty": true,
+   "suspects": [
+    "R2",
+    "R1",
+    "VCC",
+    "Vin",
+    "VEE"
+   ],
+   "sims": 64,
+   "cost_usd": 0.0218,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "rewire",
+     "ref": "R2",
+     "pin": 0,
+     "node": "out"
+    }
+   ],
+   "notes": [
+    "spec violation score 24.00; tried 63 single edits, 1 pass",
+    "best verified fix: move R2 pin 0 to node out"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 6.44
+  },
+  {
+   "id": "rc_highpass/clean-0",
+   "base": "rc_highpass",
+   "split": "test",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "cost_usd": 0.02149,
+   "truncated": false,
+   "fix": null,
+   "notes": [
+    "circuit meets the spec"
+   ],
+   "seconds": 0.27
+  },
+  {
+   "id": "rc_highpass/clean-1",
+   "base": "rc_highpass",
+   "split": "test",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "cost_usd": 0.02603,
+   "truncated": false,
+   "fix": null,
+   "notes": [
+    "circuit meets the spec"
+   ],
+   "seconds": 0.39
+  },
+  {
+   "id": "rc_highpass/clean-2",
+   "base": "rc_highpass",
+   "split": "test",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "cost_usd": 0.04833,
+   "truncated": false,
+   "fix": null,
+   "notes": [
+    "circuit meets the spec"
+   ],
+   "seconds": 0.57
+  },
+  {
+   "id": "rc_highpass/clean-3",
+   "base": "rc_highpass",
+   "split": "test",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "cost_usd": 0.02256,
+   "truncated": false,
+   "fix": null,
+   "notes": [
+    "circuit meets the spec"
+   ],
+   "seconds": 0.53
+  },
+  {
+   "id": "rc_highpass/clean-4",
+   "base": "rc_highpass",
+   "split": "test",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "cost_usd": 0.02338,
+   "truncated": false,
+   "fix": null,
+   "notes": [
+    "circuit meets the spec"
+   ],
+   "seconds": 0.41
+  },
+  {
+   "id": "rc_highpass/wrong_value-1",
+   "base": "rc_highpass",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "wrong_value",
+   "predicted_faulty": true,
+   "suspects": [
+    "C1",
+    "R1"
+   ],
+   "sims": 22,
+   "cost_usd": 0.02311,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "set_value",
+     "ref": "C1",
+     "value": "10n"
+    }
+   ],
+   "notes": [
+    "spec violation score 8.03; tried 21 single edits, 2 pass",
+    "best verified fix: set C1 to 10n"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 3.24
+  },
+  {
+   "id": "rc_highpass/wrong_value-2",
+   "base": "rc_highpass",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "wrong_value",
+   "predicted_faulty": true,
+   "suspects": [
+    "C1",
+    "R1",
+    "V1"
+   ],
+   "sims": 22,
+   "cost_usd": 0.02554,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "set_value",
+     "ref": "C1",
+     "value": "100n"
+    }
+   ],
+   "notes": [
+    "spec violation score 12.36; tried 21 single edits, 2 pass",
+    "best verified fix: set C1 to 100n"
+   ],
+   "top1": false,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": false,
+   "seconds": 3.18
+  },
+  {
+   "id": "rc_highpass/wrong_value-3",
+   "base": "rc_highpass",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "wrong_value",
+   "predicted_faulty": true,
+   "suspects": [
+    "C1",
+    "R1"
+   ],
+   "sims": 22,
+   "cost_usd": 0.02194,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "set_value",
+     "ref": "C1",
+     "value": "10n"
+    }
+   ],
+   "notes": [
+    "spec violation score 1.33; tried 21 single edits, 2 pass",
+    "best verified fix: set C1 to 10n"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 2.97
+  },
+  {
+   "id": "rc_highpass/unit_error-1",
+   "base": "rc_highpass",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "unit_error",
+   "predicted_faulty": true,
+   "suspects": [
+    "C1",
+    "R1",
+    "V1"
+   ],
+   "sims": 22,
+   "cost_usd": 0.02616,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "set_value",
+     "ref": "C1",
+     "value": "10n"
+    }
+   ],
+   "notes": [
+    "spec violation score 30.30; tried 21 single edits, 2 pass",
+    "best verified fix: set C1 to 10n"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 3.06
+  },
+  {
+   "id": "rc_highpass/unit_error-2",
+   "base": "rc_highpass",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "unit_error",
+   "predicted_faulty": true,
+   "suspects": [
+    "C1",
+    "R1"
+   ],
+   "sims": 22,
+   "cost_usd": 0.02226,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "set_value",
+     "ref": "C1",
+     "value": "10n"
+    }
+   ],
+   "notes": [
+    "spec violation score 1.98; tried 21 single edits, 2 pass",
+    "best verified fix: set C1 to 10n"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 3.26
+  },
+  {
+   "id": "rc_highpass/unit_error-3",
+   "base": "rc_highpass",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "unit_error",
+   "predicted_faulty": true,
+   "suspects": [
+    "C1",
+    "R1",
+    "V1"
+   ],
+   "sims": 22,
+   "cost_usd": 0.02258,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "set_value",
+     "ref": "C1",
+     "value": "10u"
+    }
+   ],
+   "notes": [
+    "spec violation score 20.20; tried 21 single edits, 2 pass",
+    "best verified fix: set C1 to 10u"
+   ],
+   "top1": false,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": false,
+   "seconds": 3.32
+  },
+  {
+   "id": "rc_highpass/open-1",
+   "base": "rc_highpass",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "open",
+   "predicted_faulty": true,
+   "suspects": [
+    "V1",
+    "R1",
+    "C1"
+   ],
+   "sims": 28,
+   "cost_usd": 0.02789,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "rewire",
+     "ref": "V1",
+     "pin": 0,
+     "node": "in"
+    }
+   ],
+   "notes": [
+    "spec violation score 40.00; tried 27 single edits, 1 pass",
+    "best verified fix: move V1 pin 0 to node in"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 3.51
+  },
+  {
+   "id": "rc_highpass/open-2",
+   "base": "rc_highpass",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "open",
+   "predicted_faulty": true,
+   "suspects": [
+    "R1"
+   ],
+   "sims": 28,
+   "cost_usd": 0.02241,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "rewire",
+     "ref": "R1",
+     "pin": 1,
+     "node": "0"
+    }
+   ],
+   "notes": [
+    "spec violation score 11.10; tried 27 single edits, 1 pass",
+    "best verified fix: move R1 pin 1 to node 0"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 3.15
+  },
+  {
+   "id": "rc_highpass/open-3",
+   "base": "rc_highpass",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "open",
+   "predicted_faulty": true,
+   "suspects": [
+    "R1"
+   ],
+   "sims": 28,
+   "cost_usd": 0.02679,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "rewire",
+     "ref": "R1",
+     "pin": 0,
+     "node": "out"
+    }
+   ],
+   "notes": [
+    "spec violation score 11.70; tried 27 single edits, 1 pass",
+    "best verified fix: move R1 pin 0 to node out"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 3.1
+  },
+  {
+   "id": "rc_highpass/short-1",
+   "base": "rc_highpass",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "short",
+   "predicted_faulty": true,
+   "suspects": [
+    "R2",
+    "V1",
+    "C1"
+   ],
+   "sims": 31,
+   "cost_usd": 0.02351,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "remove",
+     "ref": "R2"
+    }
+   ],
+   "notes": [
+    "spec violation score 20.20; tried 30 single edits, 2 pass",
+    "best verified fix: remove R2"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 3.32
+  },
+  {
+   "id": "rc_highpass/short-2",
+   "base": "rc_highpass",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "short",
+   "predicted_faulty": true,
+   "suspects": [
+    "R2",
+    "R1"
+   ],
+   "sims": 31,
+   "cost_usd": 0.02491,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "remove",
+     "ref": "R2"
+    }
+   ],
+   "notes": [
+    "spec violation score 11.63; tried 30 single edits, 2 pass",
+    "best verified fix: remove R2"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 3.16
+  },
+  {
+   "id": "rc_highpass/miswire-1",
+   "base": "rc_highpass",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "miswire",
+   "predicted_faulty": true,
+   "suspects": [
+    "R1"
+   ],
+   "sims": 22,
+   "cost_usd": 0.02256,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "rewire",
+     "ref": "R1",
+     "pin": 0,
+     "node": "out"
+    }
+   ],
+   "notes": [
+    "spec violation score 11.10; tried 21 single edits, 1 pass",
+    "best verified fix: move R1 pin 0 to node out"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 2.75
+  },
+  {
+   "id": "rc_highpass/miswire-2",
+   "base": "rc_highpass",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "miswire",
+   "predicted_faulty": true,
+   "suspects": [
+    "V1"
+   ],
+   "sims": 22,
+   "cost_usd": 0.02548,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "rewire",
+     "ref": "V1",
+     "pin": 1,
+     "node": "0"
+    }
+   ],
+   "notes": [
+    "spec violation score 20.10; tried 21 single edits, 1 pass",
+    "best verified fix: move V1 pin 1 to node 0"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 2.56
+  },
+  {
+   "id": "rc_highpass/miswire-3",
+   "base": "rc_highpass",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "miswire",
+   "predicted_faulty": true,
+   "suspects": [
+    "R1"
+   ],
+   "sims": 22,
+   "cost_usd": 0.02673,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "rewire",
+     "ref": "R1",
+     "pin": 1,
+     "node": "0"
+    }
+   ],
+   "notes": [
+    "spec violation score 11.70; tried 21 single edits, 1 pass",
+    "best verified fix: move R1 pin 1 to node 0"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 2.36
+  },
+  {
+   "id": "rc_lowpass/clean-0",
+   "base": "rc_lowpass",
+   "split": "dev",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "cost_usd": 0.02317,
+   "truncated": false,
+   "fix": null,
+   "notes": [
+    "circuit meets the spec"
+   ],
+   "seconds": 0.44
+  },
+  {
+   "id": "rc_lowpass/clean-1",
+   "base": "rc_lowpass",
+   "split": "dev",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "cost_usd": 0.02473,
+   "truncated": false,
+   "fix": null,
+   "notes": [
+    "circuit meets the spec"
+   ],
+   "seconds": 0.3
+  },
+  {
+   "id": "rc_lowpass/clean-2",
+   "base": "rc_lowpass",
+   "split": "dev",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "cost_usd": 0.02744,
+   "truncated": false,
+   "fix": null,
+   "notes": [
+    "circuit meets the spec"
+   ],
+   "seconds": 0.27
+  },
+  {
+   "id": "rc_lowpass/clean-3",
+   "base": "rc_lowpass",
+   "split": "dev",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "cost_usd": 0.02187,
+   "truncated": false,
+   "fix": null,
+   "notes": [
+    "circuit meets the spec"
+   ],
+   "seconds": 0.29
+  },
+  {
+   "id": "rc_lowpass/clean-4",
+   "base": "rc_lowpass",
+   "split": "dev",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "cost_usd": 0.04699,
+   "truncated": false,
+   "fix": null,
+   "notes": [
+    "circuit meets the spec"
+   ],
+   "seconds": 0.28
+  },
+  {
+   "id": "rc_lowpass/wrong_value-1",
+   "base": "rc_lowpass",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "wrong_value",
+   "predicted_faulty": true,
+   "suspects": [
+    "R1",
+    "C1"
+   ],
+   "sims": 22,
+   "cost_usd": 0.02585,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "set_value",
+     "ref": "R1",
+     "value": "1k"
+    }
+   ],
+   "notes": [
+    "spec violation score 1.34; tried 21 single edits, 2 pass",
+    "best verified fix: set R1 to 1k"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 2.39
+  },
+  {
+   "id": "rc_lowpass/wrong_value-2",
+   "base": "rc_lowpass",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "wrong_value",
+   "predicted_faulty": true,
+   "suspects": [
+    "R1",
+    "C1"
+   ],
+   "sims": 22,
+   "cost_usd": 0.02275,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "set_value",
+     "ref": "R1",
+     "value": "100"
+    }
+   ],
+   "notes": [
+    "spec violation score 1.34; tried 21 single edits, 2 pass",
+    "best verified fix: set R1 to 100"
+   ],
+   "top1": false,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": false,
+   "seconds": 2.69
+  },
+  {
+   "id": "rc_lowpass/wrong_value-3",
+   "base": "rc_lowpass",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "wrong_value",
+   "predicted_faulty": true,
+   "suspects": [
+    "R1",
+    "C1"
+   ],
+   "sims": 22,
+   "cost_usd": 0.02162,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "set_value",
+     "ref": "R1",
+     "value": "10k"
+    }
+   ],
+   "notes": [
+    "spec violation score 8.75; tried 21 single edits, 2 pass",
+    "best verified fix: set R1 to 10k"
+   ],
+   "top1": false,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": false,
+   "seconds": 2.86
+  },
+  {
+   "id": "rc_lowpass/unit_error-1",
+   "base": "rc_lowpass",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "unit_error",
+   "predicted_faulty": true,
+   "suspects": [
+    "R1",
+    "C1"
+   ],
+   "sims": 22,
+   "cost_usd": 0.02183,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "set_value",
+     "ref": "R1",
+     "value": "1k"
+    }
+   ],
+   "notes": [
+    "spec violation score 10.98; tried 21 single edits, 2 pass",
+    "best verified fix: set R1 to 1k"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 2.83
+  },
+  {
+   "id": "rc_lowpass/unit_error-2",
+   "base": "rc_lowpass",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "unit_error",
+   "predicted_faulty": true,
+   "suspects": [
+    "R1",
+    "C1",
+    "V1"
+   ],
+   "sims": 22,
+   "cost_usd": 0.02237,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "set_value",
+     "ref": "R1",
+     "value": "1Meg"
+    }
+   ],
+   "notes": [
+    "spec violation score 11.10; tried 21 single edits, 2 pass",
+    "best verified fix: set R1 to 1Meg"
+   ],
+   "top1": false,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": false,
+   "seconds": 2.83
+  },
+  {
+   "id": "rc_lowpass/unit_error-3",
+   "base": "rc_lowpass",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "unit_error",
+   "predicted_faulty": true,
+   "suspects": [
+    "R1",
+    "C1",
+    "V1"
+   ],
+   "sims": 22,
+   "cost_usd": 0.02122,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "set_value",
+     "ref": "R1",
+     "value": "1k"
+    }
+   ],
+   "notes": [
+    "spec violation score 11.10; tried 21 single edits, 2 pass",
+    "best verified fix: set R1 to 1k"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 2.82
+  },
+  {
+   "id": "rc_lowpass/open-1",
+   "base": "rc_lowpass",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "open",
+   "predicted_faulty": true,
+   "suspects": [
+    "V1",
+    "C1",
+    "R1"
+   ],
+   "sims": 28,
+   "cost_usd": 0.02372,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "rewire",
+     "ref": "V1",
+     "pin": 1,
+     "node": "0"
+    }
+   ],
+   "notes": [
+    "spec violation score 30.00; tried 27 single edits, 1 pass",
+    "best verified fix: move V1 pin 1 to node 0"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 2.85
+  },
+  {
+   "id": "rc_lowpass/open-2",
+   "base": "rc_lowpass",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "open",
+   "predicted_faulty": true,
+   "suspects": [
+    "V1",
+    "C1",
+    "R1"
+   ],
+   "sims": 28,
+   "cost_usd": 0.02503,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "rewire",
+     "ref": "V1",
+     "pin": 0,
+     "node": "in"
+    }
+   ],
+   "notes": [
+    "spec violation score 30.00; tried 27 single edits, 1 pass",
+    "best verified fix: move V1 pin 0 to node in"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 3.25
+  },
+  {
+   "id": "rc_lowpass/open-3",
+   "base": "rc_lowpass",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "open",
+   "predicted_faulty": true,
+   "suspects": [
+    "C1"
+   ],
+   "sims": 28,
+   "cost_usd": 0.02293,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "rewire",
+     "ref": "C1",
+     "pin": 0,
+     "node": "out"
+    }
+   ],
+   "notes": [
+    "spec violation score 11.10; tried 27 single edits, 1 pass",
+    "best verified fix: move C1 pin 0 to node out"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 2.54
+  },
+  {
+   "id": "rc_lowpass/short-1",
+   "base": "rc_lowpass",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "short",
+   "predicted_faulty": true,
+   "suspects": [
+    "R2",
+    "V1",
+    "C1",
+    "R1"
+   ],
+   "sims": 31,
+   "cost_usd": 0.02299,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "remove",
+     "ref": "R2"
+    }
+   ],
+   "notes": [
+    "spec violation score 11.10; tried 30 single edits, 2 pass",
+    "best verified fix: remove R2"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 3.02
+  },
+  {
+   "id": "rc_lowpass/short-2",
+   "base": "rc_lowpass",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "short",
+   "predicted_faulty": true,
+   "suspects": [
+    "R2",
+    "V1"
+   ],
+   "sims": 31,
+   "cost_usd": 0.02337,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "remove",
+     "ref": "R2"
+    }
+   ],
+   "notes": [
+    "spec violation score 20.10; tried 30 single edits, 2 pass",
+    "best verified fix: remove R2"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 2.86
+  },
+  {
+   "id": "rc_lowpass/miswire-1",
+   "base": "rc_lowpass",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "miswire",
+   "predicted_faulty": true,
+   "suspects": [
+    "V1",
+    "R1",
+    "C1"
+   ],
+   "sims": 22,
+   "cost_usd": 0.02586,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "rewire",
+     "ref": "V1",
+     "pin": 1,
+     "node": "0"
+    }
+   ],
+   "notes": [
+    "spec violation score 21.08; tried 21 single edits, 1 pass",
+    "best verified fix: move V1 pin 1 to node 0"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 2.39
+  },
+  {
+   "id": "rc_lowpass/miswire-2",
+   "base": "rc_lowpass",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "miswire",
+   "predicted_faulty": true,
+   "suspects": [
+    "R1",
+    "C1",
+    "V1"
+   ],
+   "sims": 22,
+   "cost_usd": 0.0239,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "rewire",
+     "ref": "R1",
+     "pin": 0,
+     "node": "in"
+    }
+   ],
+   "notes": [
+    "spec violation score 30.20; tried 21 single edits, 1 pass",
+    "best verified fix: move R1 pin 0 to node in"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 2.37
+  },
+  {
+   "id": "rc_lowpass/miswire-3",
+   "base": "rc_lowpass",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "miswire",
+   "predicted_faulty": true,
+   "suspects": [
+    "V1"
+   ],
+   "sims": 22,
+   "cost_usd": 0.0245,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "rewire",
+     "ref": "V1",
+     "pin": 0,
+     "node": "in"
+    }
+   ],
+   "notes": [
+    "spec violation score 11.10; tried 21 single edits, 1 pass",
+    "best verified fix: move V1 pin 0 to node in"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 2.38
+  },
+  {
+   "id": "relaxation_oscillator/clean-0",
+   "base": "relaxation_oscillator",
+   "split": "test",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "cost_usd": 0.03141,
+   "truncated": false,
+   "fix": null,
+   "notes": [
+    "circuit meets the spec"
+   ],
+   "seconds": 0.6
+  },
+  {
+   "id": "relaxation_oscillator/clean-1",
+   "base": "relaxation_oscillator",
+   "split": "test",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": true,
+   "suspects": [
+    "Ct",
+    "R2"
+   ],
+   "sims": 85,
+   "cost_usd": 0.03266,
+   "truncated": false,
+   "fix": null,
+   "notes": [
+    "spec violation score 0.33; tried 84 single edits, 0 pass"
+   ],
+   "seconds": 16.93
+  },
+  {
+   "id": "relaxation_oscillator/clean-2",
+   "base": "relaxation_oscillator",
+   "split": "test",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "cost_usd": 0.037,
+   "truncated": false,
+   "fix": null,
+   "notes": [
+    "circuit meets the spec"
+   ],
+   "seconds": 0.74
+  },
+  {
+   "id": "relaxation_oscillator/clean-3",
+   "base": "relaxation_oscillator",
+   "split": "test",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": true,
+   "suspects": [
+    "R1",
+    "R2"
+   ],
+   "sims": 85,
+   "cost_usd": 0.03518,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "set_value",
+     "ref": "R1",
+     "value": "5.2k"
+    }
+   ],
+   "notes": [
+    "spec violation score 0.30; tried 84 single edits, 1 pass",
+    "best verified fix: set R1 to 5.2k"
+   ],
+   "seconds": 19.62
+  },
+  {
+   "id": "relaxation_oscillator/clean-4",
+   "base": "relaxation_oscillator",
+   "split": "test",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "cost_usd": 0.03156,
+   "truncated": false,
+   "fix": null,
+   "notes": [
+    "circuit meets the spec"
+   ],
+   "seconds": 0.83
+  },
+  {
+   "id": "relaxation_oscillator/wrong_value-1",
+   "base": "relaxation_oscillator",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "wrong_value",
+   "predicted_faulty": true,
+   "suspects": [
+    "R1",
+    "R2",
+    "Rt",
+    "Ct"
+   ],
+   "sims": 85,
+   "cost_usd": 0.03801,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "set_value",
+     "ref": "R1",
+     "value": "20k"
+    }
+   ],
+   "notes": [
+    "spec violation score 10.00; tried 84 single edits, 1 pass",
+    "best verified fix: set R1 to 20k"
+   ],
+   "top1": false,
+   "top3": true,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 27.16
+  },
+  {
+   "id": "relaxation_oscillator/wrong_value-2",
+   "base": "relaxation_oscillator",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "wrong_value",
+   "predicted_faulty": true,
+   "suspects": [
+    "R1",
+    "R2",
+    "Rt",
+    "Ct",
+    "VEE"
+   ],
+   "sims": 85,
+   "cost_usd": 0.03421,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "set_value",
+     "ref": "R1",
+     "value": "10k"
+    }
+   ],
+   "notes": [
+    "spec violation score 4.27; tried 84 single edits, 2 pass",
+    "best verified fix: set R1 to 10k"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 26.24
+  },
+  {
+   "id": "relaxation_oscillator/wrong_value-3",
+   "base": "relaxation_oscillator",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "wrong_value",
+   "predicted_faulty": true,
+   "suspects": [
+    "R1",
+    "R2",
+    "Ct",
+    "Rt"
+   ],
+   "sims": 85,
+   "cost_usd": 0.03686,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "set_value",
+     "ref": "R1",
+     "value": "10k"
+    }
+   ],
+   "notes": [
+    "spec violation score 0.59; tried 84 single edits, 2 pass",
+    "best verified fix: set R1 to 10k"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 38.63
+  },
+  {
+   "id": "relaxation_oscillator/unit_error-1",
+   "base": "relaxation_oscillator",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "unit_error",
+   "predicted_faulty": true,
+   "suspects": [
+    "Ct",
+    "R2",
+    "R1",
+    "Rt"
+   ],
+   "sims": 85,
+   "cost_usd": 0.03643,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "set_value",
+     "ref": "Ct",
+     "value": "50n"
+    }
+   ],
+   "notes": [
+    "spec violation score 10.00; tried 84 single edits, 5 pass",
+    "best verified fix: set Ct to 50n"
+   ],
+   "top1": false,
+   "top3": true,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 25.21
+  },
+  {
+   "id": "relaxation_oscillator/unit_error-2",
+   "base": "relaxation_oscillator",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "unit_error",
+   "predicted_faulty": true,
+   "suspects": [
+    "Rt",
+    "Ct",
+    "R2",
+    "R1"
+   ],
+   "sims": 85,
+   "cost_usd": 0.03491,
+   "truncated": false,
+   "fix": null,
+   "notes": [
+    "spec violation score 10.10; tried 84 single edits, 0 pass"
+   ],
+   "top1": false,
+   "top3": true,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 46.15
+  },
+  {
+   "id": "relaxation_oscillator/unit_error-3",
+   "base": "relaxation_oscillator",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "unit_error",
+   "predicted_faulty": true,
+   "suspects": [
+    "R1",
+    "Ct",
+    "Rt",
+    "VEE",
+    "R2"
+   ],
+   "sims": 85,
+   "cost_usd": 0.03144,
+   "truncated": false,
+   "fix": null,
+   "notes": [
+    "spec violation score 13.06; tried 84 single edits, 0 pass"
+   ],
+   "top1": false,
+   "top3": true,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 22.36
+  },
+  {
+   "id": "relaxation_oscillator/reversed-1",
+   "base": "relaxation_oscillator",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "reversed",
+   "predicted_faulty": true,
+   "suspects": [
+    "VCC",
+    "VEE",
+    "Ct",
+    "Rt",
+    "R1"
+   ],
+   "sims": 85,
+   "cost_usd": 0.03381,
+   "truncated": false,
+   "fix": null,
+   "notes": [
+    "spec violation score 13.02; tried 84 single edits, 0 pass"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 22.28
+  },
+  {
+   "id": "relaxation_oscillator/reversed-2",
+   "base": "relaxation_oscillator",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "reversed",
+   "predicted_faulty": true,
+   "suspects": [
+    "VEE",
+    "Rt",
+    "Ct",
+    "R1",
+    "R2"
+   ],
+   "sims": 85,
+   "cost_usd": 0.03051,
+   "truncated": false,
+   "fix": null,
+   "notes": [
+    "spec violation score 13.03; tried 84 single edits, 0 pass"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 21.16
+  },
+  {
+   "id": "relaxation_oscillator/swapped_inputs-1",
+   "base": "relaxation_oscillator",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "swapped_inputs",
+   "predicted_faulty": true,
+   "suspects": [
+    "X1",
+    "R2",
+    "R1",
+    "Rt",
+    "Ct"
+   ],
+   "sims": 85,
+   "cost_usd": 0.04487,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "swap_pins",
+     "ref": "X1",
+     "pins": [
+      0,
+      1
+     ]
+    }
+   ],
+   "notes": [
+    "spec violation score 12.97; tried 84 single edits, 1 pass",
+    "best verified fix: swap X1 pins 0 and 1"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 28.37
+  },
+  {
+   "id": "relaxation_oscillator/open-1",
+   "base": "relaxation_oscillator",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "open",
+   "predicted_faulty": true,
+   "suspects": [
+    "Ct",
+    "Rt",
+    "R2",
+    "VEE",
+    "X1"
+   ],
+   "sims": 102,
+   "cost_usd": 0.03069,
+   "truncated": false,
+   "fix": null,
+   "notes": [
+    "spec violation score 13.00; tried 101 single edits, 0 pass"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 25.48
+  },
+  {
+   "id": "relaxation_oscillator/open-2",
+   "base": "relaxation_oscillator",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "open",
+   "predicted_faulty": true,
+   "suspects": [
+    "X1",
+    "R2",
+    "R1",
+    "VEE",
+    "Rt"
+   ],
+   "sims": 102,
+   "cost_usd": 0.03092,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "rewire",
+     "ref": "X1",
+     "pin": 0,
+     "node": "inp"
+    }
+   ],
+   "notes": [
+    "spec violation score 13.00; tried 101 single edits, 1 pass",
+    "best verified fix: move X1 pin 0 to node inp"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 35.51
+  },
+  {
+   "id": "relaxation_oscillator/open-3",
+   "base": "relaxation_oscillator",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "open",
+   "predicted_faulty": true,
+   "suspects": [
+    "VEE",
+    "X1",
+    "R2",
+    "Rt",
+    "R1"
+   ],
+   "sims": 102,
+   "cost_usd": 0.03007,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "rewire",
+     "ref": "VEE",
+     "pin": 0,
+     "node": "n100"
+    }
+   ],
+   "notes": [
+    "spec violation score 13.05; tried 101 single edits, 2 pass",
+    "best verified fix: move VEE pin 0 to node n100"
+   ],
+   "top1": false,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": false,
+   "seconds": 32.49
+  },
+  {
+   "id": "relaxation_oscillator/short-1",
+   "base": "relaxation_oscillator",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "short",
+   "predicted_faulty": true,
+   "suspects": [
+    "R3",
+    "Ct",
+    "Rt",
+    "VEE",
+    "X1"
+   ],
+   "sims": 100,
+   "cost_usd": 0.03067,
+   "truncated": false,
+   "fix": null,
+   "notes": [
+    "spec violation score 13.04; tried 99 single edits, 0 pass"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 25.53
+  },
+  {
+   "id": "relaxation_oscillator/short-2",
+   "base": "relaxation_oscillator",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "short",
+   "predicted_faulty": true,
+   "suspects": [
+    "R3",
+    "VEE",
+    "X1",
+    "R2",
+    "VCC"
+   ],
+   "sims": 100,
+   "cost_usd": 0.03034,
+   "truncated": false,
+   "fix": null,
+   "notes": [
+    "spec violation score 13.12; tried 99 single edits, 0 pass"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 24.42
+  },
+  {
+   "id": "relaxation_oscillator/short-3",
+   "base": "relaxation_oscillator",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "short",
+   "predicted_faulty": true,
+   "suspects": [
+    "R3",
+    "R1",
+    "X1",
+    "Rt",
+    "VEE"
+   ],
+   "sims": 100,
+   "cost_usd": 0.03172,
+   "truncated": false,
+   "fix": null,
+   "notes": [
+    "spec violation score 12.98; tried 99 single edits, 0 pass"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 23.78
+  },
+  {
+   "id": "relaxation_oscillator/miswire-1",
+   "base": "relaxation_oscillator",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "miswire",
+   "predicted_faulty": true,
+   "suspects": [
+    "Ct",
+    "Rt",
+    "VEE",
+    "X1",
+    "R2"
+   ],
+   "sims": 85,
+   "cost_usd": 0.03121,
+   "truncated": false,
+   "fix": null,
+   "notes": [
+    "spec violation score 13.13; tried 84 single edits, 0 pass"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 19.1
+  },
+  {
+   "id": "relaxation_oscillator/miswire-2",
+   "base": "relaxation_oscillator",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "miswire",
+   "predicted_faulty": true,
+   "suspects": [
+    "R1",
+    "R2",
+    "Ct",
+    "Rt",
+    "VEE"
+   ],
+   "sims": 85,
+   "cost_usd": 0.03252,
+   "truncated": false,
+   "fix": null,
+   "notes": [
+    "spec violation score 13.15; tried 84 single edits, 0 pass"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 16.28
+  },
+  {
+   "id": "relaxation_oscillator/miswire-3",
+   "base": "relaxation_oscillator",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "miswire",
+   "predicted_faulty": true,
+   "suspects": [
+    "R1",
+    "Rt",
+    "Ct",
+    "R2",
+    "VEE"
+   ],
+   "sims": 85,
+   "cost_usd": 0.03399,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "rewire",
+     "ref": "R1",
+     "pin": 1,
+     "node": "inp"
+    }
+   ],
+   "notes": [
+    "spec violation score 13.08; tried 84 single edits, 2 pass",
+    "best verified fix: move R1 pin 1 to node inp"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 19.94
+  },
+  {
+   "id": "rlc_bandpass/clean-0",
+   "base": "rlc_bandpass",
+   "split": "test",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "cost_usd": 0.05897,
+   "truncated": false,
+   "fix": null,
+   "notes": [
+    "circuit meets the spec"
+   ],
+   "seconds": 1.81
+  },
+  {
+   "id": "rlc_bandpass/clean-1",
+   "base": "rlc_bandpass",
+   "split": "test",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "cost_usd": 0.06643,
+   "truncated": false,
+   "fix": null,
+   "notes": [
+    "circuit meets the spec"
+   ],
+   "seconds": 2.24
+  },
+  {
+   "id": "rlc_bandpass/clean-2",
+   "base": "rlc_bandpass",
+   "split": "test",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "cost_usd": 0.03477,
+   "truncated": false,
+   "fix": null,
+   "notes": [
+    "circuit meets the spec"
+   ],
+   "seconds": 1.61
+  },
+  {
+   "id": "rlc_bandpass/clean-3",
+   "base": "rlc_bandpass",
+   "split": "test",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "cost_usd": 0.03246,
+   "truncated": false,
+   "fix": null,
+   "notes": [
+    "circuit meets the spec"
+   ],
+   "seconds": 0.9
+  },
+  {
+   "id": "rlc_bandpass/clean-4",
+   "base": "rlc_bandpass",
+   "split": "test",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "cost_usd": 0.03447,
+   "truncated": false,
+   "fix": null,
+   "notes": [
+    "circuit meets the spec"
+   ],
+   "seconds": 1.41
+  },
+  {
+   "id": "rlc_bandpass/wrong_value-1",
+   "base": "rlc_bandpass",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "wrong_value",
+   "predicted_faulty": true,
+   "suspects": [
+    "C1",
+    "L1",
+    "R1"
+   ],
+   "sims": 39,
+   "cost_usd": 0.0354,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "set_value",
+     "ref": "C1",
+     "value": "1u"
+    }
+   ],
+   "notes": [
+    "spec violation score 2.29; tried 38 single edits, 1 pass",
+    "best verified fix: set C1 to 1u"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 7.95
+  },
+  {
+   "id": "rlc_bandpass/wrong_value-2",
+   "base": "rlc_bandpass",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "wrong_value",
+   "predicted_faulty": true,
+   "suspects": [
+    "R1"
+   ],
+   "sims": 39,
+   "cost_usd": 0.04601,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "set_value",
+     "ref": "R1",
+     "value": "100"
+    }
+   ],
+   "notes": [
+    "spec violation score 1.66; tried 38 single edits, 1 pass",
+    "best verified fix: set R1 to 100"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 7.6
+  },
+  {
+   "id": "rlc_bandpass/wrong_value-3",
+   "base": "rlc_bandpass",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "wrong_value",
+   "predicted_faulty": true,
+   "suspects": [
+    "L1",
+    "C1",
+    "R1",
+    "V1"
+   ],
+   "sims": 39,
+   "cost_usd": 0.03993,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "set_value",
+     "ref": "L1",
+     "value": "100m"
+    }
+   ],
+   "notes": [
+    "spec violation score 12.06; tried 38 single edits, 2 pass",
+    "best verified fix: set L1 to 100m"
+   ],
+   "top1": false,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": false,
+   "seconds": 7.47
+  },
+  {
+   "id": "rlc_bandpass/unit_error-1",
+   "base": "rlc_bandpass",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "unit_error",
+   "predicted_faulty": true,
+   "suspects": [
+    "C1",
+    "L1",
+    "R1"
+   ],
+   "sims": 39,
+   "cost_usd": 0.05529,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "set_value",
+     "ref": "C1",
+     "value": "1u"
+    }
+   ],
+   "notes": [
+    "spec violation score 3.06; tried 38 single edits, 1 pass",
+    "best verified fix: set C1 to 1u"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 7.22
+  },
+  {
+   "id": "rlc_bandpass/unit_error-2",
+   "base": "rlc_bandpass",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "unit_error",
+   "predicted_faulty": true,
+   "suspects": [
+    "R1"
+   ],
+   "sims": 39,
+   "cost_usd": 0.03026,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "set_value",
+     "ref": "R1",
+     "value": "100"
+    }
+   ],
+   "notes": [
+    "spec violation score 1.10; tried 38 single edits, 1 pass",
+    "best verified fix: set R1 to 100"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 6.89
+  },
+  {
+   "id": "rlc_bandpass/unit_error-3",
+   "base": "rlc_bandpass",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "unit_error",
+   "predicted_faulty": true,
+   "suspects": [
+    "C1",
+    "L1",
+    "V1",
+    "R1"
+   ],
+   "sims": 39,
+   "cost_usd": 0.07034,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "set_value",
+     "ref": "C1",
+     "value": "1u"
+    }
+   ],
+   "notes": [
+    "spec violation score 20.20; tried 38 single edits, 1 pass",
+    "best verified fix: set C1 to 1u"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 6.0
+  },
+  {
+   "id": "rlc_bandpass/open-1",
+   "base": "rlc_bandpass",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "open",
+   "predicted_faulty": true,
+   "suspects": [
+    "R1"
+   ],
+   "sims": 47,
+   "cost_usd": 0.03288,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "rewire",
+     "ref": "R1",
+     "pin": 0,
+     "node": "out"
+    }
+   ],
+   "notes": [
+    "spec violation score 11.10; tried 46 single edits, 1 pass",
+    "best verified fix: move R1 pin 0 to node out"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 6.24
+  },
+  {
+   "id": "rlc_bandpass/open-2",
+   "base": "rlc_bandpass",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "open",
+   "predicted_faulty": true,
+   "suspects": [
+    "R1"
+   ],
+   "sims": 47,
+   "cost_usd": 0.03415,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "rewire",
+     "ref": "R1",
+     "pin": 1,
+     "node": "0"
+    }
+   ],
+   "notes": [
+    "spec violation score 12.20; tried 46 single edits, 1 pass",
+    "best verified fix: move R1 pin 1 to node 0"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 5.25
+  },
+  {
+   "id": "rlc_bandpass/open-3",
+   "base": "rlc_bandpass",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "open",
+   "predicted_faulty": true,
+   "suspects": [
+    "L1",
+    "C1",
+    "R1"
+   ],
+   "sims": 47,
+   "cost_usd": 0.03101,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "rewire",
+     "ref": "L1",
+     "pin": 1,
+     "node": "n100"
+    }
+   ],
+   "notes": [
+    "spec violation score 20.10; tried 46 single edits, 2 pass",
+    "best verified fix: move L1 pin 1 to node n100"
+   ],
+   "top1": false,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": false,
+   "seconds": 5.24
+  },
+  {
+   "id": "rlc_bandpass/short-1",
+   "base": "rlc_bandpass",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "short",
+   "predicted_faulty": true,
+   "suspects": [
+    "R2",
+    "C1",
+    "L1",
+    "R1",
+    "V1"
+   ],
+   "sims": 50,
+   "cost_usd": 0.0363,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "remove",
+     "ref": "R2"
+    }
+   ],
+   "notes": [
+    "spec violation score 12.21; tried 49 single edits, 1 pass",
+    "best verified fix: remove R2"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 5.28
+  },
+  {
+   "id": "rlc_bandpass/short-2",
+   "base": "rlc_bandpass",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "short",
+   "predicted_faulty": true,
+   "suspects": [
+    "R2"
+   ],
+   "sims": 50,
+   "cost_usd": 0.06083,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "remove",
+     "ref": "R2"
+    }
+   ],
+   "notes": [
+    "spec violation score 10.10; tried 49 single edits, 2 pass",
+    "best verified fix: remove R2"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 5.3
+  },
+  {
+   "id": "rlc_bandpass/short-3",
+   "base": "rlc_bandpass",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "short",
+   "predicted_faulty": true,
+   "suspects": [
+    "R2",
+    "C1",
+    "R1",
+    "V1",
+    "L1"
+   ],
+   "sims": 50,
+   "cost_usd": 0.0326,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "remove",
+     "ref": "R2"
+    }
+   ],
+   "notes": [
+    "spec violation score 12.21; tried 49 single edits, 2 pass",
+    "best verified fix: remove R2"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 5.31
+  },
+  {
+   "id": "rlc_bandpass/miswire-1",
+   "base": "rlc_bandpass",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "miswire",
+   "predicted_faulty": true,
+   "suspects": [
+    "V1"
+   ],
+   "sims": 39,
+   "cost_usd": 0.0296,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "rewire",
+     "ref": "V1",
+     "pin": 0,
+     "node": "in"
+    }
+   ],
+   "notes": [
+    "spec violation score 11.10; tried 38 single edits, 1 pass",
+    "best verified fix: move V1 pin 0 to node in"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 5.02
+  },
+  {
+   "id": "rlc_bandpass/miswire-2",
+   "base": "rlc_bandpass",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "miswire",
+   "predicted_faulty": true,
+   "suspects": [
+    "C1",
+    "V1",
+    "R1",
+    "L1"
+   ],
+   "sims": 39,
+   "cost_usd": 0.03128,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "rewire",
+     "ref": "C1",
+     "pin": 1,
+     "node": "out"
+    }
+   ],
+   "notes": [
+    "spec violation score 20.10; tried 38 single edits, 1 pass",
+    "best verified fix: move C1 pin 1 to node out"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 5.17
+  },
+  {
+   "id": "rlc_bandpass/miswire-3",
+   "base": "rlc_bandpass",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "miswire",
+   "predicted_faulty": true,
+   "suspects": [
+    "C1",
+    "L1",
+    "R1"
+   ],
+   "sims": 39,
+   "cost_usd": 0.05609,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "rewire",
+     "ref": "C1",
+     "pin": 0,
+     "node": "a"
+    }
+   ],
+   "notes": [
+    "spec violation score 20.10; tried 38 single edits, 1 pass",
+    "best verified fix: move C1 pin 0 to node a"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 4.07
+  },
+  {
+   "id": "summing_amp/clean-0",
+   "base": "summing_amp",
+   "split": "test",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "cost_usd": 0.02236,
+   "truncated": false,
+   "fix": null,
+   "notes": [
+    "circuit meets the spec"
+   ],
+   "seconds": 0.43
+  },
+  {
+   "id": "summing_amp/clean-1",
+   "base": "summing_amp",
+   "split": "test",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "cost_usd": 0.02711,
+   "truncated": false,
+   "fix": null,
+   "notes": [
+    "circuit meets the spec"
+   ],
+   "seconds": 0.41
+  },
+  {
+   "id": "summing_amp/clean-2",
+   "base": "summing_amp",
+   "split": "test",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "cost_usd": 0.02319,
+   "truncated": false,
+   "fix": null,
+   "notes": [
+    "circuit meets the spec"
+   ],
+   "seconds": 0.38
+  },
+  {
+   "id": "summing_amp/clean-3",
+   "base": "summing_amp",
+   "split": "test",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "cost_usd": 0.02581,
+   "truncated": false,
+   "fix": null,
+   "notes": [
+    "circuit meets the spec"
+   ],
+   "seconds": 0.38
+  },
+  {
+   "id": "summing_amp/clean-4",
+   "base": "summing_amp",
+   "split": "test",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "cost_usd": 0.02691,
+   "truncated": false,
+   "fix": null,
+   "notes": [
+    "circuit meets the spec"
+   ],
+   "seconds": 0.34
+  },
+  {
+   "id": "summing_amp/wrong_value-1",
+   "base": "summing_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "wrong_value",
+   "predicted_faulty": true,
+   "suspects": [
+    "Rf",
+    "V1",
+    "R2",
+    "V2",
+    "R1"
+   ],
+   "sims": 107,
+   "cost_usd": 0.03171,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "set_value",
+     "ref": "Rf",
+     "value": "10k"
+    }
+   ],
+   "notes": [
+    "spec violation score 11.11; tried 106 single edits, 1 pass",
+    "best verified fix: set Rf to 10k"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 15.48
+  },
+  {
+   "id": "summing_amp/wrong_value-2",
+   "base": "summing_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "wrong_value",
+   "predicted_faulty": true,
+   "suspects": [
+    "R1",
+    "V2",
+    "V1",
+    "R2",
+    "X1"
+   ],
+   "sims": 107,
+   "cost_usd": 0.03068,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "set_value",
+     "ref": "R1",
+     "value": "10k"
+    }
+   ],
+   "notes": [
+    "spec violation score 1.56; tried 106 single edits, 1 pass",
+    "best verified fix: set R1 to 10k"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 15.43
+  },
+  {
+   "id": "summing_amp/wrong_value-3",
+   "base": "summing_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "wrong_value",
+   "predicted_faulty": true,
+   "suspects": [
+    "R1",
+    "V1",
+    "Rf",
+    "R2",
+    "V2"
+   ],
+   "sims": 107,
+   "cost_usd": 0.02658,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "set_value",
+     "ref": "R1",
+     "value": "10k"
+    }
+   ],
+   "notes": [
+    "spec violation score 14.66; tried 106 single edits, 1 pass",
+    "best verified fix: set R1 to 10k"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 15.72
+  },
+  {
+   "id": "summing_amp/unit_error-1",
+   "base": "summing_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "unit_error",
+   "predicted_faulty": true,
+   "suspects": [
+    "Rf",
+    "VCC",
+    "X1"
+   ],
+   "sims": 107,
+   "cost_usd": 0.03098,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "set_value",
+     "ref": "Rf",
+     "value": "10k"
+    }
+   ],
+   "notes": [
+    "spec violation score 0.98; tried 106 single edits, 1 pass",
+    "best verified fix: set Rf to 10k"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 15.63
+  },
+  {
+   "id": "summing_amp/unit_error-2",
+   "base": "summing_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "unit_error",
+   "predicted_faulty": true,
+   "suspects": [
+    "Rf",
+    "R2",
+    "V1",
+    "V2",
+    "R1"
+   ],
+   "sims": 107,
+   "cost_usd": 0.02212,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "set_value",
+     "ref": "Rf",
+     "value": "10k"
+    }
+   ],
+   "notes": [
+    "spec violation score 18.91; tried 106 single edits, 1 pass",
+    "best verified fix: set Rf to 10k"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 15.67
+  },
+  {
+   "id": "summing_amp/unit_error-3",
+   "base": "summing_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "unit_error",
+   "predicted_faulty": true,
+   "suspects": [
+    "R2",
+    "V2",
+    "VCC",
+    "X1"
+   ],
+   "sims": 107,
+   "cost_usd": 0.02159,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "set_value",
+     "ref": "R2",
+     "value": "20k"
+    }
+   ],
+   "notes": [
+    "spec violation score 0.24; tried 106 single edits, 1 pass",
+    "best verified fix: set R2 to 20k"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 15.68
+  },
+  {
+   "id": "summing_amp/reversed-1",
+   "base": "summing_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "reversed",
+   "predicted_faulty": true,
+   "suspects": [
+    "V2",
+    "Rf",
+    "R2",
+    "R1",
+    "VCC"
+   ],
+   "sims": 107,
+   "cost_usd": 0.02313,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "swap_pins",
+     "ref": "V2",
+     "pins": [
+      0,
+      1
+     ]
+    }
+   ],
+   "notes": [
+    "spec violation score 2.36; tried 106 single edits, 2 pass",
+    "best verified fix: swap V2 pins 0 and 1"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 15.64
+  },
+  {
+   "id": "summing_amp/reversed-2",
+   "base": "summing_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "reversed",
+   "predicted_faulty": true,
+   "suspects": [
+    "VCC",
+    "X1",
+    "Rf",
+    "R1",
+    "V2"
+   ],
+   "sims": 107,
+   "cost_usd": 0.02903,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "swap_pins",
+     "ref": "VCC",
+     "pins": [
+      0,
+      1
+     ]
+    }
+   ],
+   "notes": [
+    "spec violation score 20.32; tried 106 single edits, 1 pass",
+    "best verified fix: swap VCC pins 0 and 1"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 15.42
+  },
+  {
+   "id": "summing_amp/reversed-3",
+   "base": "summing_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "reversed",
+   "predicted_faulty": true,
+   "suspects": [
+    "V1",
+    "R2",
+    "VEE",
+    "R1",
+    "Rf"
+   ],
+   "sims": 107,
+   "cost_usd": 0.0229,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "swap_pins",
+     "ref": "V1",
+     "pins": [
+      0,
+      1
+     ]
+    }
+   ],
+   "notes": [
+    "spec violation score 3.50; tried 106 single edits, 1 pass",
+    "best verified fix: swap V1 pins 0 and 1"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 16.33
+  },
+  {
+   "id": "summing_amp/swapped_inputs-1",
+   "base": "summing_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "swapped_inputs",
+   "predicted_faulty": true,
+   "suspects": [
+    "X1",
+    "V2",
+    "V1",
+    "Rf",
+    "R1"
+   ],
+   "sims": 107,
+   "cost_usd": 0.02219,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "swap_pins",
+     "ref": "X1",
+     "pins": [
+      0,
+      1
+     ]
+    }
+   ],
+   "notes": [
+    "spec violation score 22.24; tried 106 single edits, 1 pass",
+    "best verified fix: swap X1 pins 0 and 1"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 17.4
+  },
+  {
+   "id": "summing_amp/open-1",
+   "base": "summing_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "open",
+   "predicted_faulty": true,
+   "suspects": [
+    "V1",
+    "V2",
+    "R1",
+    "Rf",
+    "R2"
+   ],
+   "sims": 126,
+   "cost_usd": 0.02171,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "rewire",
+     "ref": "V1",
+     "pin": 1,
+     "node": "0"
+    }
+   ],
+   "notes": [
+    "spec violation score 1.71; tried 125 single edits, 1 pass",
+    "best verified fix: move V1 pin 1 to node 0"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 19.33
+  },
+  {
+   "id": "summing_amp/open-2",
+   "base": "summing_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "open",
+   "predicted_faulty": true,
+   "suspects": [
+    "V2",
+    "R2",
+    "VCC",
+    "X1"
+   ],
+   "sims": 126,
+   "cost_usd": 0.02366,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "rewire",
+     "ref": "V2",
+     "pin": 1,
+     "node": "0"
+    }
+   ],
+   "notes": [
+    "spec violation score 1.16; tried 125 single edits, 1 pass",
+    "best verified fix: move V2 pin 1 to node 0"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 19.29
+  },
+  {
+   "id": "summing_amp/open-3",
+   "base": "summing_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "open",
+   "predicted_faulty": true,
+   "suspects": [
+    "VCC",
+    "X1",
+    "VEE",
+    "R1",
+    "V2"
+   ],
+   "sims": 126,
+   "cost_usd": 0.02478,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "rewire",
+     "ref": "VCC",
+     "pin": 0,
+     "node": "n100"
+    }
+   ],
+   "notes": [
+    "spec violation score 30.29; tried 125 single edits, 5 pass",
+    "best verified fix: move VCC pin 0 to node n100"
+   ],
+   "top1": false,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": false,
+   "seconds": 19.28
+  },
+  {
+   "id": "summing_amp/short-1",
+   "base": "summing_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "short",
+   "predicted_faulty": true,
+   "suspects": [
+    "R3",
+    "R2",
+    "Rf",
+    "V2",
+    "VEE"
+   ],
+   "sims": 124,
+   "cost_usd": 0.01896,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "remove",
+     "ref": "R3"
+    }
+   ],
+   "notes": [
+    "spec violation score 0.99; tried 123 single edits, 1 pass",
+    "best verified fix: remove R3"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 19.28
+  },
+  {
+   "id": "summing_amp/short-2",
+   "base": "summing_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "short",
+   "predicted_faulty": true,
+   "suspects": [
+    "R3",
+    "V2",
+    "X1",
+    "VEE",
+    "V1"
+   ],
+   "sims": 124,
+   "cost_usd": 0.01881,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "remove",
+     "ref": "R3"
+    }
+   ],
+   "notes": [
+    "spec violation score 17.67; tried 123 single edits, 5 pass",
+    "best verified fix: remove R3"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 19.25
+  },
+  {
+   "id": "summing_amp/short-3",
+   "base": "summing_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "short",
+   "predicted_faulty": true,
+   "suspects": [
+    "R3",
+    "V1",
+    "X1",
+    "VEE",
+    "V2"
+   ],
+   "sims": 124,
+   "cost_usd": 0.02161,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "remove",
+     "ref": "R3"
+    }
+   ],
+   "notes": [
+    "spec violation score 26.68; tried 123 single edits, 5 pass",
+    "best verified fix: remove R3"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 19.46
+  },
+  {
+   "id": "summing_amp/miswire-1",
+   "base": "summing_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "miswire",
+   "predicted_faulty": true,
+   "suspects": [
+    "R1",
+    "VCC",
+    "R2",
+    "V2",
+    "Rf"
+   ],
+   "sims": 107,
+   "cost_usd": 0.02334,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "rewire",
+     "ref": "R1",
+     "pin": 0,
+     "node": "a"
+    }
+   ],
+   "notes": [
+    "spec violation score 17.95; tried 106 single edits, 1 pass",
+    "best verified fix: move R1 pin 0 to node a"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 10.87
+  },
+  {
+   "id": "summing_amp/miswire-2",
+   "base": "summing_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "miswire",
+   "predicted_faulty": true,
+   "suspects": [
+    "V1",
+    "VEE"
+   ],
+   "sims": 107,
+   "cost_usd": 0.02701,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "rewire",
+     "ref": "V1",
+     "pin": 0,
+     "node": "a"
+    }
+   ],
+   "notes": [
+    "spec violation score 1000.00; tried 106 single edits, 1 pass",
+    "best verified fix: move V1 pin 0 to node a"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 8.9
+  },
+  {
+   "id": "summing_amp/miswire-3",
+   "base": "summing_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "miswire",
+   "predicted_faulty": true,
+   "suspects": [
+    "V1",
+    "R2",
+    "R1",
+    "Rf",
+    "VEE"
+   ],
+   "sims": 107,
+   "cost_usd": 0.0262,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "rewire",
+     "ref": "V1",
+     "pin": 1,
+     "node": "0"
+    }
+   ],
+   "notes": [
+    "spec violation score 0.80; tried 106 single edits, 1 pass",
+    "best verified fix: move V1 pin 1 to node 0"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 9.46
+  },
+  {
+   "id": "voltage_divider/clean-0",
+   "base": "voltage_divider",
+   "split": "dev",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "cost_usd": 0.0216,
+   "truncated": false,
+   "fix": null,
+   "notes": [
+    "circuit meets the spec"
+   ],
+   "seconds": 0.49
+  },
+  {
+   "id": "voltage_divider/clean-1",
+   "base": "voltage_divider",
+   "split": "dev",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "cost_usd": 0.02248,
+   "truncated": false,
+   "fix": null,
+   "notes": [
+    "circuit meets the spec"
+   ],
+   "seconds": 0.51
+  },
+  {
+   "id": "voltage_divider/clean-2",
+   "base": "voltage_divider",
+   "split": "dev",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "cost_usd": 0.02203,
+   "truncated": false,
+   "fix": null,
+   "notes": [
+    "circuit meets the spec"
+   ],
+   "seconds": 0.5
+  },
+  {
+   "id": "voltage_divider/clean-3",
+   "base": "voltage_divider",
+   "split": "dev",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "cost_usd": 0.02648,
+   "truncated": false,
+   "fix": null,
+   "notes": [
+    "circuit meets the spec"
+   ],
+   "seconds": 0.52
+  },
+  {
+   "id": "voltage_divider/clean-4",
+   "base": "voltage_divider",
+   "split": "dev",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "cost_usd": 0.02931,
+   "truncated": false,
+   "fix": null,
+   "notes": [
+    "circuit meets the spec"
+   ],
+   "seconds": 0.23
+  },
+  {
+   "id": "voltage_divider/wrong_value-1",
+   "base": "voltage_divider",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "wrong_value",
+   "predicted_faulty": true,
+   "suspects": [
+    "R2",
+    "R1",
+    "V1"
+   ],
+   "sims": 22,
+   "cost_usd": 0.02324,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "set_value",
+     "ref": "R2",
+     "value": "6.8k"
+    }
+   ],
+   "notes": [
+    "spec violation score 1.20; tried 21 single edits, 1 pass",
+    "best verified fix: set R2 to 6.8k"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 3.45
+  },
+  {
+   "id": "voltage_divider/wrong_value-2",
+   "base": "voltage_divider",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "wrong_value",
+   "predicted_faulty": true,
+   "suspects": [
+    "R1",
+    "R2"
+   ],
+   "sims": 22,
+   "cost_usd": 0.02193,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "set_value",
+     "ref": "R1",
+     "value": "12k"
+    }
+   ],
+   "notes": [
+    "spec violation score 1.66; tried 21 single edits, 1 pass",
+    "best verified fix: set R1 to 12k"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 3.45
+  },
+  {
+   "id": "voltage_divider/wrong_value-3",
+   "base": "voltage_divider",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "wrong_value",
+   "predicted_faulty": true,
+   "suspects": [
+    "R1",
+    "R2"
+   ],
+   "sims": 22,
+   "cost_usd": 0.02387,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "set_value",
+     "ref": "R1",
+     "value": "12k"
+    }
+   ],
+   "notes": [
+    "spec violation score 1.04; tried 21 single edits, 1 pass",
+    "best verified fix: set R1 to 12k"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 4.03
+  },
+  {
+   "id": "voltage_divider/unit_error-1",
+   "base": "voltage_divider",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "unit_error",
+   "predicted_faulty": true,
+   "suspects": [
+    "R2",
+    "V1",
+    "R1"
+   ],
+   "sims": 22,
+   "cost_usd": 0.02106,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "set_value",
+     "ref": "R2",
+     "value": "6.8k"
+    }
+   ],
+   "notes": [
+    "spec violation score 2.68; tried 21 single edits, 1 pass",
+    "best verified fix: set R2 to 6.8k"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 3.86
+  },
+  {
+   "id": "voltage_divider/unit_error-2",
+   "base": "voltage_divider",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "unit_error",
+   "predicted_faulty": true,
+   "suspects": [
+    "R2"
+   ],
+   "sims": 22,
+   "cost_usd": 0.01814,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "set_value",
+     "ref": "R2",
+     "value": "6.8k"
+    }
+   ],
+   "notes": [
+    "spec violation score 0.93; tried 21 single edits, 1 pass",
+    "best verified fix: set R2 to 6.8k"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 3.85
+  },
+  {
+   "id": "voltage_divider/unit_error-3",
+   "base": "voltage_divider",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "unit_error",
+   "predicted_faulty": true,
+   "suspects": [
+    "R1",
+    "R2",
+    "V1"
+   ],
+   "sims": 22,
+   "cost_usd": 0.01982,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "set_value",
+     "ref": "R1",
+     "value": "12k"
+    }
+   ],
+   "notes": [
+    "spec violation score 2.46; tried 21 single edits, 1 pass",
+    "best verified fix: set R1 to 12k"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 3.45
+  },
+  {
+   "id": "voltage_divider/reversed-1",
+   "base": "voltage_divider",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "reversed",
+   "predicted_faulty": true,
+   "suspects": [
+    "V1",
+    "R1",
+    "R2"
+   ],
+   "sims": 22,
+   "cost_usd": 0.02117,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "swap_pins",
+     "ref": "V1",
+     "pins": [
+      0,
+      1
+     ]
+    }
+   ],
+   "notes": [
+    "spec violation score 3.84; tried 21 single edits, 1 pass",
+    "best verified fix: swap V1 pins 0 and 1"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 3.47
+  },
+  {
+   "id": "voltage_divider/open-1",
+   "base": "voltage_divider",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "open",
+   "predicted_faulty": true,
+   "suspects": [
+    "V1",
+    "R1",
+    "R2"
+   ],
+   "sims": 28,
+   "cost_usd": 0.02052,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "rewire",
+     "ref": "V1",
+     "pin": 1,
+     "node": "0"
+    }
+   ],
+   "notes": [
+    "spec violation score 2.25; tried 27 single edits, 1 pass",
+    "best verified fix: move V1 pin 1 to node 0"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 3.5
+  },
+  {
+   "id": "voltage_divider/open-2",
+   "base": "voltage_divider",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "open",
+   "predicted_faulty": true,
+   "suspects": [
+    "R1",
+    "V1"
+   ],
+   "sims": 28,
+   "cost_usd": 0.02325,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "rewire",
+     "ref": "R1",
+     "pin": 1,
+     "node": "out"
+    }
+   ],
+   "notes": [
+    "spec violation score 2.19; tried 27 single edits, 1 pass",
+    "best verified fix: move R1 pin 1 to node out"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 3.73
+  },
+  {
+   "id": "voltage_divider/open-3",
+   "base": "voltage_divider",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "open",
+   "predicted_faulty": true,
+   "suspects": [
+    "R1"
+   ],
+   "sims": 28,
+   "cost_usd": 0.01976,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "rewire",
+     "ref": "R1",
+     "pin": 0,
+     "node": "in"
+    }
+   ],
+   "notes": [
+    "spec violation score 1.12; tried 27 single edits, 1 pass",
+    "best verified fix: move R1 pin 0 to node in"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 3.63
+  },
+  {
+   "id": "voltage_divider/short-1",
+   "base": "voltage_divider",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "short",
+   "predicted_faulty": true,
+   "suspects": [
+    "R3",
+    "R2"
+   ],
+   "sims": 31,
+   "cost_usd": 0.02079,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "remove",
+     "ref": "R3"
+    }
+   ],
+   "notes": [
+    "spec violation score 3.56; tried 30 single edits, 1 pass",
+    "best verified fix: remove R3"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 2.86
+  },
+  {
+   "id": "voltage_divider/short-2",
+   "base": "voltage_divider",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "short",
+   "predicted_faulty": true,
+   "suspects": [
+    "R3",
+    "R1",
+    "R2"
+   ],
+   "sims": 31,
+   "cost_usd": 0.022,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "remove",
+     "ref": "R3"
+    }
+   ],
+   "notes": [
+    "spec violation score 1.38; tried 30 single edits, 1 pass",
+    "best verified fix: remove R3"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 2.49
+  },
+  {
+   "id": "voltage_divider/miswire-1",
+   "base": "voltage_divider",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "miswire",
+   "predicted_faulty": true,
+   "suspects": [
+    "V1"
+   ],
+   "sims": 22,
+   "cost_usd": 0.02147,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "rewire",
+     "ref": "V1",
+     "pin": 0,
+     "node": "in"
+    }
+   ],
+   "notes": [
+    "spec violation score 2.06; tried 21 single edits, 1 pass",
+    "best verified fix: move V1 pin 0 to node in"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 2.21
+  },
+  {
+   "id": "voltage_divider/miswire-2",
+   "base": "voltage_divider",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "miswire",
+   "predicted_faulty": true,
+   "suspects": [
+    "R2",
+    "V1",
+    "R1"
+   ],
+   "sims": 22,
+   "cost_usd": 0.02042,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "rewire",
+     "ref": "R2",
+     "pin": 0,
+     "node": "out"
+    }
+   ],
+   "notes": [
+    "spec violation score 2.92; tried 21 single edits, 1 pass",
+    "best verified fix: move R2 pin 0 to node out"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 2.13
+  },
+  {
+   "id": "voltage_divider/miswire-3",
+   "base": "voltage_divider",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "miswire",
+   "predicted_faulty": true,
+   "suspects": [
+    "V1",
+    "R2"
+   ],
+   "sims": 22,
+   "cost_usd": 0.02151,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "rewire",
+     "ref": "V1",
+     "pin": 1,
+     "node": "0"
+    }
+   ],
+   "notes": [
+    "spec violation score 0.92; tried 21 single edits, 1 pass",
+    "best verified fix: move V1 pin 1 to node 0"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 2.35
+  },
+  {
+   "id": "wheatstone_bridge/clean-0",
+   "base": "wheatstone_bridge",
+   "split": "test",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "cost_usd": 0.01758,
+   "truncated": false,
+   "fix": null,
+   "notes": [
+    "circuit meets the spec"
+   ],
+   "seconds": 0.67
+  },
+  {
+   "id": "wheatstone_bridge/clean-1",
+   "base": "wheatstone_bridge",
+   "split": "test",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "cost_usd": 0.02644,
+   "truncated": false,
+   "fix": null,
+   "notes": [
+    "circuit meets the spec"
+   ],
+   "seconds": 0.77
+  },
+  {
+   "id": "wheatstone_bridge/clean-2",
+   "base": "wheatstone_bridge",
+   "split": "test",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "cost_usd": 0.02519,
+   "truncated": false,
+   "fix": null,
+   "notes": [
+    "circuit meets the spec"
+   ],
+   "seconds": 0.53
+  },
+  {
+   "id": "wheatstone_bridge/wrong_value-1",
+   "base": "wheatstone_bridge",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "wrong_value",
+   "predicted_faulty": true,
+   "suspects": [
+    "R3",
+    "Rx",
+    "R1",
+    "R2",
+    "V1"
+   ],
+   "sims": 50,
+   "cost_usd": 0.01998,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "set_value",
+     "ref": "R3",
+     "value": "1k"
+    }
+   ],
+   "notes": [
+    "spec violation score 11.68; tried 49 single edits, 1 pass",
+    "best verified fix: set R3 to 1k"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 5.43
+  },
+  {
+   "id": "wheatstone_bridge/wrong_value-2",
+   "base": "wheatstone_bridge",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "wrong_value",
+   "predicted_faulty": true,
+   "suspects": [
+    "R3",
+    "Rx",
+    "R1",
+    "R2",
+    "V1"
+   ],
+   "sims": 50,
+   "cost_usd": 0.02286,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "set_value",
+     "ref": "R3",
+     "value": "10k"
+    }
+   ],
+   "notes": [
+    "spec violation score 10.93; tried 49 single edits, 2 pass",
+    "best verified fix: set R3 to 10k"
+   ],
+   "top1": false,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": false,
+   "seconds": 5.34
+  },
+  {
+   "id": "wheatstone_bridge/wrong_value-3",
+   "base": "wheatstone_bridge",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "wrong_value",
+   "predicted_faulty": true,
+   "suspects": [
+    "R1",
+    "R2",
+    "R3",
+    "Rx",
+    "V1"
+   ],
+   "sims": 50,
+   "cost_usd": 0.01858,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "set_value",
+     "ref": "R1",
+     "value": "1k"
+    }
+   ],
+   "notes": [
+    "spec violation score 10.93; tried 49 single edits, 2 pass",
+    "best verified fix: set R1 to 1k"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 5.28
+  },
+  {
+   "id": "wheatstone_bridge/unit_error-1",
+   "base": "wheatstone_bridge",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "unit_error",
+   "predicted_faulty": true,
+   "suspects": [
+    "R2",
+    "R3",
+    "Rx",
+    "R1",
+    "V1"
+   ],
+   "sims": 50,
+   "cost_usd": 0.01945,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "set_value",
+     "ref": "R2",
+     "value": "1k"
+    }
+   ],
+   "notes": [
+    "spec violation score 12.02; tried 49 single edits, 1 pass",
+    "best verified fix: set R2 to 1k"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 5.29
+  },
+  {
+   "id": "wheatstone_bridge/unit_error-2",
+   "base": "wheatstone_bridge",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "unit_error",
+   "predicted_faulty": true,
+   "suspects": [
+    "R3",
+    "Rx",
+    "R1",
+    "R2",
+    "V1"
+   ],
+   "sims": 50,
+   "cost_usd": 0.01722,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "set_value",
+     "ref": "R3",
+     "value": "1k"
+    }
+   ],
+   "notes": [
+    "spec violation score 11.08; tried 49 single edits, 3 pass",
+    "best verified fix: set R3 to 1k"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 5.21
+  },
+  {
+   "id": "wheatstone_bridge/unit_error-3",
+   "base": "wheatstone_bridge",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "unit_error",
+   "predicted_faulty": true,
+   "suspects": [
+    "R1",
+    "R2",
+    "R3",
+    "Rx",
+    "V1"
+   ],
+   "sims": 50,
+   "cost_usd": 0.01854,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "set_value",
+     "ref": "R1",
+     "value": "1Meg"
+    }
+   ],
+   "notes": [
+    "spec violation score 11.08; tried 49 single edits, 3 pass",
+    "best verified fix: set R1 to 1Meg"
+   ],
+   "top1": false,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": false,
+   "seconds": 5.18
+  },
+  {
+   "id": "wheatstone_bridge/reversed-1",
+   "base": "wheatstone_bridge",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "reversed",
+   "predicted_faulty": true,
+   "suspects": [
+    "V1"
+   ],
+   "sims": 50,
+   "cost_usd": 0.02053,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "swap_pins",
+     "ref": "V1",
+     "pins": [
+      0,
+      1
+     ]
+    }
+   ],
+   "notes": [
+    "spec violation score 5.96; tried 49 single edits, 1 pass",
+    "best verified fix: swap V1 pins 0 and 1"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 5.41
+  },
+  {
+   "id": "wheatstone_bridge/open-1",
+   "base": "wheatstone_bridge",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "open",
+   "predicted_faulty": true,
+   "suspects": [
+    "R2",
+    "R1",
+    "R3",
+    "Rx",
+    "V1"
+   ],
+   "sims": 60,
+   "cost_usd": 0.02233,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "rewire",
+     "ref": "R2",
+     "pin": 1,
+     "node": "0"
+    }
+   ],
+   "notes": [
+    "spec violation score 12.00; tried 59 single edits, 1 pass",
+    "best verified fix: move R2 pin 1 to node 0"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 6.16
+  },
+  {
+   "id": "wheatstone_bridge/open-2",
+   "base": "wheatstone_bridge",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "open",
+   "predicted_faulty": true,
+   "suspects": [
+    "R1",
+    "R2",
+    "R3",
+    "Rx",
+    "V1"
+   ],
+   "sims": 60,
+   "cost_usd": 0.02187,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "rewire",
+     "ref": "R1",
+     "pin": 0,
+     "node": "top"
+    }
+   ],
+   "notes": [
+    "spec violation score 12.02; tried 59 single edits, 1 pass",
+    "best verified fix: move R1 pin 0 to node top"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 6.34
+  },
+  {
+   "id": "wheatstone_bridge/open-3",
+   "base": "wheatstone_bridge",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "open",
+   "predicted_faulty": true,
+   "suspects": [
+    "R3",
+    "Rx",
+    "R2",
+    "R1",
+    "V1"
+   ],
+   "sims": 60,
+   "cost_usd": 0.02056,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "rewire",
+     "ref": "R3",
+     "pin": 1,
+     "node": "b"
+    }
+   ],
+   "notes": [
+    "spec violation score 11.09; tried 59 single edits, 2 pass",
+    "best verified fix: move R3 pin 1 to node b"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 6.46
+  },
+  {
+   "id": "wheatstone_bridge/short-1",
+   "base": "wheatstone_bridge",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "short",
+   "predicted_faulty": true,
+   "suspects": [
+    "R4",
+    "R3",
+    "Rx",
+    "R1",
+    "R2"
+   ],
+   "sims": 61,
+   "cost_usd": 0.01953,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "remove",
+     "ref": "R4"
+    }
+   ],
+   "notes": [
+    "spec violation score 11.55; tried 60 single edits, 2 pass",
+    "best verified fix: remove R4"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 6.46
+  },
+  {
+   "id": "wheatstone_bridge/short-2",
+   "base": "wheatstone_bridge",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "short",
+   "predicted_faulty": true,
+   "suspects": [
+    "R4",
+    "R1",
+    "R2",
+    "Rx",
+    "R3"
+   ],
+   "sims": 61,
+   "cost_usd": 0.0214,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "remove",
+     "ref": "R4"
+    }
+   ],
+   "notes": [
+    "spec violation score 11.10; tried 60 single edits, 3 pass",
+    "best verified fix: remove R4"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 6.38
+  },
+  {
+   "id": "wheatstone_bridge/short-3",
+   "base": "wheatstone_bridge",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "short",
+   "predicted_faulty": true,
+   "suspects": [
+    "R4",
+    "R2",
+    "R1",
+    "R3",
+    "Rx"
+   ],
+   "sims": 61,
+   "cost_usd": 0.02111,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "remove",
+     "ref": "R4"
+    }
+   ],
+   "notes": [
+    "spec violation score 11.10; tried 60 single edits, 3 pass",
+    "best verified fix: remove R4"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 6.63
+  },
+  {
+   "id": "wheatstone_bridge/miswire-1",
+   "base": "wheatstone_bridge",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "miswire",
+   "predicted_faulty": true,
+   "suspects": [
+    "R3",
+    "Rx",
+    "R2",
+    "R1",
+    "V1"
+   ],
+   "sims": 50,
+   "cost_usd": 0.02131,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "rewire",
+     "ref": "R3",
+     "pin": 0,
+     "node": "top"
+    }
+   ],
+   "notes": [
+    "spec violation score 11.10; tried 49 single edits, 2 pass",
+    "best verified fix: move R3 pin 0 to node top"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 6.35
+  },
+  {
+   "id": "wheatstone_bridge/miswire-2",
+   "base": "wheatstone_bridge",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "miswire",
+   "predicted_faulty": true,
+   "suspects": [
+    "R1",
+    "R2",
+    "R3",
+    "Rx"
+   ],
+   "sims": 50,
+   "cost_usd": 0.02056,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "rewire",
+     "ref": "R1",
+     "pin": 1,
+     "node": "a"
+    }
+   ],
+   "notes": [
+    "spec violation score 11.10; tried 49 single edits, 2 pass",
+    "best verified fix: move R1 pin 1 to node a"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 6.16
+  },
+  {
+   "id": "wheatstone_bridge/miswire-3",
+   "base": "wheatstone_bridge",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "miswire",
+   "predicted_faulty": true,
+   "suspects": [
+    "V1",
+    "Rx",
+    "R1",
+    "R3",
+    "R2"
+   ],
+   "sims": 50,
+   "cost_usd": 0.02471,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "rewire",
+     "ref": "V1",
+     "pin": 0,
+     "node": "top"
+    }
+   ],
+   "notes": [
+    "spec violation score 11.88; tried 49 single edits, 1 pass",
+    "best verified fix: move V1 pin 0 to node top"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 5.3
+  },
+  {
+   "id": "zener_regulator/clean-0",
+   "base": "zener_regulator",
+   "split": "test",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "cost_usd": 0.0255,
+   "truncated": false,
+   "fix": null,
+   "notes": [
+    "circuit meets the spec"
+   ],
+   "seconds": 0.38
+  },
+  {
+   "id": "zener_regulator/clean-1",
+   "base": "zener_regulator",
+   "split": "test",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "cost_usd": 0.033,
+   "truncated": false,
+   "fix": null,
+   "notes": [
+    "circuit meets the spec"
+   ],
+   "seconds": 0.32
+  },
+  {
+   "id": "zener_regulator/clean-2",
+   "base": "zener_regulator",
+   "split": "test",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "cost_usd": 0.02857,
+   "truncated": false,
+   "fix": null,
+   "notes": [
+    "circuit meets the spec"
+   ],
+   "seconds": 0.26
+  },
+  {
+   "id": "zener_regulator/clean-3",
+   "base": "zener_regulator",
+   "split": "test",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "cost_usd": 0.032,
+   "truncated": false,
+   "fix": null,
+   "notes": [
+    "circuit meets the spec"
+   ],
+   "seconds": 0.27
+  },
+  {
+   "id": "zener_regulator/clean-4",
+   "base": "zener_regulator",
+   "split": "test",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "cost_usd": 0.0321,
+   "truncated": false,
+   "fix": null,
+   "notes": [
+    "circuit meets the spec"
+   ],
+   "seconds": 0.33
+  },
+  {
+   "id": "zener_regulator/wrong_value-1",
+   "base": "zener_regulator",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "wrong_value",
+   "predicted_faulty": true,
+   "suspects": [
+    "R1",
+    "RL"
+   ],
+   "sims": 26,
+   "cost_usd": 0.02682,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "set_value",
+     "ref": "R1",
+     "value": "470"
+    }
+   ],
+   "notes": [
+    "spec violation score 1.29; tried 25 single edits, 1 pass",
+    "best verified fix: set R1 to 470"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 2.82
+  },
+  {
+   "id": "zener_regulator/wrong_value-2",
+   "base": "zener_regulator",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "wrong_value",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "cost_usd": 0.03643,
+   "truncated": false,
+   "fix": null,
+   "notes": [
+    "circuit meets the spec"
+   ],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.34
+  },
+  {
+   "id": "zener_regulator/wrong_value-3",
+   "base": "zener_regulator",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "wrong_value",
+   "predicted_faulty": true,
+   "suspects": [
+    "RL",
+    "D1",
+    "V1",
+    "R1"
+   ],
+   "sims": 26,
+   "cost_usd": 0.02765,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "set_value",
+     "ref": "RL",
+     "value": "1k"
+    }
+   ],
+   "notes": [
+    "spec violation score 3.78; tried 25 single edits, 1 pass",
+    "best verified fix: set RL to 1k"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 3.0
+  },
+  {
+   "id": "zener_regulator/unit_error-1",
+   "base": "zener_regulator",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "unit_error",
+   "predicted_faulty": true,
+   "suspects": [
+    "R1",
+    "RL"
+   ],
+   "sims": 26,
+   "cost_usd": 0.02548,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "set_value",
+     "ref": "R1",
+     "value": "470"
+    }
+   ],
+   "notes": [
+    "spec violation score 2.01; tried 25 single edits, 1 pass",
+    "best verified fix: set R1 to 470"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 2.93
+  },
+  {
+   "id": "zener_regulator/unit_error-2",
+   "base": "zener_regulator",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "unit_error",
+   "predicted_faulty": true,
+   "suspects": [
+    "RL",
+    "R1",
+    "V1",
+    "D1"
+   ],
+   "sims": 26,
+   "cost_usd": 0.02507,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "set_value",
+     "ref": "RL",
+     "value": "1k"
+    }
+   ],
+   "notes": [
+    "spec violation score 5.41; tried 25 single edits, 1 pass",
+    "best verified fix: set RL to 1k"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 2.99
+  },
+  {
+   "id": "zener_regulator/unit_error-3",
+   "base": "zener_regulator",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "unit_error",
+   "predicted_faulty": true,
+   "suspects": [
+    "R1",
+    "V1",
+    "D1",
+    "RL"
+   ],
+   "sims": 26,
+   "cost_usd": 0.02216,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "set_value",
+     "ref": "R1",
+     "value": "470"
+    }
+   ],
+   "notes": [
+    "spec violation score 11.89; tried 25 single edits, 1 pass",
+    "best verified fix: set R1 to 470"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 2.87
+  },
+  {
+   "id": "zener_regulator/reversed-1",
+   "base": "zener_regulator",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "reversed",
+   "predicted_faulty": true,
+   "suspects": [
+    "V1",
+    "RL",
+    "D1",
+    "R1"
+   ],
+   "sims": 26,
+   "cost_usd": 0.0288,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "swap_pins",
+     "ref": "V1",
+     "pins": [
+      0,
+      1
+     ]
+    }
+   ],
+   "notes": [
+    "spec violation score 3.95; tried 25 single edits, 1 pass",
+    "best verified fix: swap V1 pins 0 and 1"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 2.92
+  },
+  {
+   "id": "zener_regulator/reversed-2",
+   "base": "zener_regulator",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "reversed",
+   "predicted_faulty": true,
+   "suspects": [
+    "D1",
+    "RL",
+    "R1",
+    "V1"
+   ],
+   "sims": 26,
+   "cost_usd": 0.02466,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "swap_pins",
+     "ref": "D1",
+     "pins": [
+      0,
+      1
+     ]
+    }
+   ],
+   "notes": [
+    "spec violation score 2.04; tried 25 single edits, 1 pass",
+    "best verified fix: swap D1 pins 0 and 1"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 3.07
+  },
+  {
+   "id": "zener_regulator/open-1",
+   "base": "zener_regulator",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "open",
+   "predicted_faulty": true,
+   "suspects": [
+    "V1",
+    "RL",
+    "D1",
+    "R1"
+   ],
+   "sims": 34,
+   "cost_usd": 0.02975,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "rewire",
+     "ref": "V1",
+     "pin": 1,
+     "node": "0"
+    }
+   ],
+   "notes": [
+    "spec violation score 3.10; tried 33 single edits, 1 pass",
+    "best verified fix: move V1 pin 1 to node 0"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 4.21
+  },
+  {
+   "id": "zener_regulator/open-2",
+   "base": "zener_regulator",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "open",
+   "predicted_faulty": true,
+   "suspects": [
+    "D1",
+    "R1",
+    "V1",
+    "RL"
+   ],
+   "sims": 34,
+   "cost_usd": 0.02896,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "rewire",
+     "ref": "D1",
+     "pin": 1,
+     "node": "out"
+    }
+   ],
+   "notes": [
+    "spec violation score 1.73; tried 33 single edits, 1 pass",
+    "best verified fix: move D1 pin 1 to node out"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 4.08
+  },
+  {
+   "id": "zener_regulator/open-3",
+   "base": "zener_regulator",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "open",
+   "predicted_faulty": true,
+   "suspects": [
+    "D1",
+    "R1",
+    "RL"
+   ],
+   "sims": 34,
+   "cost_usd": 0.02593,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "rewire",
+     "ref": "D1",
+     "pin": 0,
+     "node": "0"
+    }
+   ],
+   "notes": [
+    "spec violation score 1.32; tried 33 single edits, 1 pass",
+    "best verified fix: move D1 pin 0 to node 0"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 3.67
+  },
+  {
+   "id": "zener_regulator/short-1",
+   "base": "zener_regulator",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "short",
+   "predicted_faulty": true,
+   "suspects": [
+    "R2",
+    "R1",
+    "RL",
+    "D1"
+   ],
+   "sims": 35,
+   "cost_usd": 0.03095,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "remove",
+     "ref": "R2"
+    }
+   ],
+   "notes": [
+    "spec violation score 2.03; tried 34 single edits, 2 pass",
+    "best verified fix: remove R2"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 3.64
+  },
+  {
+   "id": "zener_regulator/short-2",
+   "base": "zener_regulator",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "short",
+   "predicted_faulty": true,
+   "suspects": [
+    "R2",
+    "D1",
+    "V1",
+    "RL",
+    "R1"
+   ],
+   "sims": 35,
+   "cost_usd": 0.0301,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "remove",
+     "ref": "R2"
+    }
+   ],
+   "notes": [
+    "spec violation score 22.74; tried 34 single edits, 1 pass",
+    "best verified fix: remove R2"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 3.86
+  },
+  {
+   "id": "zener_regulator/short-3",
+   "base": "zener_regulator",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "short",
+   "predicted_faulty": true,
+   "suspects": [
+    "R2",
+    "R1",
+    "RL",
+    "D1"
+   ],
+   "sims": 35,
+   "cost_usd": 0.02633,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "remove",
+     "ref": "R2"
+    }
+   ],
+   "notes": [
+    "spec violation score 2.02; tried 34 single edits, 2 pass",
+    "best verified fix: remove R2"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 3.86
+  },
+  {
+   "id": "zener_regulator/miswire-1",
+   "base": "zener_regulator",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "miswire",
+   "predicted_faulty": true,
+   "suspects": [
+    "V1",
+    "D1",
+    "RL"
+   ],
+   "sims": 26,
+   "cost_usd": 0.02868,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "rewire",
+     "ref": "V1",
+     "pin": 0,
+     "node": "in"
+    }
+   ],
+   "notes": [
+    "spec violation score 12.62; tried 25 single edits, 1 pass",
+    "best verified fix: move V1 pin 0 to node in"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 3.64
+  },
+  {
+   "id": "zener_regulator/miswire-2",
+   "base": "zener_regulator",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "miswire",
+   "predicted_faulty": true,
+   "suspects": [
+    "V1",
+    "R1",
+    "RL"
+   ],
+   "sims": 26,
+   "cost_usd": 0.03342,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "rewire",
+     "ref": "V1",
+     "pin": 1,
+     "node": "0"
+    }
+   ],
+   "notes": [
+    "spec violation score 2.66; tried 25 single edits, 1 pass",
+    "best verified fix: move V1 pin 1 to node 0"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 3.47
+  },
+  {
+   "id": "zener_regulator/miswire-3",
+   "base": "zener_regulator",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "miswire",
+   "predicted_faulty": true,
+   "suspects": [
+    "R1",
+    "RL",
+    "V1"
+   ],
+   "sims": 26,
+   "cost_usd": 0.02928,
+   "truncated": false,
+   "fix": [
+    {
+     "op": "rewire",
+     "ref": "R1",
+     "pin": 1,
+     "node": "out"
+    }
+   ],
+   "notes": [
+    "spec violation score 2.03; tried 25 single edits, 1 pass",
+    "best verified fix: move R1 pin 1 to node out"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 2.39
+  }
+ ]
+}

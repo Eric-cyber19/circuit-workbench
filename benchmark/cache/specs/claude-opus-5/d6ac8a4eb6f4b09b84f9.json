@@ -1,0 +1,41 @@
+{
+ "spec": {
+  "description": "For a series RLC with the output taken across R, the center frequency is f0 = 1/(2*pi*sqrt(L*C)); with L = 10 mH the stated 1.59 kHz center requires C = 1 uF (sqrt(1e-2*1e-6) = 1e-4 s, f0 = 1/(2*pi*1e-4) = 1592 Hz). At f0 the reactances cancel so V(out)/V(in) = 1 (0 dB), and Q = (1/R)*sqrt(L/C) = (1/100)*100 = 1. At 100 Hz, u = f/f0 = 0.0628 and |H| = (u/Q)/sqrt((1-u^2)^2+(u/Q)^2) = 0.063, i.e. about -24 dB, comfortably past the 20 dB rejection requirement.",
+  "analyses": {
+   "op": false,
+   "ac": {
+    "start": 10,
+    "stop": 100000,
+    "points_per_decade": 50
+   }
+  },
+  "assertions": [
+   {
+    "type": "peak_freq",
+    "description": "Band-pass center frequency is near 1.6 kHz",
+    "node": "out",
+    "input": "in",
+    "expected": 1592,
+    "tol_pct": 10
+   },
+   {
+    "type": "ac_gain_db",
+    "description": "Unity gain (0 dB) at the 1.6 kHz center frequency",
+    "node": "out",
+    "input": "in",
+    "freq": 1592,
+    "expected": 0,
+    "tol": 1.5
+   },
+   {
+    "type": "ac_gain_db",
+    "description": "At least 20 dB of rejection at 100 Hz",
+    "node": "out",
+    "input": "in",
+    "freq": 100,
+    "max": -20
+   }
+  ]
+ },
+ "cost_usd": 0.035404
+}

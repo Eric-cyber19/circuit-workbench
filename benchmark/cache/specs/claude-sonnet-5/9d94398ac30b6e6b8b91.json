@@ -1,0 +1,42 @@
+{
+ "spec": {
+  "description": "For a single-pole RC low-pass, fc = 1/(2*pi*R*C); the student intends fc \u2248 1.6 kHz with unity passband gain. At f=100 kHz, which is almost two decades above fc, a first-order filter attenuates at 20 dB/decade, giving roughly 20*log10(100000/1600) \u2248 36 dB of attenuation, comfortably exceeding the 30 dB requirement, so we check both the cutoff frequency and the attenuation at 100 kHz relative to the flat passband gain (~0 dB).",
+  "analyses": {
+   "op": false,
+   "ac": {
+    "start": 10,
+    "stop": 1000000,
+    "points_per_decade": 50
+   }
+  },
+  "assertions": [
+   {
+    "type": "ac_gain_db",
+    "description": "Passband gain should be near 0 dB (unity) well below cutoff, e.g. at 100 Hz",
+    "node": "out",
+    "input": "in",
+    "freq": 100,
+    "expected": 0,
+    "tol": 1
+   },
+   {
+    "type": "cutoff_freq",
+    "description": "-3 dB cutoff frequency should be close to the design target of 1.6 kHz",
+    "node": "out",
+    "input": "in",
+    "response": "lowpass",
+    "expected": 1600,
+    "tol_pct": 15
+   },
+   {
+    "type": "ac_gain_db",
+    "description": "At 100 kHz the filter should attenuate the signal by at least 30 dB relative to the ~0 dB passband gain",
+    "node": "out",
+    "input": "in",
+    "freq": 100000,
+    "max": -30
+   }
+  ]
+ },
+ "cost_usd": 0.0129136
+}

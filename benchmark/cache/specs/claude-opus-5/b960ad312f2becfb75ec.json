@@ -1,0 +1,42 @@
+{
+ "spec": {
+  "description": "For a first-order RC low-pass, fc = 1/(2*pi*R*C) = 1/(2*pi*1k*100n) = 1.59 kHz, matching the stated ~1.6 kHz target. Well below fc the gain is unity (0 dB); one decade above fc the response rolls off at -20 dB/decade, so at 100 kHz (about 63x fc) the gain should be about -36 dB, comfortably meeting the 'at least 30 dB' requirement. The AC sweep runs 10 Hz to 1 MHz at 50 points/decade so both the cutoff and the 100 kHz point are well resolved.",
+  "analyses": {
+   "op": false,
+   "ac": {
+    "start": 10,
+    "stop": 1000000,
+    "points_per_decade": 50
+   }
+  },
+  "assertions": [
+   {
+    "type": "ac_gain_db",
+    "description": "Passband gain at 100 Hz is essentially unity (0 dB)",
+    "node": "out",
+    "input": "in",
+    "freq": 100,
+    "expected": 0,
+    "tol": 1
+   },
+   {
+    "type": "cutoff_freq",
+    "description": "-3 dB low-pass cutoff near 1.6 kHz",
+    "node": "out",
+    "input": "in",
+    "response": "lowpass",
+    "expected": 1590,
+    "tol_pct": 10
+   },
+   {
+    "type": "ac_gain_db",
+    "description": "100 kHz is attenuated by at least 30 dB",
+    "node": "out",
+    "input": "in",
+    "freq": 100000,
+    "max": -30
+   }
+  ]
+ },
+ "cost_usd": 0.023724
+}

@@ -1,0 +1,39 @@
+{
+ "spec": {
+  "description": "Non-inverting amp: Vout = Vin*(1 + R2/R1). For the stated gain of 3.2 with Vin = 0.5 V DC, Vout = 1.6 V, and the feedback node sits at the virtual-short voltage V(fb) = Vin = 0.5 V. In dB the closed-loop gain is 20*log10(3.2) = 10.1 dB, checked at 1 kHz where the op-amp is still well inside its bandwidth.",
+  "analyses": {
+   "op": true,
+   "ac": {
+    "start": 10,
+    "stop": 100000,
+    "points_per_decade": 50
+   }
+  },
+  "assertions": [
+   {
+    "type": "dc_voltage",
+    "description": "Output is 3.2 x 0.5 V = 1.6 V DC",
+    "node": "out",
+    "expected": 1.6,
+    "tol": 0.1
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Feedback node tracks the input (virtual short) at 0.5 V",
+    "node": "fb",
+    "expected": 0.5,
+    "tol": 0.05
+   },
+   {
+    "type": "ac_gain_db",
+    "description": "Small-signal closed-loop gain at 1 kHz is 20*log10(3.2) = 10.1 dB",
+    "node": "out",
+    "input": "in",
+    "freq": 1000,
+    "expected": 10.1,
+    "tol": 0.8
+   }
+  ]
+ },
+ "cost_usd": 0.023559
+}

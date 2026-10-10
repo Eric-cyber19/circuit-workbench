@@ -1,0 +1,44 @@
+{
+ "spec": {
+  "description": "With equal positive-feedback resistors (R1 = R2) the comparator thresholds are at +/-Vsat/2, so the timing capacitor charges through Rt with period T = 2*Rt*Ct*ln(3) and f = 1/(2*Rt*Ct*ln 3); the student's target is 455 Hz (period ~2.2 ms), so the frequency assertion uses 455 Hz with 10 % tolerance. The output is a square wave that slews between the supply rails, and the op-amp model saturates within ~0.1 V of each rail, so V(out) should swing about +11.9 V to -11.9 V, i.e. ~23.8 V peak-to-peak with a mean near 0 V (50 % duty because both charge/discharge paths are identical). Transient uses a 2 us step (~1/1000 of a period) and starts measuring at 10 ms so the initial-condition startup transient is excluded.",
+  "analyses": {
+   "op": false,
+   "tran": {
+    "step": 2e-06,
+    "stop": 0.06,
+    "start": 0.01
+   }
+  },
+  "assertions": [
+   {
+    "type": "tran_frequency",
+    "description": "Output oscillates near 455 Hz as set by f = 1/(2*Rt*Ct*ln 3)",
+    "node": "out",
+    "expected": 455,
+    "tol_pct": 10
+   },
+   {
+    "type": "tran_pkpk",
+    "description": "Square-wave output is nearly rail-to-rail on +/-12 V supplies (~23.8 Vpp)",
+    "node": "out",
+    "expected": 23.8,
+    "tol": 1.5
+   },
+   {
+    "type": "tran_max",
+    "description": "Positive peak of output reaches close to the +12 V rail",
+    "node": "out",
+    "min": 11.5,
+    "max": 12.1
+   },
+   {
+    "type": "tran_mean",
+    "description": "Symmetric 50 % duty square wave, so the average output is near 0 V",
+    "node": "out",
+    "expected": 0,
+    "tol": 1.5
+   }
+  ]
+ },
+ "cost_usd": 0.037004
+}

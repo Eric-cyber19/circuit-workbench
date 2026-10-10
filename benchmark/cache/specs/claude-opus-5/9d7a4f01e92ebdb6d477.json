@@ -1,0 +1,41 @@
+{
+ "spec": {
+  "description": "Series-RLC band-pass with the output taken across R: f0 = 1/(2*pi*sqrt(L*C)) and Q = (1/R)*sqrt(L/C). With the stated 1.6 kHz center the response must peak there with unity gain (0 dB), since at resonance the L and C reactances cancel and the full source voltage appears across R. For Q = 1 the rejection at 100 Hz is 1/sqrt(1+Q^2*(f/f0 - f0/f)^2) = 1/15.9 \\u2248 -24 dB, comfortably past the 20 dB requirement.",
+  "analyses": {
+   "op": false,
+   "ac": {
+    "start": 10,
+    "stop": 100000,
+    "points_per_decade": 50
+   }
+  },
+  "assertions": [
+   {
+    "type": "peak_freq",
+    "description": "Band-pass response peaks near the 1.6 kHz center frequency",
+    "node": "out",
+    "input": "in",
+    "expected": 1590,
+    "tol_pct": 12
+   },
+   {
+    "type": "ac_gain_db",
+    "description": "Unity gain (0 dB) at the 1.6 kHz center frequency",
+    "node": "out",
+    "input": "in",
+    "freq": 1600,
+    "expected": 0,
+    "tol": 1.5
+   },
+   {
+    "type": "ac_gain_db",
+    "description": "At least 20 dB of rejection at 100 Hz",
+    "node": "out",
+    "input": "in",
+    "freq": 100,
+    "max": -20
+   }
+  ]
+ },
+ "cost_usd": 0.034774
+}

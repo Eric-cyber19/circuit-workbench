@@ -1,0 +1,31 @@
+{
+ "spec": {
+  "description": "Intended output is the Zener voltage, Vout \\u2248 5.1 V, so the 1 k load draws Iload = 5.1 V / 1 k \\u2248 5.1 mA. The series resistor must pass Iload plus the Zener keep-alive current, so I(R1) = (12 \\u2212 5.1)/R1 must exceed ~6.1 mA, leaving I(D1) = I(R1) \\u2212 5.1 mA \\u2265 1 mA as the student requires. Checks: V(out) = 5.1 V \\u00b1 0.3 V, I(RL) \\u2248 5.1 mA, and Zener current at least 1 mA.",
+  "analyses": {
+   "op": true
+  },
+  "assertions": [
+   {
+    "type": "dc_voltage",
+    "description": "Regulated output sits at the 5.1 V Zener voltage",
+    "node": "out",
+    "expected": 5.1,
+    "tol": 0.3
+   },
+   {
+    "type": "dc_current",
+    "description": "Zener carries at least 1 mA so it stays in regulation",
+    "element": "D1",
+    "min": 0.001
+   },
+   {
+    "type": "dc_current",
+    "description": "1 k load draws about 5.1 mA at the regulated output",
+    "element": "RL",
+    "expected": 0.0051,
+    "tol_pct": 10.0
+   }
+  ]
+ },
+ "cost_usd": 0.036429
+}

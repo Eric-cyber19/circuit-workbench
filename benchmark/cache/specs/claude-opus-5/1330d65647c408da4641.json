@@ -1,0 +1,32 @@
+{
+ "spec": {
+  "description": "Virtual-ground summing node: with Rf = 10k, the V1 branch gives -Rf/R1 = -10k/10k = -1 and the V2 branch gives -Rf/R2 = -10k/20k = -0.5, so out = -(1*1 V + 0.5*0.5 V) = -1.25 V. The inverting input must sit at ~0 V (virtual ground) for this superposition to hold. V2 must present +0.5 V at node b with respect to ground for its weighted contribution to be -0.25 V.",
+  "analyses": {
+   "op": true
+  },
+  "assertions": [
+   {
+    "type": "dc_voltage",
+    "description": "Output equals -(V1 + 0.5*V2) = -1.25 V",
+    "node": "out",
+    "expected": -1.25,
+    "tol": 0.07
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Summing node held at virtual ground (~0 V)",
+    "node": "sum",
+    "expected": 0.0,
+    "tol": 0.02
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Second input node b is driven to +0.5 V with respect to ground",
+    "node": "b",
+    "expected": 0.5,
+    "tol": 0.03
+   }
+  ]
+ },
+ "cost_usd": 0.023129
+}

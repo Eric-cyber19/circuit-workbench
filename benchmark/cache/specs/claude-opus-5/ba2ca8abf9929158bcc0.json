@@ -1,0 +1,44 @@
+{
+ "spec": {
+  "description": "Relaxation oscillator: the comparator's positive feedback divider (R1 from out to inp, R2 from inp to 0) sets beta = 0.5, so f = 1/(2*Rt*Ct*ln((1+beta)/(1-beta))) = 1/(2*Rt*Ct*ln 3) = 1/(2*10k*100n*1.0986) = 455 Hz. The output is a square wave that slams between the supply rails, so V(out) should reach about +11.9 V and -11.9 V (within ~0.1 V of the +/-12 V rails), giving ~23.8 V peak-to-peak. Transient is run to 50 ms and measured from 10 ms on, after startup from the .ic on v(inn).",
+  "analyses": {
+   "op": false,
+   "tran": {
+    "step": 5e-06,
+    "stop": 0.05,
+    "start": 0.01
+   }
+  },
+  "assertions": [
+   {
+    "type": "tran_frequency",
+    "description": "Oscillation frequency at the output is about 455 Hz (1/(2*Rt*Ct*ln3))",
+    "node": "out",
+    "expected": 455.0,
+    "tol_pct": 10.0
+   },
+   {
+    "type": "tran_pkpk",
+    "description": "Output square wave swings nearly rail-to-rail on +/-12 V supplies (~24 Vpp)",
+    "node": "out",
+    "expected": 23.8,
+    "tol": 1.2
+   },
+   {
+    "type": "tran_max",
+    "description": "Positive output level reaches close to the +12 V rail",
+    "node": "out",
+    "min": 11.3,
+    "max": 12.1
+   },
+   {
+    "type": "tran_min",
+    "description": "Negative output level reaches close to the -12 V rail",
+    "node": "out",
+    "min": -12.1,
+    "max": -11.3
+   }
+  ]
+ },
+ "cost_usd": 0.032519
+}

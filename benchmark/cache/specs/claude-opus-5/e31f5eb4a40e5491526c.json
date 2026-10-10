@@ -1,0 +1,41 @@
+{
+ "spec": {
+  "description": "With the 12 V supply referenced to ground, the series resistor drops 12 - 5.1 = 6.9 V, so I_R = 6.9/470 = 14.7 mA. The 1 k load draws 5.1/1k = 5.1 mA, leaving about 9.6 mA through the Zener - comfortably above the 1 mA minimum needed to stay in regulation. Targets: V(out) = 5.1 V +/- 0.3 V, I(RL) = 5.1 mA, I(D1) >= 1 mA.",
+  "analyses": {
+   "op": true
+  },
+  "assertions": [
+   {
+    "type": "dc_voltage",
+    "description": "Regulated output sits at about 5.1 V (Zener clamp voltage)",
+    "node": "out",
+    "ref_node": "0",
+    "expected": 5.1,
+    "tol": 0.3
+   },
+   {
+    "type": "dc_current",
+    "description": "Zener keeps at least 1 mA of bias current so it stays in regulation",
+    "element": "D1",
+    "min": 0.001,
+    "max": 0.025
+   },
+   {
+    "type": "dc_current",
+    "description": "1 k load draws about 5.1 mA at the regulated output",
+    "element": "RL",
+    "expected": 0.0051,
+    "tol_pct": 10
+   },
+   {
+    "type": "dc_voltage",
+    "description": "The 12 V source is properly referenced: supply node sits at 12 V above ground",
+    "node": "in",
+    "ref_node": "0",
+    "expected": 12,
+    "tol": 0.3
+   }
+  ]
+ },
+ "cost_usd": 0.029754
+}

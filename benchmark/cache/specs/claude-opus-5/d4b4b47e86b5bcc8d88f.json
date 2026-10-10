@@ -1,0 +1,39 @@
+{
+ "spec": {
+  "description": "Divider bias: V_B = 12 V x 10k/(47k+10k) = 2.11 V, so V_E = 2.11 - 0.7 = 1.4 V and I_C = I_E = 1.4 V/1k = 1.4 mA. Then V_C = 12 - 1.4 mA x 4.7k = 5.4 V, i.e. near mid-supply. With the emitter fully bypassed, gm = I_C/V_T = 1.4 mA/26 mV = 54 mS and A_v = gm x (RC||RL) = 54 mS x (4.7k||100k = 4.49k) = 242 = 47.7 dB, comfortably above the 40 dB claim (the input coupling cap must of course reach the base for any of this to appear at the output).",
+  "analyses": {
+   "op": true,
+   "ac": {
+    "start": 10,
+    "stop": 1000000.0,
+    "points_per_decade": 50
+   }
+  },
+  "assertions": [
+   {
+    "type": "dc_voltage",
+    "description": "Collector quiescent voltage sits near mid-supply (~5.4 V of 12 V)",
+    "node": "c",
+    "expected": 5.4,
+    "tol": 1.5
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Emitter DC voltage set by divider bias: 2.11 V - 0.7 V = ~1.4 V",
+    "node": "e",
+    "expected": 1.4,
+    "tol": 0.35
+   },
+   {
+    "type": "ac_gain_db",
+    "description": "Midband voltage gain at 1 kHz exceeds 40 dB (design value ~47 dB)",
+    "node": "out",
+    "input": "in",
+    "freq": 1000,
+    "min": 40,
+    "max": 58
+   }
+  ]
+ },
+ "cost_usd": 0.032074
+}

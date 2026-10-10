@@ -1,0 +1,32 @@
+{
+ "spec": {
+  "description": "With a 5.1 V Zener the output should sit at ~5.1 V, so the 1 k load draws I_L = 5.1/1000 \u2248 5.1 mA. The series resistor must drop 12 - 5.1 = 6.9 V while passing the load current plus at least 1 mA of Zener current, i.e. R1 <= 6.9 V / 6.1 mA \u2248 1.1 k; a ~475 \u03a9 resistor gives 6.9/475 \u2248 14.5 mA total, leaving roughly 9 mA through the Zener, comfortably in regulation. Checks: V(out) \u2248 5.1 V, I(D1) >= 1 mA, and load current \u2248 5.1 mA.",
+  "analyses": {
+   "op": true
+  },
+  "assertions": [
+   {
+    "type": "dc_voltage",
+    "description": "Regulated output sits at about 5.1 V",
+    "node": "out",
+    "expected": 5.1,
+    "tol": 0.4
+   },
+   {
+    "type": "dc_current",
+    "description": "Zener keeps at least 1 mA of bias current (stays in regulation) and is not overdriven",
+    "element": "D1",
+    "min": 0.001,
+    "max": 0.05
+   },
+   {
+    "type": "dc_current",
+    "description": "1 k load draws roughly 5.1 mA at the regulated output",
+    "element": "RL",
+    "expected": 0.0051,
+    "tol_pct": 10
+   }
+  ]
+ },
+ "cost_usd": 0.032999
+}

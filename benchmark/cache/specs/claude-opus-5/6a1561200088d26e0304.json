@@ -1,0 +1,32 @@
+{
+ "spec": {
+  "description": "Shunt regulator: the series resistor drops 12 V - 5.1 V = 6.9 V, and the Zener clamps the output node at its 5.1 V knee. With a 1 k load the load draws 5.1 V / 1 k = 5.1 mA, so the series resistor must supply that plus at least 1 mA of Zener bias (with R = 470 ohm the total is 6.9/470 = 14.7 mA, leaving about 9.6 mA in the Zener - comfortably in regulation). Checks are therefore: V(out) = 5.1 V, I(RL) = 5.1 mA, and I(D1) >= 1 mA.",
+  "analyses": {
+   "op": true
+  },
+  "assertions": [
+   {
+    "type": "dc_voltage",
+    "description": "Regulated output sits at about 5.1 V (Zener knee voltage)",
+    "node": "out",
+    "expected": 5.1,
+    "tol": 0.35
+   },
+   {
+    "type": "dc_current",
+    "description": "Zener carries at least 1 mA so it stays in regulation (and is not overdriven)",
+    "element": "D1",
+    "min": 0.001,
+    "max": 0.025
+   },
+   {
+    "type": "dc_current",
+    "description": "1 k load draws 5.1 V / 1 k = 5.1 mA",
+    "element": "RL",
+    "expected": 0.0051,
+    "tol_pct": 10
+   }
+  ]
+ },
+ "cost_usd": 0.029284
+}

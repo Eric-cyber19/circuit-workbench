@@ -1,0 +1,51 @@
+{
+ "spec": {
+  "description": "For a first-order RC low-pass, fc = 1/(2\\u03c0RC); the target fc = 1.6 kHz is taken straight from your description (R = 1.02 k\\u03a9 with C \\u2248 97.6 nF gives exactly 1.6 kHz). In the passband (100 Hz, well below fc) the gain must be essentially 0 dB. One pole rolls off at 20 dB/decade, so at 100 kHz the attenuation is about 20*log10(100 kHz/1.6 kHz) = 20*log10(62.5) \\u2248 36 dB, comfortably beyond your 30 dB requirement.",
+  "analyses": {
+   "op": false,
+   "ac": {
+    "start": 10,
+    "stop": 1000000,
+    "points_per_decade": 50
+   }
+  },
+  "assertions": [
+   {
+    "type": "cutoff_freq",
+    "description": "-3 dB low-pass cutoff is near 1.6 kHz",
+    "node": "out",
+    "input": "in",
+    "response": "lowpass",
+    "expected": 1600,
+    "tol_pct": 12
+   },
+   {
+    "type": "ac_gain_db",
+    "description": "Passband gain at 100 Hz is essentially unity (0 dB)",
+    "node": "out",
+    "input": "in",
+    "freq": 100,
+    "expected": 0,
+    "tol": 1
+   },
+   {
+    "type": "ac_gain_db",
+    "description": "100 kHz is attenuated by at least 30 dB",
+    "node": "out",
+    "input": "in",
+    "freq": 100000,
+    "max": -30
+   },
+   {
+    "type": "ac_gain_db",
+    "description": "Gain at the 1.6 kHz cutoff is about -3 dB",
+    "node": "out",
+    "input": "in",
+    "freq": 1600,
+    "expected": -3,
+    "tol": 1.2
+   }
+  ]
+ },
+ "cost_usd": 0.027444
+}

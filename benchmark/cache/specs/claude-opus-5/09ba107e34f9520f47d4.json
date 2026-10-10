@@ -1,0 +1,32 @@
+{
+ "spec": {
+  "description": "Inverting summer with virtual ground at node 'sum': out = -(Rf/R1)*V1 - (Rf/R2)*V2. For unity weight on V1, Rf/R1 = 1 (10k/10k); for 0.5 weight on V2, Rf/R2 = 0.5 (10k/20k). With V1 = 1 V and V2 = 0.5 V, out = -(1*1 + 0.5*0.5) = -1.25 V, and the summing node must sit at ~0 V (virtual ground) so that I(R1) = 1 V/10k = 100 uA.",
+  "analyses": {
+   "op": true
+  },
+  "assertions": [
+   {
+    "type": "dc_voltage",
+    "description": "Output equals -(V1 + 0.5*V2) = -1.25 V",
+    "node": "out",
+    "expected": -1.25,
+    "tol": 0.07
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Summing node held at virtual ground (~0 V) by the op-amp feedback",
+    "node": "sum",
+    "expected": 0,
+    "tol": 0.02
+   },
+   {
+    "type": "dc_current",
+    "description": "Input current from V1 branch is 1 V / 10 k = 100 uA",
+    "element": "R1",
+    "expected": 0.0001,
+    "tol_pct": 6
+   }
+  ]
+ },
+ "cost_usd": 0.022359
+}

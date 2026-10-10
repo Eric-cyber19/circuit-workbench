@@ -1,0 +1,41 @@
+{
+ "spec": {
+  "description": "Low-side switch: the NPN emitter belongs at ground, collector at the LED cathode node c. With Q1 saturated, Vce(sat) is about 0.1-0.3 V, so the LED current is I = (5 V - Vf_LED - Vce_sat)/220 ohm = (5 - 1.9 - 0.2)/220 = 13 mA, which sits in the requested 10-20 mA window. Base drive is (5 - 0.7)/4.7k = 0.91 mA, giving a forced beta of only ~14, which is plenty for saturation.",
+  "analyses": {
+   "op": true
+  },
+  "assertions": [
+   {
+    "type": "dc_current",
+    "description": "LED current through the 220 ohm series resistor is in the 10-20 mA range",
+    "element": "RLED",
+    "expected": 0.0132,
+    "min": 0.009,
+    "max": 0.02
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Transistor is saturated: collector node c sits near ground (Vce(sat) < 0.4 V)",
+    "node": "c",
+    "min": 0.0,
+    "max": 0.4
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Red LED is forward biased with roughly 1.7-2.1 V across it (anode a to cathode c)",
+    "node": "a",
+    "ref_node": "c",
+    "expected": 1.9,
+    "tol": 0.25
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Base is driven through RB to about a diode drop above the grounded emitter",
+    "node": "b",
+    "expected": 0.75,
+    "tol": 0.2
+   }
+  ]
+ },
+ "cost_usd": 0.028169
+}

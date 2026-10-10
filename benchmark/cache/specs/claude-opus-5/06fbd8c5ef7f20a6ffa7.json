@@ -1,0 +1,39 @@
+{
+ "spec": {
+  "description": "Inverting summer with virtual ground at the op-amp '-' input: V(sum) ~ 0 V, and V(out) = -(Rf/R1*V1 + Rf/R2*V2) = -(10k/10k * 1 V + 10k/20k * 0.5 V) = -(1 + 0.25) = -1.25 V. The input currents are set by the virtual ground, so I(R1) = 1 V / 10k = 100 uA and I(R2) = 0.5 V / 20k = 25 uA, summing into Rf. Only a DC operating point is needed to check these.",
+  "analyses": {
+   "op": true
+  },
+  "assertions": [
+   {
+    "type": "dc_voltage",
+    "description": "Output equals -(V1 + 0.5*V2) = -1.25 V",
+    "node": "out",
+    "expected": -1.25,
+    "tol": 0.06
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Summing node sits at the virtual ground (~0 V)",
+    "node": "sum",
+    "expected": 0,
+    "tol": 0.05
+   },
+   {
+    "type": "dc_current",
+    "description": "Input current through R1 is V1/R1 = 100 uA",
+    "element": "R1",
+    "expected": 0.0001,
+    "tol_pct": 8
+   },
+   {
+    "type": "dc_current",
+    "description": "Input current through R2 is V2/R2 = 25 uA (weight 0.5)",
+    "element": "R2",
+    "expected": 2.5e-05,
+    "tol_pct": 10
+   }
+  ]
+ },
+ "cost_usd": 0.023659
+}

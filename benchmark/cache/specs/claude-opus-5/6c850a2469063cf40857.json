@@ -1,0 +1,32 @@
+{
+ "spec": {
+  "description": "With a 5.1 V Zener, the output should sit at ~5.1 V. Series resistor current is (12 - 5.1)/470 = 14.7 mA; the 1 k load takes 5.1/1000 = 5.1 mA, leaving about 9.6 mA through the Zener, comfortably above the 1 mA minimum needed to stay in breakdown. Any extra path to ground at the output (or a wrong series resistor) will drop V(out) and starve the Zener, which these checks catch.",
+  "analyses": {
+   "op": true
+  },
+  "assertions": [
+   {
+    "type": "dc_voltage",
+    "description": "Regulated output sits at about 5.1 V",
+    "node": "out",
+    "expected": 5.1,
+    "tol": 0.4
+   },
+   {
+    "type": "dc_current",
+    "description": "Zener keeps at least 1 mA of bias current (in regulation)",
+    "element": "D1",
+    "min": 0.001,
+    "max": 0.02
+   },
+   {
+    "type": "dc_current",
+    "description": "1 k load draws about 5.1 mA at the regulated output",
+    "element": "RL",
+    "expected": 0.0051,
+    "tol_pct": 10
+   }
+  ]
+ },
+ "cost_usd": 0.026329
+}

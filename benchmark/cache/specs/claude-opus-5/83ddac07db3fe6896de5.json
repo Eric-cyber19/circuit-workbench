@@ -1,0 +1,52 @@
+{
+ "spec": {
+  "description": "Gain is set by -R2/R1 = -47k/10k = -4.7, so |gain| in dB = 20*log10(4.7) = 13.44 dB at 1 kHz (well inside the op-amp bandwidth). With a 1 Vpp (0.5 V amplitude) input, the output should be 4.7 Vpp swinging symmetrically about 0 V, so the transient mean at 'out' is ~0 V and the peak-to-peak is 4.7 V. Transient uses a 5 us step (1/200 of the 1 ms period) and starts at 2 ms so startup transients have decayed.",
+  "analyses": {
+   "op": true,
+   "ac": {
+    "start": 10,
+    "stop": 100000,
+    "points_per_decade": 50
+   },
+   "tran": {
+    "step": 5e-06,
+    "stop": 0.005,
+    "start": 0.002
+   }
+  },
+  "assertions": [
+   {
+    "type": "ac_gain_db",
+    "description": "Closed-loop gain magnitude at 1 kHz is 20*log10(4.7) = 13.44 dB",
+    "node": "out",
+    "input": "in",
+    "freq": 1000,
+    "expected": 13.44,
+    "tol": 0.6
+   },
+   {
+    "type": "tran_pkpk",
+    "description": "1 Vpp input produces about 4.7 Vpp at the output",
+    "node": "out",
+    "expected": 4.7,
+    "tol_pct": 8
+   },
+   {
+    "type": "tran_mean",
+    "description": "Output sine is centered on 0 V",
+    "node": "out",
+    "expected": 0,
+    "tol": 0.15
+   },
+   {
+    "type": "dc_voltage",
+    "description": "With no input the output sits at 0 V (virtual ground at the inverting input)",
+    "node": "out",
+    "ref_node": "0",
+    "expected": 0,
+    "tol": 0.15
+   }
+  ]
+ },
+ "cost_usd": 0.027644
+}

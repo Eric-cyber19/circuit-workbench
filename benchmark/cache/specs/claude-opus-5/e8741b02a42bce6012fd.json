@@ -1,0 +1,43 @@
+{
+ "spec": {
+  "description": "With the 10 V supply applied across each divider, each leg is a 1k/1k divider so V(a) = V(b) = 10 V x 1k/(1k+1k) = 5 V, and the bridge is balanced so V(a)-V(b) = 0. I check the supply node sits at +10 V above ground, both midpoints at 5 V (5 % tolerance for resistor spread), and the differential output within a few tens of mV of zero.",
+  "analyses": {
+   "op": true
+  },
+  "assertions": [
+   {
+    "type": "dc_voltage",
+    "description": "Bridge is driven from a +10 V supply at node top",
+    "node": "top",
+    "ref_node": "0",
+    "expected": 10.0,
+    "tol": 0.2
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Midpoint a sits at half the supply, 5 V",
+    "node": "a",
+    "ref_node": "0",
+    "expected": 5.0,
+    "tol": 0.25
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Midpoint b sits at half the supply, 5 V",
+    "node": "b",
+    "ref_node": "0",
+    "expected": 5.0,
+    "tol": 0.25
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Differential output V(a)-V(b) is zero for the balanced bridge",
+    "node": "a",
+    "ref_node": "b",
+    "expected": 0.0,
+    "tol": 0.05
+   }
+  ]
+ },
+ "cost_usd": 0.020529
+}

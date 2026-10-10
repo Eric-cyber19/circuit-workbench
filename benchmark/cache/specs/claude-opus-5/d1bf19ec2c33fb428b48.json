@@ -1,0 +1,51 @@
+{
+ "spec": {
+  "description": "For a first-order RC high-pass, fc = 1/(2*pi*R*C) = 1/(2*pi*10k*10n) = 1.59 kHz, matching the stated ~1.6 kHz corner. Well below the corner the response falls at 20 dB/decade, so at 10 Hz the gain should be about 20*log10(10/1590) = -44 dB, comfortably past the -40 dB requirement. Well above the corner the capacitor is effectively a short and the gain approaches 0 dB (checked at 100 kHz).",
+  "analyses": {
+   "op": false,
+   "ac": {
+    "start": 1,
+    "stop": 1000000,
+    "points_per_decade": 50
+   }
+  },
+  "assertions": [
+   {
+    "type": "cutoff_freq",
+    "description": "-3 dB high-pass corner frequency near 1.59 kHz",
+    "node": "out",
+    "input": "in",
+    "response": "highpass",
+    "expected": 1592,
+    "tol_pct": 12
+   },
+   {
+    "type": "ac_gain_db",
+    "description": "10 Hz attenuated by at least 40 dB",
+    "node": "out",
+    "input": "in",
+    "freq": 10,
+    "max": -40
+   },
+   {
+    "type": "ac_gain_db",
+    "description": "Passband gain near 0 dB at 100 kHz",
+    "node": "out",
+    "input": "in",
+    "freq": 100000,
+    "expected": 0,
+    "tol": 1
+   },
+   {
+    "type": "ac_gain_db",
+    "description": "Gain about -3 dB at the 1.59 kHz corner",
+    "node": "out",
+    "input": "in",
+    "freq": 1592,
+    "expected": -3,
+    "tol": 1.2
+   }
+  ]
+ },
+ "cost_usd": 0.024909
+}

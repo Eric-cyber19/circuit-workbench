@@ -1,0 +1,40 @@
+{
+ "spec": {
+  "description": "With a balanced bridge each arm is a 1:1 divider from the 10 V supply, so V(a) = 10*R2/(R1+R2) = 5 V and V(b) = 10*Rx/(R3+Rx) = 5 V. The differential output V(a)-V(b) must therefore be 0 V. Branch current is 10 V / 2 k\u03a9 = 5 mA in each leg.",
+  "analyses": {
+   "op": true
+  },
+  "assertions": [
+   {
+    "type": "dc_voltage",
+    "description": "Midpoint a sits at half the 10 V supply",
+    "node": "a",
+    "expected": 5.0,
+    "tol": 0.25
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Midpoint b sits at half the 10 V supply",
+    "node": "b",
+    "expected": 5.0,
+    "tol": 0.25
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Differential bridge output V(a)-V(b) is zero when balanced",
+    "node": "a",
+    "ref_node": "b",
+    "expected": 0.0,
+    "tol": 0.3
+   },
+   {
+    "type": "dc_current",
+    "description": "Each bridge leg draws 10 V / 2 kohm = 5 mA",
+    "element": "R3",
+    "expected": 0.005,
+    "tol_pct": 10.0
+   }
+  ]
+ },
+ "cost_usd": 0.019984
+}

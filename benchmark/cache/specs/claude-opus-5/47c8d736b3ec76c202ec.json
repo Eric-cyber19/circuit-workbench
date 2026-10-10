@@ -1,0 +1,32 @@
+{
+ "spec": {
+  "description": "Inverting summer: V(out) = -(Rf/R1\u00b7V1 + Rf/R2\u00b7V2) = -(10k/10k\u00b71 V + 10k/20k\u00b70.5 V) = -(1 + 0.25) = -1.25 V. The inverting input is a virtual ground, so V(sum) should sit within a few mV of 0 V, and the feedback current is |V(out)|/Rf = 1.25 V/10 k\u03a9 = 125 \u00b5A.",
+  "analyses": {
+   "op": true
+  },
+  "assertions": [
+   {
+    "type": "dc_voltage",
+    "description": "Output equals -(V1 + 0.5*V2) = -1.25 V",
+    "node": "out",
+    "expected": -1.25,
+    "tol": 0.07
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Summing node is a virtual ground (near 0 V)",
+    "node": "sum",
+    "expected": 0.0,
+    "tol": 0.05
+   },
+   {
+    "type": "dc_current",
+    "description": "Feedback current through Rf is |Vout|/Rf = 125 uA",
+    "element": "Rf",
+    "expected": 0.000125,
+    "tol_pct": 10
+   }
+  ]
+ },
+ "cost_usd": 0.021609
+}

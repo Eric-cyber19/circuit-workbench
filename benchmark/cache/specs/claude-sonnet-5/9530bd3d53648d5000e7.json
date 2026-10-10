@@ -1,0 +1,24 @@
+{
+ "spec": {
+  "description": "Divider: Vout = 9V*R2/(R1+R2) = 9*6.8k/18.8k \u2248 3.26V, close to the 3.3V target. Current drawn = 9V/(R1+R2) = 9/18.8k \u2248 0.479mA, comfortably under the 1mA limit.",
+  "analyses": {
+   "op": true
+  },
+  "assertions": [
+   {
+    "type": "dc_voltage",
+    "description": "Output node divides 9V to about 3.3V",
+    "node": "out",
+    "expected": 3.3,
+    "tol_pct": 10
+   },
+   {
+    "type": "dc_current",
+    "description": "Current drawn from battery through R1 should stay below 1mA",
+    "element": "R1",
+    "max": 0.001
+   }
+  ]
+ },
+ "cost_usd": 0.0073496
+}

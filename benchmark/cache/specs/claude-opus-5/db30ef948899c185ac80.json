@@ -1,0 +1,41 @@
+{
+ "spec": {
+  "description": "With a red LED (Vf ~1.8-2.0 V) and the transistor saturated (Vce(sat) ~0.1-0.2 V), the series resistor must drop about 5 - 1.9 - 0.15 = 2.95 V, so R = 2.95 V / 13 mA ~ 220 ohms gives a LED current near 13 mA, inside your 10-20 mA target. Base drive is (5 V - 0.8 V)/4.7k = 0.89 mA, which at beta ~100 is far more than needed to saturate a 13 mA collector current, so V(c) should sit below ~0.3 V.",
+  "analyses": {
+   "op": true
+  },
+  "assertions": [
+   {
+    "type": "dc_current",
+    "description": "LED current with the 5 V logic input high is in the 10-20 mA range",
+    "element": "D1",
+    "min": 0.01,
+    "max": 0.02
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Transistor is saturated: collector voltage near ground (Vce(sat) < 0.4 V)",
+    "node": "c",
+    "ref_node": "0",
+    "min": 0.0,
+    "max": 0.4
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Red LED is forward-conducting with about 1.7-2.1 V across it",
+    "node": "a",
+    "ref_node": "c",
+    "min": 1.6,
+    "max": 2.2
+   },
+   {
+    "type": "dc_current",
+    "description": "Base drive current through RB is roughly (5 V - 0.8 V)/4.7k = 0.9 mA, enough to saturate Q1",
+    "element": "RB",
+    "expected": 0.0009,
+    "tol_pct": 20.0
+   }
+  ]
+ },
+ "cost_usd": 0.04373
+}

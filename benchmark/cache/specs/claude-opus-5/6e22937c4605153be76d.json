@@ -1,0 +1,39 @@
+{
+ "spec": {
+  "description": "With the control input high the transistor saturates (Vce(sat) < ~0.2 V) and the red LED drops about 1.8-2.0 V, so the series resistor sees 5 - 1.8 - 0.2 \u2248 3.0 V; with 220 \u03a9 that gives I \u2248 3.0/220 \u2248 13.6 mA, inside the intended 10-20 mA window. Base drive is (5 - 0.7)/4.7k \u2248 0.9 mA, a forced beta of only ~15, which is ample for hard saturation. Checks are therefore: LED current 10-20 mA, collector node pulled below 0.3 V, and the LED anode node sitting at Vce(sat)+Vf \u2248 2 V.",
+  "analyses": {
+   "op": true
+  },
+  "assertions": [
+   {
+    "type": "dc_current",
+    "description": "LED current is in the intended 10-20 mA range when the input is high",
+    "element": "D1",
+    "min": 0.01,
+    "max": 0.02
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Transistor is saturated: collector node sits below 0.3 V",
+    "node": "c",
+    "min": 0.0,
+    "max": 0.3
+   },
+   {
+    "type": "dc_voltage",
+    "description": "LED anode sits at Vce(sat) + LED forward drop, about 2 V",
+    "node": "a",
+    "expected": 2.0,
+    "tol": 0.35
+   },
+   {
+    "type": "dc_current",
+    "description": "Base drive through the 4.7k base resistor is roughly 0.9 mA, enough to saturate the NPN",
+    "element": "RB",
+    "expected": 0.00091,
+    "tol_pct": 25
+   }
+  ]
+ },
+ "cost_usd": 0.031494
+}

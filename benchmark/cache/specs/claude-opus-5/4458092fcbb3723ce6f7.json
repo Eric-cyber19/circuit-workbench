@@ -1,0 +1,39 @@
+{
+ "spec": {
+  "description": "With 12 V in and the Zener clamping the output at 5.1 V, the series resistor carries I_R = (12 - 5.1)/470 = 14.7 mA. The 1 k load takes 5.1/1000 = 5.1 mA, leaving about 9.6 mA through the Zener, comfortably above the 1 mA minimum needed to stay in regulation. The spec therefore checks that the raw supply node sits at 12 V, the regulated node at ~5.1 V, the load draws ~5.1 mA, and the Zener current is at least 1 mA (and under ~15 mA).",
+  "analyses": {
+   "op": true
+  },
+  "assertions": [
+   {
+    "type": "dc_voltage",
+    "description": "Unregulated input node sits at the 12 V supply",
+    "node": "in",
+    "expected": 12.0,
+    "tol": 0.2
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Regulated output is held near 5.1 V by the Zener",
+    "node": "out",
+    "expected": 5.1,
+    "tol": 0.4
+   },
+   {
+    "type": "dc_current",
+    "description": "Zener keeps at least 1 mA of bias current (and is not overdriven)",
+    "element": "D1",
+    "min": 0.001,
+    "max": 0.016
+   },
+   {
+    "type": "dc_current",
+    "description": "1 k load draws about 5.1 mA from the regulated node",
+    "element": "RL",
+    "expected": 0.0051,
+    "tol_pct": 10.0
+   }
+  ]
+ },
+ "cost_usd": 0.028679
+}

@@ -1,0 +1,42 @@
+{
+ "spec": {
+  "description": "With a 12 V peak input and two conducting diodes in series per half-cycle, the capacitor charges to roughly 12 - 2(0.7) = 10.6 V peak, so the DC average sits near 10.4 V. A full-wave bridge ripples at 2 x 60 Hz = 120 Hz, and the ripple is dV = I_load/(f_ripple x C) = (10.5 mA)/(120 Hz x C); to keep dV < 1 V you need C >= ~90 uF, so a 220 uF reservoir gives about 0.4 V of ripple (a 220 nF cap would give hundreds of volts of 'ripple', i.e. no smoothing at all). Transient is measured from 100-200 ms, well after the reservoir has charged.",
+  "analyses": {
+   "op": false,
+   "tran": {
+    "step": 2e-05,
+    "stop": 0.2,
+    "start": 0.1
+   }
+  },
+  "assertions": [
+   {
+    "type": "tran_mean",
+    "description": "Average DC output across the 1k load is about 10.5 V (12 V peak minus two diode drops)",
+    "node": "out",
+    "expected": 10.4,
+    "tol": 0.9
+   },
+   {
+    "type": "tran_pkpk",
+    "description": "Peak-to-peak ripple on the output is under 1 V",
+    "node": "out",
+    "max": 1.0
+   },
+   {
+    "type": "tran_min",
+    "description": "Output never sags below about 9.5 V between charging peaks",
+    "node": "out",
+    "min": 9.5
+   },
+   {
+    "type": "tran_frequency",
+    "description": "Ripple frequency is 120 Hz, twice the 60 Hz line frequency (full-wave rectification)",
+    "node": "out",
+    "expected": 120.0,
+    "tol_pct": 10.0
+   }
+  ]
+ },
+ "cost_usd": 0.036909
+}

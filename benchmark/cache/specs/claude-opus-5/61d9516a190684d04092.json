@@ -1,0 +1,51 @@
+{
+ "spec": {
+  "description": "For a first-order RC high-pass the corner is fc = 1/(2\\u03c0RC) = 1/(2\\u03c0\\u00b710k\\u00b710n) \\u2248 1591 Hz, matching your ~1.6 kHz goal, so R must sit from the capacitor's output node to ground (the series C and shunt R share the 'out' node). Well above fc the gain flattens to 0 dB, and well below fc it rolls off 20 dB/decade: at 10 Hz the gain is about 20\\u00b7log10(10/1591) \\u2248 -44 dB, which satisfies the \\u226540 dB attenuation requirement.",
+  "analyses": {
+   "op": false,
+   "ac": {
+    "start": 1,
+    "stop": 1000000.0,
+    "points_per_decade": 50
+   }
+  },
+  "assertions": [
+   {
+    "type": "cutoff_freq",
+    "description": "-3 dB high-pass corner frequency is about 1.59 kHz",
+    "node": "out",
+    "input": "in",
+    "response": "highpass",
+    "expected": 1591,
+    "tol_pct": 10
+   },
+   {
+    "type": "ac_gain_db",
+    "description": "10 Hz is attenuated by at least 40 dB",
+    "node": "out",
+    "input": "in",
+    "freq": 10,
+    "max": -40
+   },
+   {
+    "type": "ac_gain_db",
+    "description": "Passband gain well above the corner (100 kHz) is about 0 dB",
+    "node": "out",
+    "input": "in",
+    "freq": 100000.0,
+    "expected": 0,
+    "tol": 0.5
+   },
+   {
+    "type": "ac_gain_db",
+    "description": "Gain at the stated corner frequency is near -3 dB",
+    "node": "out",
+    "input": "in",
+    "freq": 1591,
+    "expected": -3.0,
+    "tol": 1.0
+   }
+  ]
+ },
+ "cost_usd": 0.026794
+}

@@ -1,0 +1,32 @@
+{
+ "spec": {
+  "description": "Non-inverting amp: Vout = Vin*(1 + R2/R1) = 0.5 V * (1 + 22k/10k) = 0.5 * 3.2 = 1.6 V, well inside the +/-12 V rails. Negative feedback forces the inverting node (fb) to track the input, so V(fb) should also sit at 0.5 V. The input node itself must read +0.5 V DC with respect to ground, so the source orientation matters.",
+  "analyses": {
+   "op": true
+  },
+  "assertions": [
+   {
+    "type": "dc_voltage",
+    "description": "Input node sits at +0.5 V DC",
+    "node": "in",
+    "expected": 0.5,
+    "tol": 0.03
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Output is 3.2 x 0.5 V = 1.6 V",
+    "node": "out",
+    "expected": 1.6,
+    "tol_pct": 6
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Feedback node tracks the input (virtual short) at +0.5 V",
+    "node": "fb",
+    "expected": 0.5,
+    "tol": 0.04
+   }
+  ]
+ },
+ "cost_usd": 0.021814
+}

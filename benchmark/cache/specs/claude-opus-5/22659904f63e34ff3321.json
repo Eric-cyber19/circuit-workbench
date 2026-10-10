@@ -1,0 +1,42 @@
+{
+ "spec": {
+  "description": "Bridge rectifier: the load sees the input peak minus two diode drops, so Vout,peak \u2248 12 \u2212 2(0.75) \u2248 10.5 V. Load current \u2248 10.5 V/1 k = 10.5 mA, and with full-wave charging at 120 Hz the ripple is \u0394V \u2248 I/(2\u00b7f_line\u00b7C) = 10.5 mA/(120\u00b7220 \u00b5F) \u2248 0.40 V, so the mean output sits near 10.3 V and the peak-to-peak ripple stays well under 1 V. The key full-wave signature is that the ripple repeats at 120 Hz (twice the 60 Hz line), not 60 Hz. Transient is measured from 100 ms to 200 ms so the reservoir cap has reached steady state.",
+  "analyses": {
+   "op": false,
+   "tran": {
+    "step": 2e-05,
+    "stop": 0.2,
+    "start": 0.1
+   }
+  },
+  "assertions": [
+   {
+    "type": "tran_mean",
+    "description": "Average DC output is about 10.5 V (12 V peak minus two diode drops)",
+    "node": "out",
+    "expected": 10.4,
+    "tol": 1.0
+   },
+   {
+    "type": "tran_pkpk",
+    "description": "Ripple on the 1 k load is under 1 V peak-to-peak",
+    "node": "out",
+    "max": 1.0
+   },
+   {
+    "type": "tran_frequency",
+    "description": "Ripple frequency is 120 Hz, confirming full-wave (both half-cycles) rectification",
+    "node": "out",
+    "expected": 120.0,
+    "tol_pct": 10.0
+   },
+   {
+    "type": "tran_min",
+    "description": "Output never droops below about 9.5 V between charging peaks",
+    "node": "out",
+    "min": 9.4
+   }
+  ]
+ },
+ "cost_usd": 0.050909
+}

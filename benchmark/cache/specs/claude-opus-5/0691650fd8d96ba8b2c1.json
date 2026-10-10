@@ -1,0 +1,41 @@
+{
+ "spec": {
+  "description": "With the control input high, the base current is (5 V - 0.7 V)/4.7 k = 0.91 mA, far more than needed to saturate a 2N3904 at ~14 mA, so Vce should sit at roughly 0.1-0.2 V. The LED branch then carries I = (5 V - V_LED - Vce_sat)/220 = (5 - 1.9 - 0.1)/220 ~ 13.6 mA, inside the intended 10-20 mA window; the same current must flow through the series resistor RLED, the LED D1 and the collector.",
+  "analyses": {
+   "op": true
+  },
+  "assertions": [
+   {
+    "type": "dc_current",
+    "description": "LED current set by the 220 ohm series resistor is in the 10-20 mA range",
+    "element": "RLED",
+    "expected": 0.0136,
+    "min": 0.01,
+    "max": 0.02
+   },
+   {
+    "type": "dc_current",
+    "description": "The red LED D1 itself conducts 10-20 mA (it is in series with the collector)",
+    "element": "D1",
+    "min": 0.01,
+    "max": 0.02
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Transistor is saturated: collector node sits near ground (Vce_sat < 0.4 V)",
+    "node": "c",
+    "ref_node": "0",
+    "min": -0.05,
+    "max": 0.4
+   },
+   {
+    "type": "dc_current",
+    "description": "Base drive through the 4.7k resistor is about 0.9 mA, plenty for saturation",
+    "element": "RB",
+    "expected": 0.00091,
+    "tol_pct": 25
+   }
+  ]
+ },
+ "cost_usd": 0.027974
+}

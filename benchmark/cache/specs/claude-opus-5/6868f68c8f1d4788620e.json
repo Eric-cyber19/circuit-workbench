@@ -1,0 +1,32 @@
+{
+ "spec": {
+  "description": "For an ideal inverting summer the op-amp holds the summing node at virtual ground, so V(out) = -(Rf/R1*V1 + Rf/R2*V2). With Rf = R1 = 10 k and R2 = 20 k this gives out = -(1*1 V + 0.5*0.5 V) = -1.25 V. The current drawn from V1 is V1/R1 = 1 V / 10 k = 100 uA, and the summing node must sit within a few millivolts of 0 V.",
+  "analyses": {
+   "op": true
+  },
+  "assertions": [
+   {
+    "type": "dc_voltage",
+    "description": "Output equals -(V1 + 0.5*V2) = -1.25 V",
+    "node": "out",
+    "expected": -1.25,
+    "tol_pct": 6
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Summing node is held at virtual ground (~0 V)",
+    "node": "sum",
+    "expected": 0,
+    "tol": 0.05
+   },
+   {
+    "type": "dc_current",
+    "description": "Input current from V1 through R1 is V1/R1 = 100 uA",
+    "element": "R1",
+    "expected": 0.0001,
+    "tol_pct": 10
+   }
+  ]
+ },
+ "cost_usd": 0.023189
+}

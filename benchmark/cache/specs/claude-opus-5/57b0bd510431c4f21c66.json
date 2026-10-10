@@ -1,0 +1,41 @@
+{
+ "spec": {
+  "description": "For the series RLC with the output taken across R, the center frequency is f0 = 1/(2*pi*sqrt(L*C)) = 1/(2*pi*sqrt(9.61mH*1.01uF)) = 1.61 kHz, and at resonance the reactances cancel so V(out)/V(in) = R/R = 1 (0 dB). The quality factor Q = (1/R)*sqrt(L/C) = sqrt(9.61e-3/1.01e-6)/101 = 0.97, so the skirt rolls off at 20 dB/decade below f0: at 100 Hz the capacitor dominates (1/(wC) = 1.58 kOhm), giving |gain| = 101/1573 = 0.064, i.e. about -24 dB, comfortably past the 20 dB rejection requirement. Targets are the student's stated 1.6 kHz center, 0 dB passband gain, and <= -20 dB at 100 Hz.",
+  "analyses": {
+   "op": false,
+   "ac": {
+    "start": 10,
+    "stop": 100000,
+    "points_per_decade": 50
+   }
+  },
+  "assertions": [
+   {
+    "type": "peak_freq",
+    "description": "Band-pass center frequency is near 1.6 kHz",
+    "node": "out",
+    "input": "in",
+    "expected": 1600,
+    "tol_pct": 10
+   },
+   {
+    "type": "ac_gain_db",
+    "description": "Unity gain (0 dB) at the 1.6 kHz center frequency",
+    "node": "out",
+    "input": "in",
+    "freq": 1600,
+    "expected": 0,
+    "tol": 1.5
+   },
+   {
+    "type": "ac_gain_db",
+    "description": "At least 20 dB of rejection at 100 Hz",
+    "node": "out",
+    "input": "in",
+    "freq": 100,
+    "max": -20
+   }
+  ]
+ },
+ "cost_usd": 0.034474
+}

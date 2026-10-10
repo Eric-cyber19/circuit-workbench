@@ -1,0 +1,37 @@
+{
+ "spec": {
+  "description": "A half-wave rectifier with a reservoir capacitor across the load charges to Vpeak minus one diode drop: 10 V - ~0.8 V \u2248 9.2 V, so V(out) should peak near 9.2 V. The ripple for a half-wave supply is roughly Vpk-pk \u2248 I_load/(f\u00b7C) = (9.2 mA)/(60 Hz \u00b7 100 \u00b5F) \u2248 1.5 V, which meets the 'under 2 V' requirement, giving a DC average of about 9.2 - 1.5/2 \u2248 8.5 V. Note the capacitor must sit across the load (out to 0) for this to hold; measurements are taken from 100 ms to 200 ms so the cap has fully charged.",
+  "analyses": {
+   "op": false,
+   "tran": {
+    "step": 5e-05,
+    "stop": 0.2,
+    "start": 0.1
+   }
+  },
+  "assertions": [
+   {
+    "type": "tran_max",
+    "description": "Output peaks at the input peak minus one diode drop (~9.2 V)",
+    "node": "out",
+    "expected": 9.2,
+    "tol": 0.7
+   },
+   {
+    "type": "tran_pkpk",
+    "description": "Ripple on the 1 k load is under 2 V peak-to-peak",
+    "node": "out",
+    "min": 0.3,
+    "max": 2.0
+   },
+   {
+    "type": "tran_mean",
+    "description": "Average DC output is around 9 V",
+    "node": "out",
+    "expected": 8.6,
+    "tol": 1.0
+   }
+  ]
+ },
+ "cost_usd": 0.029399
+}

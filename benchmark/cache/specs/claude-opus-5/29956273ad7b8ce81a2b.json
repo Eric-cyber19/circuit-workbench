@@ -1,0 +1,32 @@
+{
+ "spec": {
+  "description": "Ideal inverting summer: V(out) = -Rf*(V1/R1 + V2/R2) with Rf=R1=10k and R2=20k, giving out = -(1*1 V + 0.5*0.5 V) = -1.25 V. The summing node is a virtual ground held at ~0 V by the op-amp's feedback, so check V(sum) ~ 0 V. Tolerance of 5 % on the output covers resistor tolerance stack-up; a swapped or doubled weight would give -0.75 V or -1.5 V and fail.",
+  "analyses": {
+   "op": true
+  },
+  "assertions": [
+   {
+    "type": "dc_voltage",
+    "description": "Output is -(V1 + 0.5*V2) = -1.25 V",
+    "node": "out",
+    "expected": -1.25,
+    "tol": 0.07
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Summing node sits at virtual ground (~0 V)",
+    "node": "sum",
+    "expected": 0.0,
+    "tol": 0.05
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Output is negative (inverting) and well inside the supply rails",
+    "node": "out",
+    "min": -11.9,
+    "max": -0.1
+   }
+  ]
+ },
+ "cost_usd": 0.026914
+}

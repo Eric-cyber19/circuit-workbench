@@ -1,0 +1,41 @@
+{
+ "spec": {
+  "description": "With the logic input high, the base current is roughly (5 V - 0.8 V)/4.7 k = 0.9 mA, which is far more than needed to saturate a 2N3904 at ~13 mA of collector current (beta > 100 only needs ~0.13 mA), so V(c) should collapse to Vce(sat) of about 0.1-0.3 V. The LED current is then I = (5 V - Vf_LED - Vce,sat)/220 = (5 - 1.9 - 0.2)/220 ~ 13 mA, comfortably inside the intended 10-20 mA window. Checks: current in RLED between 10 and 20 mA, collector node saturated below 0.4 V, and a red-LED forward drop of about 1.8 V across D1 (a to c).",
+  "analyses": {
+   "op": true
+  },
+  "assertions": [
+   {
+    "type": "dc_current",
+    "description": "LED current through the 220 ohm series resistor is in the intended 10-20 mA range",
+    "element": "RLED",
+    "min": 0.01,
+    "max": 0.02
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Transistor is saturated: collector node sits at Vce(sat), below 0.4 V",
+    "node": "c",
+    "ref_node": "0",
+    "min": 0.0,
+    "max": 0.4
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Red LED is conducting with a forward drop of roughly 1.8 V (anode a relative to collector c)",
+    "node": "a",
+    "ref_node": "c",
+    "expected": 1.85,
+    "tol": 0.35
+   },
+   {
+    "type": "dc_current",
+    "description": "Base drive through RB is about 0.9 mA, enough to force saturation",
+    "element": "RB",
+    "expected": 0.00089,
+    "tol_pct": 25
+   }
+  ]
+ },
+ "cost_usd": 0.032539
+}

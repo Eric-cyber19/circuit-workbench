@@ -1,0 +1,40 @@
+{
+ "spec": {
+  "description": "Each arm is a 1 k/1 k divider across the 10 V supply, so each midpoint sits at 10 V x 1k/(1k+1k) = 5 V. With both arms identical the differential output V(a)-V(b) is 0 V. Total supply current is two parallel 2 k arms = 10 V/1 k = 10 mA.",
+  "analyses": {
+   "op": true
+  },
+  "assertions": [
+   {
+    "type": "dc_voltage",
+    "description": "Midpoint a sits at half the 10 V supply",
+    "node": "a",
+    "expected": 5.0,
+    "tol": 0.3
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Midpoint b sits at half the 10 V supply",
+    "node": "b",
+    "expected": 5.0,
+    "tol": 0.3
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Bridge is balanced: differential output between a and b is zero",
+    "node": "a",
+    "ref_node": "b",
+    "expected": 0.0,
+    "tol": 0.15
+   },
+   {
+    "type": "dc_current",
+    "description": "Supply current is 10 V across two parallel 2 k arms = 10 mA",
+    "element": "V1",
+    "expected": 0.01,
+    "tol_pct": 10.0
+   }
+  ]
+ },
+ "cost_usd": 0.019534
+}

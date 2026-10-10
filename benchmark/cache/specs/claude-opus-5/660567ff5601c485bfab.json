@@ -1,0 +1,42 @@
+{
+ "spec": {
+  "description": "With the input high the transistor saturates, so V(c) = Vce(sat) \\u2248 0.1-0.3 V and the red LED drops about 1.7-2.0 V. The series resistor then sets I_LED = (5 V - V_LED - Vce_sat)/R \\u2248 (5 - 1.9 - 0.2)/214 \\u2248 13.5 mA, comfortably inside the intended 10-20 mA window. Base drive is (5 - 0.75)/4.66k \\u2248 0.9 mA, which is plenty of base current (forced beta \\u2248 15) to keep Q1 in saturation.",
+  "analyses": {
+   "op": true
+  },
+  "assertions": [
+   {
+    "type": "dc_current",
+    "description": "LED current through the series resistor is in the intended 10-20 mA range",
+    "element": "RLED",
+    "expected": 0.0135,
+    "min": 0.01,
+    "max": 0.02
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Transistor is saturated: collector node c sits below ~0.4 V",
+    "node": "c",
+    "min": -0.05,
+    "max": 0.4
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Red LED forward drop (node a to node c) is about 1.7-2.0 V, confirming it is lit and correctly oriented",
+    "node": "a",
+    "ref_node": "c",
+    "expected": 1.85,
+    "tol": 0.25
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Base-emitter junction is forward biased (base node near 0.7-0.9 V), so the logic high actually drives the transistor on",
+    "node": "b",
+    "ref_node": "0",
+    "expected": 0.8,
+    "tol": 0.15
+   }
+  ]
+ },
+ "cost_usd": 0.044975
+}

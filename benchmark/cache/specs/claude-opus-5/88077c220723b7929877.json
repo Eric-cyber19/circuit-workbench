@@ -1,0 +1,44 @@
+{
+ "spec": {
+  "description": "For the classic op-amp astable, the positive-feedback divider R1/R2 (10k/10k) gives beta = 0.5, so the oscillation period is T = 2*Rt*Ct*ln((1+beta)/(1-beta)) = 2*Rt*Ct*ln 3; with the stated 455 Hz target this means Rt*Ct ~ 1/(2*455*1.0986) = 1.0 ms (e.g. 9.86k x 102n = 1.006 ms, f = 453 Hz). The comparator output slams to the rails, so V(out) should be a square wave reaching about +11.9 V and -11.9 V (within ~0.1 V of the +/-12 V supplies), i.e. roughly 23.8 V peak-to-peak. Transient is run to 50 ms with measurements starting at 20 ms so the start-up transient from the initial capacitor condition has died out.",
+  "analyses": {
+   "op": false,
+   "tran": {
+    "step": 2e-06,
+    "stop": 0.05,
+    "start": 0.02
+   }
+  },
+  "assertions": [
+   {
+    "type": "tran_frequency",
+    "description": "Output oscillates near 455 Hz",
+    "node": "out",
+    "expected": 455,
+    "tol_pct": 10
+   },
+   {
+    "type": "tran_max",
+    "description": "Output rises to within ~0.5 V of the +12 V rail",
+    "node": "out",
+    "expected": 11.9,
+    "tol": 0.6
+   },
+   {
+    "type": "tran_min",
+    "description": "Output falls to within ~0.5 V of the -12 V rail",
+    "node": "out",
+    "expected": -11.9,
+    "tol": 0.6
+   },
+   {
+    "type": "tran_pkpk",
+    "description": "Nearly rail-to-rail square wave, ~23.8 V peak-to-peak",
+    "node": "out",
+    "expected": 23.8,
+    "tol_pct": 8
+   }
+  ]
+ },
+ "cost_usd": 0.031559
+}

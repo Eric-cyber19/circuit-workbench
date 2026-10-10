@@ -1,0 +1,44 @@
+{
+ "spec": {
+  "description": "In a bridge rectifier two diodes conduct in series each half-cycle, so the peak output is Vpk - 2*Vd = 12 - 2*0.7 = 10.6 V; with the reservoir capacitor discharging between peaks the average sits near 10.5 V. Load current is 10.5 V / 1 k = 10.5 mA, and the ripple for a 120 Hz refresh is Vr = I/(f_ripple*C) = 10.5 mA/(120 Hz * 220 uF) = 0.40 V, comfortably under the 1 V budget. The ripple repeats twice per 60 Hz input cycle, i.e. at 120 Hz; measurements are taken after 0.3 s so the RC = 0.22 s charging transient has settled.",
+  "analyses": {
+   "op": false,
+   "tran": {
+    "step": 4e-05,
+    "stop": 0.5,
+    "start": 0.3
+   }
+  },
+  "assertions": [
+   {
+    "type": "tran_mean",
+    "description": "Average DC output across the 1 k load is about 10.5 V",
+    "node": "out",
+    "expected": 10.5,
+    "tol_pct": 10
+   },
+   {
+    "type": "tran_pkpk",
+    "description": "Output ripple is under 1 V peak-to-peak",
+    "node": "out",
+    "min": 0.05,
+    "max": 1.0
+   },
+   {
+    "type": "tran_frequency",
+    "description": "Ripple frequency is 120 Hz (full-wave, twice the 60 Hz input)",
+    "node": "out",
+    "expected": 120,
+    "tol_pct": 10
+   },
+   {
+    "type": "tran_max",
+    "description": "Peak output reaches roughly Vpk minus two diode drops (10.6 V)",
+    "node": "out",
+    "expected": 10.6,
+    "tol_pct": 10
+   }
+  ]
+ },
+ "cost_usd": 0.036109
+}

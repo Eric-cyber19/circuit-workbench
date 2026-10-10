@@ -1,0 +1,33 @@
+{
+ "spec": {
+  "description": "With the control input high the transistor should be in hard saturation (Vce(sat) < ~0.3 V), so the LED current is set by the series resistor: I = (5 V - Vf(LED) - Vce(sat))/R_LED = (5 - 1.9 - 0.2)/220 ohm = 13 mA, inside the stated 10-20 mA window. For saturation you need base drive of roughly Ic/10 = 1.3 mA, i.e. RB = (5 - 0.7)/1.3 mA = 3.3-4.7 k (a megohm-scale base resistor would deliver only microamps and leave the transistor nearly off). The red LED should sit at its usual 1.7-2.0 V forward drop.",
+  "analyses": {
+   "op": true
+  },
+  "assertions": [
+   {
+    "type": "dc_current",
+    "description": "LED current is in the 10-20 mA range through the 220 ohm series resistor",
+    "element": "RLED",
+    "min": 0.01,
+    "max": 0.02
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Transistor is saturated: collector node sits below ~0.3 V above ground",
+    "node": "c",
+    "ref_node": "0",
+    "max": 0.35
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Red LED is conducting with a forward drop of about 1.7-2.0 V",
+    "node": "a",
+    "ref_node": "c",
+    "min": 1.6,
+    "max": 2.1
+   }
+  ]
+ },
+ "cost_usd": 0.023499
+}

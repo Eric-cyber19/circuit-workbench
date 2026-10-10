@@ -1,0 +1,48 @@
+{
+ "spec": {
+  "description": "Divider bias: VB = 12\u00b7R2/(R1+R2) = 12\u00b710.1k/55.7k \u2248 2.18 V, VE \u2248 2.18\u22120.7 = 1.48 V, so IC \u2248 IE = 1.48/1.03k \u2248 1.44 mA and VC = 12 \u2212 1.44mA\u00b74.63k \u2248 5.3 V, i.e. near the intended mid-supply 6 V. With the emitter fully bypassed, Av = \u2212gm\u00b7(RC||RL) = \u2212(1.44mA/26mV)\u00b7(4.63k||105k) \u2248 \u2212245 \u2192 about 48 dB, comfortably over the 40 dB claim. The 10 \u00b5F coupling caps and 100 \u00b5F bypass put all corner frequencies well below 1 kHz, so the 1 kHz and 10 kHz gains should both sit in the midband.",
+  "analyses": {
+   "op": true,
+   "ac": {
+    "start": 10,
+    "stop": 1000000,
+    "points_per_decade": 50
+   }
+  },
+  "assertions": [
+   {
+    "type": "dc_voltage",
+    "description": "Collector quiescent voltage sits near mid-supply (6 V of the 12 V rail)",
+    "node": "c",
+    "expected": 6.0,
+    "tol": 1.6
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Emitter DC voltage consistent with the intended ~1.4 mA bias current (base divider ~2.2 V minus VBE)",
+    "node": "e",
+    "expected": 1.5,
+    "tol": 0.5
+   },
+   {
+    "type": "ac_gain_db",
+    "description": "Midband voltage gain at 1 kHz exceeds 40 dB",
+    "node": "out",
+    "input": "in",
+    "freq": 1000.0,
+    "min": 40.0,
+    "max": 60.0
+   },
+   {
+    "type": "ac_gain_db",
+    "description": "Gain is still in midband (>40 dB) at 10 kHz, confirming the emitter bypass and coupling caps are effective",
+    "node": "out",
+    "input": "in",
+    "freq": 10000.0,
+    "min": 40.0,
+    "max": 60.0
+   }
+  ]
+ },
+ "cost_usd": 0.042794
+}

@@ -1,0 +1,44 @@
+{
+ "spec": {
+  "description": "The astable uses positive feedback ratio beta = R2/(R1+R2) = 0.5, so the comparator thresholds are +/-0.5*Vsat and the period is T = 2*Rt*Ct*ln((1+beta)/(1-beta)) = 2*Rt*Ct*ln3. With Rt = 10k and Ct = 100n, T = 2*1e-3*1.0986 = 2.197 ms, i.e. f = 455 Hz. The output slams between the saturation limits of the op-amp model, which reach within ~0.1 V of the +/-12 V rails, so expect about 23.8 V peak-to-peak (max >= +11 V, min <= -11 V). Transient window starts at 10 ms so the first few cycles of start-up are excluded, and runs to 40 ms (~13 periods) for a reliable frequency estimate.",
+  "analyses": {
+   "op": false,
+   "tran": {
+    "step": 2e-06,
+    "stop": 0.04,
+    "start": 0.01
+   }
+  },
+  "assertions": [
+   {
+    "type": "tran_frequency",
+    "description": "Output oscillates near 455 Hz as set by f = 1/(2*Rt*Ct*ln3)",
+    "node": "out",
+    "expected": 455,
+    "tol_pct": 10
+   },
+   {
+    "type": "tran_pkpk",
+    "description": "Square wave swings nearly rail-to-rail on +/-12 V supplies (~23.8 Vpp)",
+    "node": "out",
+    "expected": 23.8,
+    "tol_pct": 8
+   },
+   {
+    "type": "tran_max",
+    "description": "Positive output level saturates close to the +12 V rail",
+    "node": "out",
+    "min": 11,
+    "max": 12.1
+   },
+   {
+    "type": "tran_min",
+    "description": "Negative output level saturates close to the -12 V rail",
+    "node": "out",
+    "min": -12.1,
+    "max": -11
+   }
+  ]
+ },
+ "cost_usd": 0.031414
+}

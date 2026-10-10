@@ -1,0 +1,41 @@
+{
+ "spec": {
+  "description": "For a series RLC with the output taken across R, the center frequency is f0 = 1/(2*pi*sqrt(L*C)); with L = 10 mH the target 1.6 kHz requires C = 1/((2*pi*1590)^2 * 0.01) ~ 1 uF. At f0 the reactances cancel, so V(out)/V(in) = 1 (0 dB). The quality factor is Q = (1/R)*sqrt(L/C) = (1/100)*sqrt(0.01/1e-6) = 1, so at 100 Hz the gain is 1/sqrt(1+Q^2*(f/f0 - f0/f)^2) = 1/15.9 ~ -24 dB, comfortably meeting the 20 dB rejection claim.",
+  "analyses": {
+   "op": false,
+   "ac": {
+    "start": 10,
+    "stop": 100000,
+    "points_per_decade": 50
+   }
+  },
+  "assertions": [
+   {
+    "type": "peak_freq",
+    "description": "Band-pass center frequency is near 1.6 kHz",
+    "node": "out",
+    "input": "in",
+    "expected": 1590,
+    "tol_pct": 12
+   },
+   {
+    "type": "ac_gain_db",
+    "description": "Unity gain (0 dB) at the 1.6 kHz center frequency",
+    "node": "out",
+    "input": "in",
+    "freq": 1590,
+    "expected": 0,
+    "tol": 1.5
+   },
+   {
+    "type": "ac_gain_db",
+    "description": "At least 20 dB of rejection at 100 Hz",
+    "node": "out",
+    "input": "in",
+    "freq": 100,
+    "max": -20
+   }
+  ]
+ },
+ "cost_usd": 0.055293
+}

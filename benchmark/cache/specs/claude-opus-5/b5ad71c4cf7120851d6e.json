@@ -1,0 +1,41 @@
+{
+ "spec": {
+  "description": "Series RLC band-pass with the output taken across R: f0 = 1/(2*pi*sqrt(L*C)) = 1/(2*pi*sqrt(10 mH * 1 uF)) = 1591 Hz, and at f0 the L and C reactances cancel so the gain is exactly unity (0 dB) regardless of R. The selectivity is set by Q = sqrt(L/C)/R, so the stated Q = 1 requires R = sqrt(10m/1u) = 100 ohm; with Q = 1 the response at 100 Hz (f/f0 = 0.0628) is |H| = 0.063, i.e. about -24 dB, comfortably past the 20 dB rejection requirement.",
+  "analyses": {
+   "op": false,
+   "ac": {
+    "start": 10,
+    "stop": 100000,
+    "points_per_decade": 50
+   }
+  },
+  "assertions": [
+   {
+    "type": "peak_freq",
+    "description": "Band-pass center frequency is near 1.6 kHz",
+    "node": "out",
+    "input": "in",
+    "expected": 1591,
+    "tol_pct": 10
+   },
+   {
+    "type": "ac_gain_db",
+    "description": "Unity gain (0 dB) at the 1.59 kHz center frequency",
+    "node": "out",
+    "input": "in",
+    "freq": 1591,
+    "expected": 0,
+    "tol": 1.5
+   },
+   {
+    "type": "ac_gain_db",
+    "description": "At least 20 dB of rejection at 100 Hz",
+    "node": "out",
+    "input": "in",
+    "freq": 100,
+    "max": -20
+   }
+  ]
+ },
+ "cost_usd": 0.030259
+}

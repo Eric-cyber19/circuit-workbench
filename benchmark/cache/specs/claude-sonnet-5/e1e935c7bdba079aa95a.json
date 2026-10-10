@@ -1,0 +1,35 @@
+{
+ "spec": {
+  "description": "Half-wave rectifier: Vout(avg) \u2248 Vpeak - Vd \u2248 10 - 0.7 = 9.3 V, matching the student's 'around 9 V' target. Ripple estimate: Vr \u2248 Vpeak/(f\u00b7RL\u00b7C) = 10/(60\u00b71000\u00b7100e-6) \u2248 1.7 V, consistent with the 'under 2 V' spec, using the 1 k\u03a9 load (the 1 m\u03a9 R1 looks like a stray/mistake and is not used in the target calc). Transient window is run long enough (several RC = 1k\u00b7100\u00b5F = 100 ms time constants) for the capacitor voltage to settle before measuring.",
+  "analyses": {
+   "op": false,
+   "tran": {
+    "step": 8.3e-05,
+    "stop": 0.3,
+    "start": 0.2
+   }
+  },
+  "assertions": [
+   {
+    "type": "tran_mean",
+    "description": "Average DC output near 9 V (Vpeak minus diode drop)",
+    "node": "out",
+    "expected": 9,
+    "tol": 1.0
+   },
+   {
+    "type": "tran_pkpk",
+    "description": "Ripple on output should stay under 2 V peak-to-peak",
+    "node": "out",
+    "max": 2.0
+   },
+   {
+    "type": "tran_min",
+    "description": "Output should not sag far below the expected DC level (sanity check against excessive loading)",
+    "node": "out",
+    "min": 7.0
+   }
+  ]
+ },
+ "cost_usd": 0.023854
+}

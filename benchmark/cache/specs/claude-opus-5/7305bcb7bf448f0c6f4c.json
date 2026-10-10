@@ -1,0 +1,32 @@
+{
+ "spec": {
+  "description": "For a two-resistor divider V(out) = 9 V x R2/(R1+R2); to get 3.3 V you need R2/(R1+R2) = 0.367, e.g. R1 = 6.8 k and R2 = 3.9 k gives 9 x 3.9/10.7 = 3.28 V. The total current is 9 V/(R1+R2) = 9/10.7k = 0.84 mA, which satisfies the <1 mA budget (any pair whose sum is >= 9 k and ratio is 0.367 works). Checks: V(out) ~ 3.3 V and the series current stays under 1 mA but is not so tiny that the reference is unusable.",
+  "analyses": {
+   "op": true
+  },
+  "assertions": [
+   {
+    "type": "dc_voltage",
+    "description": "Divider output sits at about 3.3 V",
+    "node": "out",
+    "ref_node": "0",
+    "expected": 3.3,
+    "tol": 0.33
+   },
+   {
+    "type": "dc_current",
+    "description": "Divider current through R1 is under 1 mA",
+    "element": "R1",
+    "min": 0.0001,
+    "max": 0.001
+   },
+   {
+    "type": "dc_current",
+    "description": "Total current drawn from the 9 V battery is under 1 mA",
+    "element": "V1",
+    "max": 0.001
+   }
+  ]
+ },
+ "cost_usd": 0.021934
+}

@@ -1,0 +1,39 @@
+{
+ "spec": {
+  "description": "With the 5.1 V Zener in regulation the output sits at the Zener voltage, V(out) ~= 5.1 V (allow ~0.3 V for Zener tolerance and knee slope). The 1 k load then draws IL = 5.1 V / 1 k = 5.1 mA, and the series resistor carries IR = (12 - 5.1)/489 = 14.1 mA, leaving IZ = 14.1 - 5.1 = 9 mA through the Zener \u2014 comfortably above the 1 mA minimum needed to stay in regulation and well under its power limit. The checks below are a DC operating point only: output voltage, load current, and Zener current.",
+  "analyses": {
+   "op": true
+  },
+  "assertions": [
+   {
+    "type": "dc_voltage",
+    "description": "Regulated output is about 5.1 V",
+    "node": "out",
+    "expected": 5.1,
+    "tol": 0.35
+   },
+   {
+    "type": "dc_current",
+    "description": "Zener current stays above 1 mA (in regulation) and below ~30 mA",
+    "element": "D1",
+    "min": 0.001,
+    "max": 0.03
+   },
+   {
+    "type": "dc_current",
+    "description": "Load current through the 1 k load is about 5.1 mA",
+    "element": "RL",
+    "expected": 0.0051,
+    "tol_pct": 10
+   },
+   {
+    "type": "dc_current",
+    "description": "Series resistor current is about (12 - 5.1)/489 = 14.1 mA",
+    "element": "R1",
+    "expected": 0.0141,
+    "tol_pct": 12
+   }
+  ]
+ },
+ "cost_usd": 0.031999
+}

@@ -1,0 +1,33 @@
+{
+ "spec": {
+  "description": "With a 5 V rail and a red LED forward drop of about 1.8-2.0 V, the resistor must drop roughly 3.0-3.2 V. A 220 Ohm series resistor gives I = (5 - 1.9)/220 = 14 mA, comfortably inside the 10-20 mA target. The LED anode node 'a' should therefore sit at the forward voltage, about 1.7-2.0 V above ground, and the same current must flow in the resistor and the LED (one series path).",
+  "analyses": {
+   "op": true
+  },
+  "assertions": [
+   {
+    "type": "dc_current",
+    "description": "LED current is in the safe 10-20 mA window",
+    "element": "D1",
+    "min": 0.01,
+    "max": 0.02
+   },
+   {
+    "type": "dc_voltage",
+    "description": "LED anode sits at the red-LED forward drop (~1.8 V)",
+    "node": "a",
+    "ref_node": "0",
+    "expected": 1.85,
+    "tol": 0.3
+   },
+   {
+    "type": "dc_current",
+    "description": "Series resistor carries the same limited current as the LED",
+    "element": "R1",
+    "expected": 0.014,
+    "tol_pct": 30
+   }
+  ]
+ },
+ "cost_usd": 0.019409
+}

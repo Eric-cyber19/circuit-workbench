@@ -1,0 +1,39 @@
+{
+ "spec": {
+  "description": "Divider bias: VB = 12 V x 10k/(47k+10k) = 2.11 V, so VE = 2.11 - 0.7 = 1.41 V and IC ~ IE = 1.41 V/1k = 1.4 mA. Collector sits at VC = 12 - 1.4 mA x 4.7k = 5.4 V, i.e. roughly mid-supply, so I check V(c) in the 4-7.5 V band. With the emitter bypassed, gm = IC/VT = 1.4 mA/25.9 mV = 54 mA/V and the AC load is RC||RL = 4.7k||100k = 4.5k, giving |Av| = 243 (47.7 dB), comfortably over the 40 dB claim at 1 kHz (note the inverting output is 180 deg out of phase, which the dB magnitude check ignores).",
+  "analyses": {
+   "op": true,
+   "ac": {
+    "start": 10,
+    "stop": 100000,
+    "points_per_decade": 50
+   }
+  },
+  "assertions": [
+   {
+    "type": "dc_voltage",
+    "description": "Collector DC bias sits near mid-supply (~5.4-6 V on a 12 V rail)",
+    "node": "c",
+    "expected": 5.7,
+    "tol": 1.8
+   },
+   {
+    "type": "dc_current",
+    "description": "Quiescent collector current set by the divider/emitter network is about 1.4 mA",
+    "element": "RC",
+    "expected": 0.0014,
+    "tol_pct": 35
+   },
+   {
+    "type": "ac_gain_db",
+    "description": "Midband voltage gain at 1 kHz exceeds 40 dB",
+    "node": "out",
+    "input": "in",
+    "freq": 1000,
+    "min": 40,
+    "max": 56
+   }
+  ]
+ },
+ "cost_usd": 0.037524
+}

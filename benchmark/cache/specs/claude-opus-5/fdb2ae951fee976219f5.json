@@ -1,0 +1,39 @@
+{
+ "spec": {
+  "description": "Divider bias sets V_B \u2248 12\u00b710k/(47k+10k) \u2248 2.1 V, so V_E \u2248 1.4 V; for the collector to sit near mid-supply (\u22486 V) the collector current must be I_C \u2248 (12\u22126)/RC = 6/4.7k \u2248 1.3 mA, which requires an emitter resistor of about R_E = 1.4 V / 1.3 mA \u2248 1 k (a 10 k emitter resistor would give only 0.14 mA and leave the collector stuck near 11.3 V). With the emitter fully bypassed, gm = I_C/V_T \u2248 1.3 mA/26 mV \u2248 50 mA/V and A_v = gm\u00b7(RC||RL) \u2248 50m\u00b74.49k \u2248 225, i.e. about 47 dB \u2014 comfortably over the 40 dB claimed. The output coupling capacitor C2 must block DC, so V(out) at the operating point is 0 V.",
+  "analyses": {
+   "op": true,
+   "ac": {
+    "start": 10,
+    "stop": 1000000,
+    "points_per_decade": 50
+   }
+  },
+  "assertions": [
+   {
+    "type": "dc_voltage",
+    "description": "Collector DC bias sits near mid-supply (~6 V of the 12 V rail)",
+    "node": "c",
+    "expected": 6.0,
+    "tol": 1.5
+   },
+   {
+    "type": "ac_gain_db",
+    "description": "Midband voltage gain at 1 kHz exceeds 40 dB",
+    "node": "out",
+    "input": "in",
+    "freq": 1000.0,
+    "min": 40.0,
+    "max": 60.0
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Output coupling capacitor blocks DC, so the output node rests at 0 V",
+    "node": "out",
+    "expected": 0.0,
+    "tol": 0.05
+   }
+  ]
+ },
+ "cost_usd": 0.045619
+}

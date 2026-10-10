@@ -1,0 +1,39 @@
+{
+ "spec": {
+  "description": "Non-inverting amp: Vout = Vin*(1 + R2/R1). For gain 3.2 you need R2/R1 = 2.2, i.e. R1 = 10k with R2 = 22k. With Vin = 0.5 V DC the output should sit at 0.5*3.2 = 1.6 V, and the feedback node (inverting input) should track the input at 0.5 V. In dB the gain is 20*log10(3.2) = 10.1 dB, flat well below the op-amp's bandwidth limit (checked at 1 kHz).",
+  "analyses": {
+   "op": true,
+   "ac": {
+    "start": 10,
+    "stop": 100000,
+    "points_per_decade": 50
+   }
+  },
+  "assertions": [
+   {
+    "type": "dc_voltage",
+    "description": "Output = 0.5 V x 3.2 = 1.6 V",
+    "node": "out",
+    "expected": 1.6,
+    "tol_pct": 6
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Feedback node is held at the input voltage (0.5 V) by negative feedback",
+    "node": "fb",
+    "expected": 0.5,
+    "tol": 0.03
+   },
+   {
+    "type": "ac_gain_db",
+    "description": "Small-signal gain of 3.2 (10.1 dB) at 1 kHz",
+    "node": "out",
+    "input": "in",
+    "freq": 1000,
+    "expected": 10.1,
+    "tol": 0.6
+   }
+  ]
+ },
+ "cost_usd": 0.022499
+}

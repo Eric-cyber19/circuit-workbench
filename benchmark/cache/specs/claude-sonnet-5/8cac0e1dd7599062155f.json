@@ -1,0 +1,32 @@
+{
+ "spec": {
+  "description": "With R1=220\u03a9 and a red LED drop of about 1.8 V, current = (5 V \u2212 1.8 V)/220 \u03a9 \u2248 14.5 mA, which sits in the requested 10\u201320 mA safe range. The op-point should also show the supply rail at 5 V and the LED anode near 1.7\u20132.0 V, consistent with a forward-biased red LED.",
+  "analyses": {
+   "op": true
+  },
+  "assertions": [
+   {
+    "type": "dc_current",
+    "description": "LED current should be in the safe 10-20 mA range",
+    "element": "D1",
+    "min": 0.01,
+    "max": 0.02
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Supply rail should sit at the intended 5 V",
+    "node": "vcc",
+    "expected": 5,
+    "tol": 0.1
+   },
+   {
+    "type": "dc_voltage",
+    "description": "LED anode voltage should match a typical red LED forward drop",
+    "node": "a",
+    "expected": 1.85,
+    "tol": 0.2
+   }
+  ]
+ },
+ "cost_usd": 0.015494
+}

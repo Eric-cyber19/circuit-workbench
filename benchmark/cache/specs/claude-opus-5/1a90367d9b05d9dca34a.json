@@ -1,0 +1,33 @@
+{
+ "spec": {
+  "description": "A red LED drops about 1.8 V forward, so the resistor sees 5 - 1.8 = 3.2 V; with 220 Ohm that gives I = 3.2/220 = 14.5 mA, comfortably inside the 10-20 mA target. For that current to flow the LED anode must be tied to the resistor node and the cathode to ground, so node 'a' should sit at the LED forward voltage (roughly 1.7-2.0 V) and the same 14.5 mA must flow in both R1 and D1.",
+  "analyses": {
+   "op": true
+  },
+  "assertions": [
+   {
+    "type": "dc_current",
+    "description": "Resistor current (= LED current) is in the safe 10-20 mA window",
+    "element": "R1",
+    "min": 0.01,
+    "max": 0.02
+   },
+   {
+    "type": "dc_current",
+    "description": "LED conducts the same 10-20 mA (forward-biased, not reversed)",
+    "element": "D1",
+    "min": 0.01,
+    "max": 0.02
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Node a sits at the red LED forward drop (~1.8 V) above ground",
+    "node": "a",
+    "ref_node": "0",
+    "expected": 1.8,
+    "tol": 0.3
+   }
+  ]
+ },
+ "cost_usd": 0.021074
+}

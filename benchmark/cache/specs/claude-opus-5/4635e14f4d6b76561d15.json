@@ -1,0 +1,43 @@
+{
+ "spec": {
+  "description": "A bridge rectifier conducts through two series diodes each half cycle, so the peak output is Vpk - 2*Vd = 12 - 2*0.8 ~= 10.4 V, matching the stated ~10.5 V DC. Ripple with a reservoir cap is dV ~= I/(f_ripple*C) = (10.4V/1k)/(120Hz*220uF) ~= 0.39 V, comfortably under the 1 V budget, and the ripple repeats at twice the line frequency (120 Hz). The transient window starts at 100 ms (several 60 Hz cycles) so the cap is fully charged before statistics are taken.",
+  "analyses": {
+   "op": false,
+   "tran": {
+    "step": 4e-05,
+    "stop": 0.2,
+    "start": 0.1
+   }
+  },
+  "assertions": [
+   {
+    "type": "tran_mean",
+    "description": "Average DC output across the 1k load is about 10.5 V (12 V peak minus two diode drops, minus half the ripple)",
+    "node": "out",
+    "expected": 10.2,
+    "tol": 1.0
+   },
+   {
+    "type": "tran_max",
+    "description": "Peak of the rectified output reaches about 10.4 V (12 V peak less two ~0.8 V diode drops)",
+    "node": "out",
+    "expected": 10.4,
+    "tol": 0.9
+   },
+   {
+    "type": "tran_pkpk",
+    "description": "Ripple on the output is under 1 V peak-to-peak with the 220 uF reservoir capacitor",
+    "node": "out",
+    "max": 1.0
+   },
+   {
+    "type": "tran_frequency",
+    "description": "Output ripple occurs at 120 Hz, twice the 60 Hz input, confirming full-wave operation",
+    "node": "out",
+    "expected": 120.0,
+    "tol_pct": 12.0
+   }
+  ]
+ },
+ "cost_usd": 0.045909
+}

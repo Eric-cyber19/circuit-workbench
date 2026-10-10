@@ -1,0 +1,41 @@
+{
+ "spec": {
+  "description": "For a series RLC with the output taken across R, the center frequency is f0 = 1/(2*pi*sqrt(L*C)) = 1/(2*pi*sqrt(10 mH * 1 uF)) = 1591 Hz, and at f0 the L and C reactances cancel so the gain is exactly 0 dB (unity). Rejection well below f0 is set by the capacitor: at 100 Hz, 1/(wC) = 1592 ohm vs wL = 6.3 ohm, so |H| = R/sqrt(R^2 + 1585^2); with the intended Q = 1 (R = sqrt(L/C) = 100 ohm) this is about -24 dB, comfortably past the 20 dB requirement. The AC sweep runs 10 Hz to 100 kHz at 50 points/decade so both check frequencies are well inside the span.",
+  "analyses": {
+   "op": false,
+   "ac": {
+    "start": 10,
+    "stop": 100000,
+    "points_per_decade": 50
+   }
+  },
+  "assertions": [
+   {
+    "type": "peak_freq",
+    "description": "Band-pass center frequency is near 1.6 kHz (1/(2*pi*sqrt(LC)) = 1591 Hz)",
+    "node": "out",
+    "input": "in",
+    "expected": 1591.5,
+    "tol_pct": 10
+   },
+   {
+    "type": "ac_gain_db",
+    "description": "Unity gain (0 dB) at the 1.59 kHz center frequency",
+    "node": "out",
+    "input": "in",
+    "freq": 1591.5,
+    "expected": 0,
+    "tol": 1.5
+   },
+   {
+    "type": "ac_gain_db",
+    "description": "At least 20 dB of rejection at 100 Hz",
+    "node": "out",
+    "input": "in",
+    "freq": 100,
+    "max": -20
+   }
+  ]
+ },
+ "cost_usd": 0.058968000000000007
+}

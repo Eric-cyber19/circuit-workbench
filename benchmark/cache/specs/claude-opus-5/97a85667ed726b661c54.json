@@ -1,0 +1,33 @@
+{
+ "spec": {
+  "description": "With R1 = 12 k from the 9 V rail to out and R2 = 6.8 k from out to ground, V(out) = 9 x 6.8k/(12k+6.8k) = 3.26 V, which matches the ~3.3 V target. The supply current is 9 V / 18.8 k = 479 uA, comfortably under the 1 mA budget. The checks therefore verify the output node sits near 3.3 V and that the current drawn from V1 stays in the few-hundred-microamp range (a shorted or missing divider leg would blow past 1 mA).",
+  "analyses": {
+   "op": true
+  },
+  "assertions": [
+   {
+    "type": "dc_voltage",
+    "description": "Divider output sits at about 3.3 V",
+    "node": "out",
+    "ref_node": "0",
+    "expected": 3.3,
+    "tol": 0.25
+   },
+   {
+    "type": "dc_current",
+    "description": "Total current drawn from the 9 V battery is under 1 mA",
+    "element": "V1",
+    "min": 0.0002,
+    "max": 0.001
+   },
+   {
+    "type": "dc_current",
+    "description": "Current through the lower divider resistor R2 is roughly 0.48 mA",
+    "element": "R2",
+    "expected": 0.00048,
+    "tol_pct": 15
+   }
+  ]
+ },
+ "cost_usd": 0.020794
+}

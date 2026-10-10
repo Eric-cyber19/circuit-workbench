@@ -1,0 +1,33 @@
+{
+ "spec": {
+  "description": "Ideal divider from the stated parts: V(out) = 9 V x 6.8k/(12k+6.8k) = 3.26 V, which is the ~3.3 V target. The supply current is then 9 V/18.8k = 0.48 mA, comfortably under the 1 mA budget; any extra element hung on out must not load it appreciably. I check V(out) to +/-10 % (covers 5 % resistor tolerance) and require the battery current to stay between 0.1 mA and 1 mA.",
+  "analyses": {
+   "op": true
+  },
+  "assertions": [
+   {
+    "type": "dc_voltage",
+    "description": "Output node sits at about 3.3 V",
+    "node": "out",
+    "ref_node": "0",
+    "expected": 3.3,
+    "tol_pct": 10
+   },
+   {
+    "type": "dc_current",
+    "description": "Total current drawn from the 9 V battery is under 1 mA",
+    "element": "V1",
+    "min": 0.0001,
+    "max": 0.001
+   },
+   {
+    "type": "dc_current",
+    "description": "Current through the top resistor R1 matches the divider current (~0.48 mA)",
+    "element": "R1",
+    "expected": 0.00048,
+    "tol_pct": 15
+   }
+  ]
+ },
+ "cost_usd": 0.021999
+}

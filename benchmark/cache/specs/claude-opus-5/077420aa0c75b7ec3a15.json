@@ -1,0 +1,44 @@
+{
+ "spec": {
+  "description": "For the classic op-amp astable, the positive-feedback divider R1/R2 sets beta = 10k/(10k+10k) = 0.5, so the oscillation period is T = 2*Rt*Ct*ln((1+beta)/(1-beta)) = 2*Rt*Ct*ln(3). For f = 455 Hz we need Rt*Ct = 1/(2*455*1.0986) = 1.0e-3 s, i.e. Rt = 10 k with Ct = 100 nF (note 100 uF would give only ~0.46 Hz). The comparator output slams to the rails, so V(out) should swing between about -11.9 V and +11.9 V, roughly 23.8 Vpp.",
+  "analyses": {
+   "op": false,
+   "tran": {
+    "step": 5e-06,
+    "stop": 0.05,
+    "start": 0.02
+   }
+  },
+  "assertions": [
+   {
+    "type": "tran_frequency",
+    "description": "Output oscillates near 455 Hz as set by f = 1/(2*Rt*Ct*ln3)",
+    "node": "out",
+    "expected": 455,
+    "tol_pct": 10
+   },
+   {
+    "type": "tran_pkpk",
+    "description": "Square-wave output is nearly rail-to-rail on +/-12 V supplies (~23.8 Vpp)",
+    "node": "out",
+    "expected": 23.8,
+    "tol": 1.0
+   },
+   {
+    "type": "tran_max",
+    "description": "Positive output level reaches close to the +12 V rail",
+    "node": "out",
+    "min": 11.5,
+    "max": 12.05
+   },
+   {
+    "type": "tran_min",
+    "description": "Negative output level reaches close to the -12 V rail",
+    "node": "out",
+    "min": -12.05,
+    "max": -11.5
+   }
+  ]
+ },
+ "cost_usd": 0.031439
+}

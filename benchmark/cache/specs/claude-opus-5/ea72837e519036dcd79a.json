@@ -1,0 +1,43 @@
+{
+ "spec": {
+  "description": "Half-wave rectifier with reservoir cap: the capacitor charges to the input peak minus one diode drop, Vpk_out = 10 V - 0.7 V = 9.3 V. Ripple for a half-wave supply is dV = I_load/(f*C) = (9.3 V/1 k)/(60 Hz*C), so meeting the <2 V spec needs C >= 9.3 mA/(60*2) = 78 uF (a 100 uF reservoir gives about 1.55 V ripple). The DC average is then roughly 9.3 - dV/2 = 8.5 V. Transient is measured from 0.25 s to 0.3 s so the RC = 0.1 s load time constant has fully settled.",
+  "analyses": {
+   "op": false,
+   "tran": {
+    "step": 5e-05,
+    "stop": 0.3,
+    "start": 0.25
+   }
+  },
+  "assertions": [
+   {
+    "type": "tran_max",
+    "description": "Output peak reaches the input peak less one diode drop (10 V - 0.7 V = 9.3 V)",
+    "node": "out",
+    "expected": 9.3,
+    "tol": 0.7
+   },
+   {
+    "type": "tran_mean",
+    "description": "Average DC output is about 9 V (peak 9.3 V minus half the ripple)",
+    "node": "out",
+    "expected": 8.6,
+    "tol": 1.0
+   },
+   {
+    "type": "tran_pkpk",
+    "description": "Peak-to-peak ripple into the 1 k load stays under 2 V",
+    "node": "out",
+    "max": 2.0
+   },
+   {
+    "type": "tran_final",
+    "description": "Output has settled to a steady DC level near 9 V at the end of the run",
+    "node": "out",
+    "min": 7.5,
+    "max": 9.5
+   }
+  ]
+ },
+ "cost_usd": 0.041199
+}

@@ -1,0 +1,51 @@
+{
+ "spec": {
+  "description": "Gain is set by -R2/R1 = -47k/10k = -4.7, so |gain| in dB = 20*log10(4.7) = 13.44 dB at 1 kHz (well inside the op-amp bandwidth). A 1 Vpp input (0.5 V amplitude sine) therefore gives 4.7 Vpp at the output, centered on 0 V since the non-inverting input is grounded and the supplies are symmetric (+/-15 V). Note the DC supply node for the op-amp's positive rail must be the 'vcc' node, not the output node.",
+  "analyses": {
+   "op": false,
+   "ac": {
+    "start": 10,
+    "stop": 100000,
+    "points_per_decade": 50
+   },
+   "tran": {
+    "step": 5e-06,
+    "stop": 0.005,
+    "start": 0.002
+   }
+  },
+  "assertions": [
+   {
+    "type": "ac_gain_db",
+    "description": "Closed-loop gain at 1 kHz is 20*log10(47k/10k) = 13.4 dB",
+    "node": "out",
+    "input": "in",
+    "freq": 1000,
+    "expected": 13.44,
+    "tol": 0.8
+   },
+   {
+    "type": "tran_pkpk",
+    "description": "1 Vpp input sine produces about 4.7 Vpp at the output",
+    "node": "out",
+    "expected": 4.7,
+    "tol_pct": 8
+   },
+   {
+    "type": "tran_mean",
+    "description": "Output is centered on 0 V (no DC offset)",
+    "node": "out",
+    "expected": 0,
+    "tol": 0.2
+   },
+   {
+    "type": "tran_max",
+    "description": "Output peak is about +2.35 V, far from the +15 V rail (not clipped or stuck high)",
+    "node": "out",
+    "expected": 2.35,
+    "tol_pct": 10
+   }
+  ]
+ },
+ "cost_usd": 0.026984
+}

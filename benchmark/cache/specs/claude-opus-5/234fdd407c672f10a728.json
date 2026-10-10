@@ -1,0 +1,40 @@
+{
+ "spec": {
+  "description": "Each arm is a 1k/1k divider across the 10 V supply, so each midpoint sits at 10 V x 1k/(1k+1k) = 5 V and the differential voltage V(a)-V(b) is 0 V. Arm current is 10 V / 2k = 5 mA through R1 (and the same through R3). Tolerances of ~5 % on the node voltages allow for real resistor spread while catching a wrong-value or mis-wired arm.",
+  "analyses": {
+   "op": true
+  },
+  "assertions": [
+   {
+    "type": "dc_voltage",
+    "description": "Left midpoint a sits at half the 10 V supply",
+    "node": "a",
+    "expected": 5.0,
+    "tol": 0.3
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Right midpoint b sits at half the 10 V supply",
+    "node": "b",
+    "expected": 5.0,
+    "tol": 0.3
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Bridge is balanced: differential output between a and b is zero",
+    "node": "a",
+    "ref_node": "b",
+    "expected": 0.0,
+    "tol": 0.1
+   },
+   {
+    "type": "dc_current",
+    "description": "Each bridge arm draws 10 V / 2 k = 5 mA, checked through R1",
+    "element": "R1",
+    "expected": 0.005,
+    "tol_pct": 10.0
+   }
+  ]
+ },
+ "cost_usd": 0.022334
+}

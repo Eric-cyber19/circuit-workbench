@@ -1,0 +1,33 @@
+{
+ "spec": {
+  "description": "With a 5V rail, a red LED (Vf\u22481.8-2.0V) and a 220\u03a9 series resistor, the current is I=(5-1.8)/220\u224814.5mA, comfortably inside the 10-20mA safe range the student specified. The op-point current through D1 (and equally through R1) should therefore sit near this value, and the LED anode voltage should be close to its typical forward drop.",
+  "analyses": {
+   "op": true
+  },
+  "assertions": [
+   {
+    "type": "dc_current",
+    "description": "LED current should be between 10 mA and 20 mA for safe, visible brightness.",
+    "element": "D1",
+    "min": 0.01,
+    "max": 0.02
+   },
+   {
+    "type": "dc_voltage",
+    "description": "LED anode voltage (node a) should be near a typical red-LED forward drop of ~1.8-2.0 V.",
+    "node": "a",
+    "ref_node": "0",
+    "expected": 1.9,
+    "tol": 0.3
+   },
+   {
+    "type": "dc_current",
+    "description": "Resistor R1 carries the same current as the LED, confirming the series current-limiting path works as intended.",
+    "element": "R1",
+    "min": 0.01,
+    "max": 0.02
+   }
+  ]
+ },
+ "cost_usd": 0.0111816
+}

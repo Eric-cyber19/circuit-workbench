@@ -1,0 +1,43 @@
+{
+ "spec": {
+  "description": "Bridge rectifier: the peak output is Vpk - 2*Vdiode = 12 - 1.4 \u2248 10.6 V, and with a reservoir cap the mean sits about half a ripple below that, ~10.4-10.5 V as you state. Ripple for a full-wave rectifier is Vr \u2248 I/(f_ripple*C) = (10.5/1k)/(120*212u) \u2248 0.41 V, comfortably under your 1 V budget. Because both halves of the mains cycle are used, the ripple waveform repeats at 2*60 = 120 Hz; measurements are taken from 100-200 ms once the cap has charged.",
+  "analyses": {
+   "op": false,
+   "tran": {
+    "step": 2e-05,
+    "stop": 0.2,
+    "start": 0.1
+   }
+  },
+  "assertions": [
+   {
+    "type": "tran_mean",
+    "description": "Average DC output is about 10.5 V (12 V peak minus two diode drops, less half the ripple)",
+    "node": "out",
+    "expected": 10.5,
+    "tol": 0.9
+   },
+   {
+    "type": "tran_pkpk",
+    "description": "Peak-to-peak ripple on the output is under 1 V",
+    "node": "out",
+    "min": 0.05,
+    "max": 1.0
+   },
+   {
+    "type": "tran_frequency",
+    "description": "Ripple frequency is 120 Hz, confirming full-wave (both half-cycles) rectification",
+    "node": "out",
+    "expected": 120.0,
+    "tol": 8.0
+   },
+   {
+    "type": "tran_min",
+    "description": "Output never droops far below the DC level between charging pulses",
+    "node": "out",
+    "min": 9.5
+   }
+  ]
+ },
+ "cost_usd": 0.035744
+}

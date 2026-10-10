@@ -1,0 +1,46 @@
+{
+ "spec": {
+  "description": "Gain is set by the feedback divider: Av = 1 + R2/R1 = 1 + 22k/10k = 3.2, so a 0.5 V DC input gives V(out) = 0.5 x 3.2 = 1.6 V and the inverting node (fb) must sit at the input voltage, 0.5 V, by virtual-short action. In dB the small-signal gain is 20*log10(3.2) = 10.1 dB, flat across audio frequencies. The rails must be +12 V at vcc and -12 V at vee for the 1.6 V output to be within the linear range.",
+  "analyses": {
+   "op": true,
+   "ac": {
+    "start": 10,
+    "stop": 100000,
+    "points_per_decade": 50
+   }
+  },
+  "assertions": [
+   {
+    "type": "dc_voltage",
+    "description": "Positive supply pin sits at +12 V",
+    "node": "vcc",
+    "expected": 12.0,
+    "tol": 0.5
+   },
+   {
+    "type": "dc_voltage",
+    "description": "0.5 V input amplified by 3.2 gives 1.6 V at the output",
+    "node": "out",
+    "expected": 1.6,
+    "tol_pct": 6
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Virtual short: feedback node tracks the 0.5 V input",
+    "node": "fb",
+    "expected": 0.5,
+    "tol": 0.03
+   },
+   {
+    "type": "ac_gain_db",
+    "description": "Small-signal gain of 3.2 (10.1 dB) at 1 kHz",
+    "node": "out",
+    "input": "in",
+    "freq": 1000,
+    "expected": 10.1,
+    "tol": 0.8
+   }
+  ]
+ },
+ "cost_usd": 0.027114
+}

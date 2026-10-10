@@ -1,0 +1,32 @@
+{
+ "spec": {
+  "description": "A resistive divider gives V(out) = 9 V x R2/(R1+R2), so for 3.3 V you need R2/(R1+R2) = 0.367, e.g. R1 = 12k with R2 = 6.8k gives 9 x 6.8/18.8 = 3.26 V. The divider current is then 9 V/18.8k = 0.48 mA, comfortably under the 1 mA budget (any total series resistance above 9k meets that). Targets: V(out) = 3.3 V +/-10 % and divider current between 0.1 mA and 1 mA.",
+  "analyses": {
+   "op": true
+  },
+  "assertions": [
+   {
+    "type": "dc_voltage",
+    "description": "Divider output sits at about 3.3 V",
+    "node": "out",
+    "expected": 3.3,
+    "tol_pct": 10
+   },
+   {
+    "type": "dc_current",
+    "description": "Divider draws less than 1 mA from the 9 V battery",
+    "element": "R1",
+    "min": 0.0001,
+    "max": 0.001
+   },
+   {
+    "type": "dc_current",
+    "description": "Current through the bottom resistor matches the divider current (same branch, under 1 mA)",
+    "element": "R2",
+    "min": 0.0001,
+    "max": 0.001
+   }
+  ]
+ },
+ "cost_usd": 0.023874
+}

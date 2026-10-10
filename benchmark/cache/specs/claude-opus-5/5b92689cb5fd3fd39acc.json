@@ -1,0 +1,46 @@
+{
+ "spec": {
+  "description": "Divider bias: VB = 12\u00b710k/(47k+10k) = 2.11 V, so VE = 2.11 \u2212 0.7 \u2248 1.4 V and IC \u2248 IE = 1.4 V/1k = 1.4 mA. Collector sits at VC = 12 \u2212 1.4 mA\u00b74.7k \u2248 5.4 V, i.e. near mid-supply. With the emitter resistor fully bypassed at 1 kHz, gm = IC/VT \u2248 1.4 mA/26 mV = 54 mA/V and the load is RC||RL = 4.7k||100k = 4.5k, giving |Av| \u2248 240 \u2248 47 dB, comfortably over the 40 dB claim.",
+  "analyses": {
+   "op": true,
+   "ac": {
+    "start": 10,
+    "stop": 1000000,
+    "points_per_decade": 50
+   }
+  },
+  "assertions": [
+   {
+    "type": "dc_voltage",
+    "description": "Collector quiescent voltage sits near mid-supply (~5.4 V of 12 V)",
+    "node": "c",
+    "min": 4.0,
+    "max": 7.5
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Emitter DC voltage set by divider bias: VB - VBE ~ 1.4 V",
+    "node": "e",
+    "expected": 1.4,
+    "tol": 0.35
+   },
+   {
+    "type": "ac_gain_db",
+    "description": "Midband voltage gain at 1 kHz exceeds 40 dB",
+    "node": "out",
+    "input": "in",
+    "freq": 1000,
+    "min": 40,
+    "max": 56
+   },
+   {
+    "type": "dc_current",
+    "description": "Collector bias current approximately 1.4 mA through RC",
+    "element": "RC",
+    "expected": 0.0014,
+    "tol_pct": 30
+   }
+  ]
+ },
+ "cost_usd": 0.035344
+}

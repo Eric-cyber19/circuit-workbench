@@ -1,0 +1,42 @@
+{
+ "spec": {
+  "description": "In a full-wave bridge each half-cycle conducts through two diodes, so the peak output is Vpk - 2*Vd = 12 - 2*0.7 = 10.6 V, matching the stated ~10.5 V DC. Load current is about 10.6 V / 1 k = 10.6 mA, so the ripple on the 220 uF reservoir is dV = I/(f_ripple*C) = 10.6 mA/(120 Hz * 220 uF) = 0.40 V, comfortably under the 1 V budget, and the ripple repeats at twice the line frequency, 120 Hz. Transient is measured from 100 ms to 200 ms so the cap is fully charged before the statistics are taken.",
+  "analyses": {
+   "op": false,
+   "tran": {
+    "step": 2e-05,
+    "stop": 0.2,
+    "start": 0.1
+   }
+  },
+  "assertions": [
+   {
+    "type": "tran_mean",
+    "description": "Average DC output is about 10.5 V (12 V peak minus two diode drops, minus half the ripple)",
+    "node": "out",
+    "expected": 10.4,
+    "tol": 1.0
+   },
+   {
+    "type": "tran_pkpk",
+    "description": "Ripple on the 1 k load is under 1 V peak-to-peak",
+    "node": "out",
+    "max": 1.0
+   },
+   {
+    "type": "tran_frequency",
+    "description": "Ripple frequency is 120 Hz (full-wave, twice the 60 Hz line)",
+    "node": "out",
+    "expected": 120.0,
+    "tol_pct": 10.0
+   },
+   {
+    "type": "tran_min",
+    "description": "Output never droops far below the DC target between charging peaks",
+    "node": "out",
+    "min": 9.5
+   }
+  ]
+ },
+ "cost_usd": 0.033369
+}

@@ -1,0 +1,33 @@
+{
+ "spec": {
+  "description": "The shunt regulator clamps the output at the Zener voltage, so V(out) should sit at about 5.1 V (allow ~5 % for Zener tolerance and knee slope). With a 1 k load that draws I_L = 5.1 V / 1 k = 5.1 mA, and the series resistor passes I_R = (12 - 5.1)/455 = 15.2 mA, leaving I_Z = 15.2 - 5.1 = 10 mA through the Zener, comfortably above the 1 mA minimum needed to stay in regulation. Checks: output voltage, Zener current above 1 mA, and load current consistent with 5.1 V across 1 k.",
+  "analyses": {
+   "op": true
+  },
+  "assertions": [
+   {
+    "type": "dc_voltage",
+    "description": "Regulated output sits at the 5.1 V Zener voltage",
+    "node": "out",
+    "ref_node": "0",
+    "expected": 5.1,
+    "tol": 0.3
+   },
+   {
+    "type": "dc_current",
+    "description": "Zener keeps at least 1 mA (stays in breakdown regulation) and is not overdriven",
+    "element": "D1",
+    "min": 0.001,
+    "max": 0.025
+   },
+   {
+    "type": "dc_current",
+    "description": "Load current is about 5.1 V / 1 k = 5.1 mA",
+    "element": "RL",
+    "expected": 0.0051,
+    "tol_pct": 10
+   }
+  ]
+ },
+ "cost_usd": 0.028574
+}

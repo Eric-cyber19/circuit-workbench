@@ -1,0 +1,32 @@
+{
+ "spec": {
+  "description": "For an inverting summer the output is out = -(Rf/R1\u00b7V1 + Rf/R2\u00b7V2). The stated weights (1 and 0.5) with V1 = 1 V and V2 = 0.5 V give out = -(1\u00b71 + 0.5\u00b70.5) = -1.25 V, so Rf must equal R1 = 10 k (and R2 = 2\u00b7Rf = 20 k). The inverting input is a virtual ground, so V(sum) \u2248 0 V, and the feedback current is V1/R1 + V2/R2 = 100 \u00b5A + 25 \u00b5A = 125 \u00b5A, which must flow through Rf.",
+  "analyses": {
+   "op": true
+  },
+  "assertions": [
+   {
+    "type": "dc_voltage",
+    "description": "Output equals -(V1 + 0.5*V2) = -1.25 V",
+    "node": "out",
+    "expected": -1.25,
+    "tol": 0.08
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Inverting input is held at virtual ground (~0 V)",
+    "node": "sum",
+    "expected": 0.0,
+    "tol": 0.02
+   },
+   {
+    "type": "dc_current",
+    "description": "Feedback current = V1/R1 + V2/R2 = 125 uA",
+    "element": "Rf",
+    "expected": 0.000125,
+    "tol_pct": 10
+   }
+  ]
+ },
+ "cost_usd": 0.030979
+}

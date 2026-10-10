@@ -1,0 +1,32 @@
+{
+ "spec": {
+  "description": "The Zener clamps the output at its 5.1 V knee, so V(out) \\u2248 5.1 V and the 1 k load draws 5.1 V/1 k = 5.1 mA. The series resistor must pass load current plus at least 1 mA of Zener current: I_R = (12 - 5.1)/R \\u2265 6.1 mA, so R \\u2264 6.9 V/6.1 mA \\u2248 1.13 k \\u2014 a 4.7 k dropper only supplies (12-5.1)/4.7k = 1.5 mA, far too little, and the output would collapse to about 2.1 V. Targets below are the intended regulated values: V(out) = 5.1 V, I(D1) \\u2265 1 mA, I(RL) \\u2248 5.1 mA.",
+  "analyses": {
+   "op": true
+  },
+  "assertions": [
+   {
+    "type": "dc_voltage",
+    "description": "Output regulated at about 5.1 V by the Zener",
+    "node": "out",
+    "expected": 5.1,
+    "tol": 0.3
+   },
+   {
+    "type": "dc_current",
+    "description": "Zener keeps at least 1 mA of bias current (stays in regulation)",
+    "element": "D1",
+    "min": 0.001,
+    "max": 0.05
+   },
+   {
+    "type": "dc_current",
+    "description": "1 k load draws about 5.1 mA at the regulated output",
+    "element": "RL",
+    "expected": 0.0051,
+    "tol_pct": 8
+   }
+  ]
+ },
+ "cost_usd": 0.026819
+}

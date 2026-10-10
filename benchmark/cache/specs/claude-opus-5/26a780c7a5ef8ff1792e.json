@@ -1,0 +1,39 @@
+{
+ "spec": {
+  "description": "Virtual ground at the summing node makes I_R1 = V1/R1 = 1V/10k = 100 uA and I_R2 = V2/R2 = 0.5V/20k = 25 uA; all of it flows through Rf = 10k, so Vout = -(10k/10k)*1V - (10k/20k)*0.5V = -(1 + 0.25) = -1.25 V. The inverting input should sit at ~0 V (virtual ground) because the non-inverting input is grounded, and the op-amp must be powered from +12/-12 V for this to hold.",
+  "analyses": {
+   "op": true
+  },
+  "assertions": [
+   {
+    "type": "dc_voltage",
+    "description": "Output equals -(V1 + 0.5*V2) = -1.25 V",
+    "node": "out",
+    "expected": -1.25,
+    "tol": 0.07
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Summing node held at virtual ground (~0 V)",
+    "node": "sum",
+    "expected": 0.0,
+    "tol": 0.02
+   },
+   {
+    "type": "dc_current",
+    "description": "Input branch current through R1 is V1/R1 = 100 uA",
+    "element": "R1",
+    "expected": 0.0001,
+    "tol_pct": 8
+   },
+   {
+    "type": "dc_current",
+    "description": "Input branch current through R2 is V2/R2 = 25 uA",
+    "element": "R2",
+    "expected": 2.5e-05,
+    "tol_pct": 10
+   }
+  ]
+ },
+ "cost_usd": 0.024784
+}

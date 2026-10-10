@@ -1,0 +1,51 @@
+{
+ "spec": {
+  "description": "For an inverting amp, gain = -R2/R1; with the stated gain of -4.7 and R2 = 47 k the input resistor must be 10 k (47k/10k = 4.7), giving |gain| in dB = 20*log10(4.7) = 13.44 dB. The 1 Vpp (0.5 V amplitude) 1 kHz input should therefore produce 4.7 Vpp at out, centered on 0 V since both input and the non-inverting terminal sit at 0 V DC. Transient is measured from 5 ms to 10 ms (several periods after settling) with a 5 us step (~1/200 of the 1 ms period).",
+  "analyses": {
+   "op": false,
+   "ac": {
+    "start": 10,
+    "stop": 100000,
+    "points_per_decade": 50
+   },
+   "tran": {
+    "step": 5e-06,
+    "stop": 0.01,
+    "start": 0.005
+   }
+  },
+  "assertions": [
+   {
+    "type": "ac_gain_db",
+    "description": "Closed-loop gain magnitude at 1 kHz is 20*log10(4.7) = 13.4 dB",
+    "node": "out",
+    "input": "in",
+    "freq": 1000,
+    "expected": 13.44,
+    "tol": 1.0
+   },
+   {
+    "type": "tran_pkpk",
+    "description": "1 Vpp input gives about 4.7 Vpp at the output",
+    "node": "out",
+    "expected": 4.7,
+    "tol_pct": 8
+   },
+   {
+    "type": "tran_mean",
+    "description": "Output is centered on 0 V (no DC offset)",
+    "node": "out",
+    "expected": 0,
+    "tol": 0.2
+   },
+   {
+    "type": "tran_frequency",
+    "description": "Output follows the 1 kHz input frequency",
+    "node": "out",
+    "expected": 1000,
+    "tol_pct": 5
+   }
+  ]
+ },
+ "cost_usd": 0.027429
+}

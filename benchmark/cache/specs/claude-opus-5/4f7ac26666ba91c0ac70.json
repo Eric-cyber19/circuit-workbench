@@ -1,0 +1,42 @@
+{
+ "spec": {
+  "description": "Half-wave rectifier: the cap should charge to Vpeak minus one diode drop, so V_out,peak \\u2248 10 - 0.7 \\u2248 9.3 V. Ripple for a reservoir cap discharging through the load for roughly one period is dV \\u2248 I/(f*C) = (9.3 V/1 k)/(60 Hz*100 uF) \\u2248 1.6 V, which meets the \"under 2 V\" requirement, so the DC average sits near 9.3 - 1.6/2 \\u2248 8.5 V. Measurements are taken after 0.4 s so the 100 ms RC settling transient is long gone.",
+  "analyses": {
+   "op": false,
+   "tran": {
+    "step": 5e-05,
+    "stop": 0.5,
+    "start": 0.4
+   }
+  },
+  "assertions": [
+   {
+    "type": "tran_pkpk",
+    "description": "Ripple on the output is under 2 V peak-to-peak",
+    "node": "out",
+    "max": 2.0
+   },
+   {
+    "type": "tran_mean",
+    "description": "Average DC output is about 9 V (peak minus diode drop minus half the ripple)",
+    "node": "out",
+    "expected": 8.6,
+    "tol": 1.0
+   },
+   {
+    "type": "tran_max",
+    "description": "Peak output reaches roughly 10 V minus one diode drop",
+    "node": "out",
+    "expected": 9.3,
+    "tol": 0.7
+   },
+   {
+    "type": "tran_min",
+    "description": "Output never droops far below the DC target (stays above ~7.3 V)",
+    "node": "out",
+    "min": 7.3
+   }
+  ]
+ },
+ "cost_usd": 0.031419
+}

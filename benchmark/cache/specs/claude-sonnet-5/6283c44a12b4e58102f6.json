@@ -1,0 +1,51 @@
+{
+ "spec": {
+  "description": "Gain = -R2/R1 = -47k/10k = -4.7, so a 1 Vpp (0.5 V amplitude) 1 kHz sine should produce about 4.7 Vpp out (|gain| in dB = 20*log10(4.7) \u2248 13.4 dB), inverted and centered at 0 V since both inputs are at DC 0 V. Transient window starts after several periods (5 ms) to let the op-amp settle, running to 15 ms with a 5 \u00b5s step (1/200 of the 1 ms period) to resolve the waveform.",
+  "analyses": {
+   "op": false,
+   "ac": {
+    "start": 10,
+    "stop": 1000000,
+    "points_per_decade": 50
+   },
+   "tran": {
+    "step": 5e-06,
+    "stop": 0.015,
+    "start": 0.005
+   }
+  },
+  "assertions": [
+   {
+    "type": "ac_gain_db",
+    "description": "Gain magnitude at 1 kHz should be about 20*log10(4.7) \u2248 13.4 dB",
+    "node": "out",
+    "input": "in",
+    "freq": 1000,
+    "expected": 13.4,
+    "tol": 1.5
+   },
+   {
+    "type": "tran_pkpk",
+    "description": "Output amplitude should be about 4.7 Vpp for a 1 Vpp input (gain magnitude 4.7)",
+    "node": "out",
+    "expected": 4.7,
+    "tol_pct": 10
+   },
+   {
+    "type": "tran_mean",
+    "description": "Output should be centered on 0 V since inputs are referenced to ground with no DC offset",
+    "node": "out",
+    "expected": 0,
+    "tol": 0.2
+   },
+   {
+    "type": "tran_frequency",
+    "description": "Output frequency should match the 1 kHz input frequency",
+    "node": "out",
+    "expected": 1000,
+    "tol_pct": 10
+   }
+  ]
+ },
+ "cost_usd": 0.01802
+}

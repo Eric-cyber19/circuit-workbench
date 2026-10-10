@@ -1,0 +1,46 @@
+{
+ "spec": {
+  "description": "Divider bias: V(b) = 12 V x 10k/(47k+10k) = 2.11 V, so V(e) = 2.11 - 0.7 = 1.4 V and I_C ~ I_E = 1.4 V/1 k = 1.4 mA. That puts V(c) = 12 - 1.4 mA x 4.7 k = 5.4 V, close to mid-supply as intended. With the emitter fully bypassed, gm = I_C/26 mV = 54 mA/V and Av = gm x (RC||RL) = 54 mA/V x (4.7k||100k = 4.5k) ~ 240, i.e. about 47 dB at 1 kHz, comfortably over the 40 dB claim (the output must appear at the coupling-capacitor output node across the load).",
+  "analyses": {
+   "op": true,
+   "ac": {
+    "start": 10,
+    "stop": 100000,
+    "points_per_decade": 50
+   }
+  },
+  "assertions": [
+   {
+    "type": "dc_voltage",
+    "description": "Collector sits near mid-supply (~5.4 V on a 12 V rail)",
+    "node": "c",
+    "expected": 5.4,
+    "tol": 1.5
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Emitter DC voltage ~1.4 V set by the 10k/47k divider and 1k emitter resistor",
+    "node": "e",
+    "expected": 1.4,
+    "tol": 0.35
+   },
+   {
+    "type": "dc_current",
+    "description": "Collector bias current about 1.4 mA through RC",
+    "element": "RC",
+    "expected": 0.0014,
+    "tol_pct": 25
+   },
+   {
+    "type": "ac_gain_db",
+    "description": "Voltage gain at the loaded output exceeds 40 dB at 1 kHz",
+    "node": "out",
+    "input": "in",
+    "freq": 1000,
+    "min": 40,
+    "max": 60
+   }
+  ]
+ },
+ "cost_usd": 0.036344
+}

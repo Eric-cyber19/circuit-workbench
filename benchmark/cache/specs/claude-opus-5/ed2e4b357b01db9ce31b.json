@@ -1,0 +1,41 @@
+{
+ "spec": {
+  "description": "For a series RLC band-pass taken across R, f0 = 1/(2*pi*sqrt(L*C)) and Q = (1/R)*sqrt(L/C), with gain exactly 1 (0 dB) at f0. To center at 1.59 kHz with L = 10 mH you need L*C = (1/(2*pi*1591))^2 = 1e-8, i.e. C = 1 uF; that also gives Q = (1/100)*sqrt(10m/1u) = 1. With Q = 1 the low-frequency skirt rolls off at 20 dB/decade, so at 100 Hz the gain is about 100/1591 = 0.063, i.e. about -24 dB, comfortably meeting the 20 dB rejection requirement.",
+  "analyses": {
+   "op": false,
+   "ac": {
+    "start": 10,
+    "stop": 100000,
+    "points_per_decade": 50
+   }
+  },
+  "assertions": [
+   {
+    "type": "peak_freq",
+    "description": "Band-pass center frequency is near 1.59 kHz",
+    "node": "out",
+    "input": "in",
+    "expected": 1591,
+    "tol_pct": 12
+   },
+   {
+    "type": "ac_gain_db",
+    "description": "Unity gain (0 dB) at the 1.59 kHz center frequency",
+    "node": "out",
+    "input": "in",
+    "freq": 1591,
+    "expected": 0,
+    "tol": 1.5
+   },
+   {
+    "type": "ac_gain_db",
+    "description": "At least 20 dB of rejection at 100 Hz",
+    "node": "out",
+    "input": "in",
+    "freq": 100,
+    "max": -20
+   }
+  ]
+ },
+ "cost_usd": 0.070344
+}

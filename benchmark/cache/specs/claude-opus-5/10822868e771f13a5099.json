@@ -1,0 +1,51 @@
+{
+ "spec": {
+  "description": "The description fixes the corner at roughly 1.6 kHz, so the target is fc = 1/(2*pi*R*C) \\u2248 1.59 kHz (with R1 = 10 k this needs C1 = 10 nF, not 10 pF). For a first-order high-pass the response well above fc is 0 dB, and at 10 Hz the gain is 20*log10((f/fc)/sqrt(1+(f/fc)^2)) \\u2248 20*log10(10/1591) \\u2248 -44 dB, comfortably meeting the \"at least 40 dB of attenuation\" requirement. The AC sweep runs 1 Hz to 1 MHz at 50 points/decade to bracket both the 10 Hz stopband point and the passband.",
+  "analyses": {
+   "op": false,
+   "ac": {
+    "start": 1,
+    "stop": 1000000,
+    "points_per_decade": 50
+   }
+  },
+  "assertions": [
+   {
+    "type": "cutoff_freq",
+    "description": "-3 dB high-pass corner frequency is about 1.6 kHz",
+    "node": "out",
+    "input": "in",
+    "response": "highpass",
+    "expected": 1590,
+    "tol_pct": 12
+   },
+   {
+    "type": "ac_gain_db",
+    "description": "10 Hz is attenuated by at least 40 dB",
+    "node": "out",
+    "input": "in",
+    "freq": 10,
+    "max": -40
+   },
+   {
+    "type": "ac_gain_db",
+    "description": "Passband gain well above the corner (50 kHz) is essentially 0 dB",
+    "node": "out",
+    "input": "in",
+    "freq": 50000,
+    "expected": 0,
+    "tol": 0.7
+   },
+   {
+    "type": "ac_gain_db",
+    "description": "Gain at the stated 1.6 kHz corner is about -3 dB",
+    "node": "out",
+    "input": "in",
+    "freq": 1600,
+    "expected": -3,
+    "tol": 1.2
+   }
+  ]
+ },
+ "cost_usd": 0.026164
+}

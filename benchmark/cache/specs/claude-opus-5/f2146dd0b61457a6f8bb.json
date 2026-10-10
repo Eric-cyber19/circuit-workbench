@@ -1,0 +1,33 @@
+{
+ "spec": {
+  "description": "With a balanced bridge driven at 10 V, each arm is a 1:1 divider, so V(a) = V(b) = 10 V x R_lower/(R_upper+R_lower) = 5 V. The differential output V(a)-V(b) is therefore 0 V. Tolerances: 5 % on each midpoint (\u00b10.25 V) and \u00b10.2 V absolute on the differential, which a 5 %-tolerance set of equal resistors easily meets but a wrong arm resistor (e.g. 10k vs 1k, giving 0.91 V) fails badly.",
+  "analyses": {
+   "op": true
+  },
+  "assertions": [
+   {
+    "type": "dc_voltage",
+    "description": "Midpoint a sits at half the 10 V supply",
+    "node": "a",
+    "expected": 5.0,
+    "tol": 0.25
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Midpoint b sits at half the 10 V supply",
+    "node": "b",
+    "expected": 5.0,
+    "tol": 0.25
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Bridge is balanced: differential output V(a)-V(b) is zero",
+    "node": "a",
+    "ref_node": "b",
+    "expected": 0.0,
+    "tol": 0.2
+   }
+  ]
+ },
+ "cost_usd": 0.018584
+}

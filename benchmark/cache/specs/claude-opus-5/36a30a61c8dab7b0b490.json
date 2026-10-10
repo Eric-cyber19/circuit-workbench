@@ -1,0 +1,41 @@
+{
+ "spec": {
+  "description": "Intended topology: 5 V rail -> 220 ohm resistor -> LED anode (node a) -> ground. A red LED drops about 1.8 V, so the current is I = (5 V - 1.8 V)/220 ohm = 14.5 mA, comfortably inside the 10-20 mA window. The checks therefore require V(vcc) = 5 V, the LED anode to sit at roughly 1.7-2.0 V, and the same 10-20 mA to flow in both R1 and D1 (they are in series, so equal current also confirms the series wiring).",
+  "analyses": {
+   "op": true
+  },
+  "assertions": [
+   {
+    "type": "dc_voltage",
+    "description": "Supply rail is 5 V",
+    "node": "vcc",
+    "ref_node": "0",
+    "expected": 5.0,
+    "tol": 0.1
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Red LED forward drop at node a is about 1.8 V",
+    "node": "a",
+    "ref_node": "0",
+    "expected": 1.85,
+    "tol": 0.25
+   },
+   {
+    "type": "dc_current",
+    "description": "Series resistor current is in the safe 10-20 mA range (nominal 14.5 mA)",
+    "element": "R1",
+    "min": 0.01,
+    "max": 0.02
+   },
+   {
+    "type": "dc_current",
+    "description": "LED carries the same 10-20 mA, confirming it is in series with the resistor",
+    "element": "D1",
+    "min": 0.01,
+    "max": 0.02
+   }
+  ]
+ },
+ "cost_usd": 0.026819
+}

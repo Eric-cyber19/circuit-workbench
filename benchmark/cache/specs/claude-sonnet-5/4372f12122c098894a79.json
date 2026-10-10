@@ -1,0 +1,37 @@
+{
+ "spec": {
+  "description": "Half-wave rectifier with RC filter: peak output \u2248 Vpeak\u2212Vdiode \u2248 10\u22120.7=9.3 V, and ripple \u2248 Vpeak/(f\u00b7R\u00b7C) = 10/(60\u00b7977\u00b795.4e-6) \u2248 1.8 V, giving a DC average of about 9.3\u22120.9\u22488.4 V, close to the student's 'around 9 V' target. Transient window starts after about 5 RC time constants (RC\u224893 ms) so the capacitor has reached steady-state ripple before measurement.",
+  "analyses": {
+   "op": false,
+   "tran": {
+    "step": 8.33e-05,
+    "stop": 0.5,
+    "start": 0.45
+   }
+  },
+  "assertions": [
+   {
+    "type": "tran_mean",
+    "description": "Average DC output across the 1k load should settle near 9 V as intended.",
+    "node": "out",
+    "expected": 9,
+    "tol": 1.5
+   },
+   {
+    "type": "tran_pkpk",
+    "description": "Ripple on the output should stay under about 2 V peak-to-peak.",
+    "node": "out",
+    "min": 0.3,
+    "max": 2.2
+   },
+   {
+    "type": "tran_max",
+    "description": "Peak output voltage should approach the input peak minus one diode drop (~10V-0.7V=9.3V).",
+    "node": "out",
+    "expected": 9.3,
+    "tol": 0.6
+   }
+  ]
+ },
+ "cost_usd": 0.026856
+}

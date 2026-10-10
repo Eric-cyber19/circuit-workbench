@@ -1,0 +1,32 @@
+{
+ "spec": {
+  "description": "For an inverting summer with feedback Rf = 10 k, the output is Vout = -(Rf/R1)*V1 - (Rf/R2)*V2 = -(10k/10k)(1 V) - (10k/20k)(0.5 V) = -(1 + 0.25) = -1.25 V. Each source must drive its own input resistor from ground, and the inverting input stays at a virtual ground (~0 V) because the non-inverting input is grounded. The feedback current is |Vout|/Rf = 1.25 V / 10 k = 125 uA.",
+  "analyses": {
+   "op": true
+  },
+  "assertions": [
+   {
+    "type": "dc_voltage",
+    "description": "Output equals -(V1 + 0.5*V2) = -1.25 V",
+    "node": "out",
+    "expected": -1.25,
+    "tol": 0.07
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Summing junction is held at virtual ground (~0 V)",
+    "node": "sum",
+    "expected": 0.0,
+    "tol": 0.05
+   },
+   {
+    "type": "dc_current",
+    "description": "Feedback current through Rf is 1.25 V / 10 k = 125 uA",
+    "element": "Rf",
+    "expected": 0.000125,
+    "tol_pct": 10
+   }
+  ]
+ },
+ "cost_usd": 0.026199
+}

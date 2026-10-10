@@ -1,0 +1,41 @@
+{
+ "spec": {
+  "description": "Series RLC with the output taken across R: H(s)=R/(R+j(wL-1/(wC))), so the center frequency is f0=1/(2*pi*sqrt(LC)) and the passband gain is exactly 1 (0 dB) at f0. With the stated f0=1.6 kHz and Q=1 (R=sqrt(L/C)), the magnitude at 100 Hz is |H|=R/sqrt(R^2+(1/(wC)-wL)^2); with 1/(wC)~1.6 kohm vs R~99 ohm this gives about 0.06, i.e. roughly -24 dB, comfortably past the required 20 dB of rejection. I therefore check the peak gain location near 1.6 kHz, 0 dB gain there, and <= -20 dB at 100 Hz, all referenced to the input node 'in'.",
+  "analyses": {
+   "op": false,
+   "ac": {
+    "start": 10,
+    "stop": 100000,
+    "points_per_decade": 50
+   }
+  },
+  "assertions": [
+   {
+    "type": "peak_freq",
+    "description": "Band-pass center frequency is near 1.6 kHz",
+    "node": "out",
+    "input": "in",
+    "expected": 1600,
+    "tol_pct": 12
+   },
+   {
+    "type": "ac_gain_db",
+    "description": "Unity gain (0 dB) at the 1.6 kHz center frequency",
+    "node": "out",
+    "input": "in",
+    "freq": 1600,
+    "expected": 0,
+    "tol": 1.5
+   },
+   {
+    "type": "ac_gain_db",
+    "description": "At least 20 dB of rejection at 100 Hz",
+    "node": "out",
+    "input": "in",
+    "freq": 100,
+    "max": -20
+   }
+  ]
+ },
+ "cost_usd": 0.066433
+}

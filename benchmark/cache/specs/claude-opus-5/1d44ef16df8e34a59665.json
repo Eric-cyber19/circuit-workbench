@@ -1,0 +1,44 @@
+{
+ "spec": {
+  "description": "For an op-amp relaxation oscillator the positive-feedback divider sets the comparator thresholds at beta*Vout with beta = R2/(R1+R2); the period is T = 2*Rt*Ct*ln((1+beta)/(1-beta)). The quoted form f = 1/(2*Rt*Ct*ln3) only holds when beta = 1/2, i.e. the two positive-feedback resistors are equal (10k and 10k); then T = 2*10k*100n*1.0986 = 2.197 ms, f = 455 Hz. The output is a square wave that slews between the supply rails, so it should sit within ~0.1 V of +12 V and -12 V, giving about 23.8 V peak-to-peak.",
+  "analyses": {
+   "op": false,
+   "tran": {
+    "step": 5e-06,
+    "stop": 0.05,
+    "start": 0.01
+   }
+  },
+  "assertions": [
+   {
+    "type": "tran_frequency",
+    "description": "Output oscillates near 455 Hz as set by T = 2*Rt*Ct*ln3",
+    "node": "out",
+    "expected": 455,
+    "tol_pct": 10
+   },
+   {
+    "type": "tran_pkpk",
+    "description": "Square-wave output is nearly rail-to-rail on +/-12 V supplies (~23.8 Vpp)",
+    "node": "out",
+    "expected": 23.8,
+    "tol": 1.0
+   },
+   {
+    "type": "tran_max",
+    "description": "Positive output level reaches close to the +12 V rail",
+    "node": "out",
+    "min": 11.5,
+    "max": 12.1
+   },
+   {
+    "type": "tran_min",
+    "description": "Negative output level reaches close to the -12 V rail",
+    "node": "out",
+    "min": -12.1,
+    "max": -11.5
+   }
+  ]
+ },
+ "cost_usd": 0.038014
+}

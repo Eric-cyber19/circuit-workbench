@@ -1,0 +1,42 @@
+{
+ "spec": {
+  "description": "For a first-order RC low-pass, fc = 1/(2*pi*R*C). With R=1.04k, C=104n, fc \u2248 1/(2*pi*1.04e3*104e-9) \u2248 1.47 kHz, close to the stated 1.6 kHz target, so we check cutoff near there. At 100 kHz (about 62x fc), attenuation = 20*log10(sqrt(1+(f/fc)^2)) \u2248 35.9 dB, so the spec requires at least 30 dB attenuation there, with passband gain near 0 dB at low frequency.",
+  "analyses": {
+   "op": false,
+   "ac": {
+    "start": 10,
+    "stop": 1000000,
+    "points_per_decade": 50
+   }
+  },
+  "assertions": [
+   {
+    "type": "ac_gain_db",
+    "description": "Passband gain should be near 0 dB at low frequency (100 Hz), well below cutoff.",
+    "node": "out",
+    "input": "in",
+    "freq": 100,
+    "expected": 0,
+    "tol": 1
+   },
+   {
+    "type": "cutoff_freq",
+    "description": "Low-pass -3 dB cutoff frequency should be near 1.6 kHz as intended by the design.",
+    "node": "out",
+    "input": "in",
+    "response": "lowpass",
+    "expected": 1600,
+    "tol_pct": 15
+   },
+   {
+    "type": "ac_gain_db",
+    "description": "At 100 kHz, the filter should attenuate the signal by at least 30 dB relative to input.",
+    "node": "out",
+    "input": "in",
+    "freq": 100000,
+    "max": -30
+   }
+  ]
+ },
+ "cost_usd": 0.0114536
+}

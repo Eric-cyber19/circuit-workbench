@@ -1,0 +1,33 @@
+{
+ "spec": {
+  "description": "A balanced bridge has equal ratios R1/R2 = R3/Rx, so each divider splits the 10 V supply in half: V(a) = V(b) = 10 V x 1k/(1k+1k) = 5 V. The differential output V(a)-V(b) is then 0 V. Tolerances: +/-0.3 V on each midpoint (about 5-6 % of 5 V) and +/-0.15 V on the difference, which passes with 5 % resistors but fails if any arm is wrong by 2x or more.",
+  "analyses": {
+   "op": true
+  },
+  "assertions": [
+   {
+    "type": "dc_voltage",
+    "description": "Midpoint a sits at half the 10 V supply",
+    "node": "a",
+    "expected": 5.0,
+    "tol": 0.3
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Midpoint b sits at half the 10 V supply",
+    "node": "b",
+    "expected": 5.0,
+    "tol": 0.3
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Bridge is balanced: differential output V(a)-V(b) is zero",
+    "node": "a",
+    "ref_node": "b",
+    "expected": 0.0,
+    "tol": 0.15
+   }
+  ]
+ },
+ "cost_usd": 0.018544
+}

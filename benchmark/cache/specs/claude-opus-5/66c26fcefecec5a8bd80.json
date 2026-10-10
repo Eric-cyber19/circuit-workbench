@@ -1,0 +1,39 @@
+{
+ "spec": {
+  "description": "With the Zener clamping the output at 5.1 V, the series resistor sees 12 - 5.1 = 6.9 V, so I_R1 = 6.9 V / 470 Ohm = 14.7 mA. The 1 k load draws 5.1 V / 1 k = 5.1 mA, leaving I_zener = 14.7 - 5.1 = 9.6 mA, comfortably above the 1 mA minimum needed to stay in regulation. The Zener must be wired cathode-to-out, anode-to-ground (reverse biased) so the shunt path actually carries that current.",
+  "analyses": {
+   "op": true
+  },
+  "assertions": [
+   {
+    "type": "dc_voltage",
+    "description": "Regulated output sits at about 5.1 V",
+    "node": "out",
+    "expected": 5.1,
+    "tol": 0.3
+   },
+   {
+    "type": "dc_current",
+    "description": "Zener carries at least 1 mA (nominally ~9.6 mA) so it stays in regulation",
+    "element": "D1",
+    "min": 0.001,
+    "max": 0.02
+   },
+   {
+    "type": "dc_current",
+    "description": "Series resistor current = (12 - 5.1)/470 = 14.7 mA",
+    "element": "R1",
+    "expected": 0.0147,
+    "tol_pct": 10
+   },
+   {
+    "type": "dc_current",
+    "description": "1 k load draws about 5.1 mA at the regulated output",
+    "element": "RL",
+    "expected": 0.0051,
+    "tol_pct": 10
+   }
+  ]
+ },
+ "cost_usd": 0.028964
+}

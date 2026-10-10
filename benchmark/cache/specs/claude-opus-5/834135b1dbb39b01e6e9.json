@@ -1,0 +1,44 @@
+{
+ "spec": {
+  "description": "For the classic op-amp astable, the positive-feedback divider R1/R2 gives beta = 10k/(10k+10k) = 0.5, so the timing capacitor Ct must charge from -beta*Vsat to +beta*Vsat through Rt between the output and the inverting node, with Ct returned to GROUND. That yields f = 1/(2*Rt*Ct*ln((1+beta)/(1-beta))) = 1/(2*10k*100n*ln3) = 1/(2.197 ms) = 455 Hz. With +/-12 V rails and an op-amp that swings to within ~0.1 V of the rails, the square wave at out should be about 23.8 Vpk-pk (+11.9 V / -11.9 V).",
+  "analyses": {
+   "op": false,
+   "tran": {
+    "step": 5e-06,
+    "stop": 0.05,
+    "start": 0.01
+   }
+  },
+  "assertions": [
+   {
+    "type": "tran_frequency",
+    "description": "Output oscillates near 455 Hz as set by f = 1/(2*Rt*Ct*ln3)",
+    "node": "out",
+    "expected": 455,
+    "tol_pct": 10
+   },
+   {
+    "type": "tran_pkpk",
+    "description": "Nearly rail-to-rail square wave: about 24 V peak-to-peak on +/-12 V supplies",
+    "node": "out",
+    "expected": 23.8,
+    "tol": 1.0
+   },
+   {
+    "type": "tran_max",
+    "description": "Positive output level sits just below the +12 V rail",
+    "node": "out",
+    "min": 11.5,
+    "max": 12.05
+   },
+   {
+    "type": "tran_min",
+    "description": "Negative output level sits just above the -12 V rail",
+    "node": "out",
+    "min": -12.05,
+    "max": -11.5
+   }
+  ]
+ },
+ "cost_usd": 0.031209
+}

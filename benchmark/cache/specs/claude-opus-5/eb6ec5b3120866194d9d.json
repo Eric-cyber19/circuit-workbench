@@ -1,0 +1,51 @@
+{
+ "spec": {
+  "description": "Ideal inverting amp: Av = -R2/R1 = -47k/10k = -4.7, i.e. |Av| = 20*log10(4.7) = 13.44 dB. The source SIN(0 0.5 1k) is 1 Vpp, so the output should be 4.7 Vpp at 1 kHz, centered on 0 V (no DC path to offset it, V+ tied to ground). Transient is stepped at 5 us (1/200 of the 1 ms period) and measured after 2 ms so start-up settling is excluded.",
+  "analyses": {
+   "op": false,
+   "ac": {
+    "start": 10,
+    "stop": 100000,
+    "points_per_decade": 50
+   },
+   "tran": {
+    "step": 5e-06,
+    "stop": 0.005,
+    "start": 0.002
+   }
+  },
+  "assertions": [
+   {
+    "type": "ac_gain_db",
+    "description": "Closed-loop gain magnitude at 1 kHz is 20*log10(4.7) = 13.4 dB",
+    "node": "out",
+    "input": "in",
+    "freq": 1000,
+    "expected": 13.44,
+    "tol": 0.8
+   },
+   {
+    "type": "tran_pkpk",
+    "description": "1 Vpp input produces about 4.7 Vpp at the output",
+    "node": "out",
+    "expected": 4.7,
+    "tol_pct": 8
+   },
+   {
+    "type": "tran_mean",
+    "description": "Output sine is centered on 0 V",
+    "node": "out",
+    "expected": 0,
+    "tol": 0.15
+   },
+   {
+    "type": "tran_frequency",
+    "description": "Output follows the 1 kHz input frequency",
+    "node": "out",
+    "expected": 1000,
+    "tol_pct": 5
+   }
+  ]
+ },
+ "cost_usd": 0.025969
+}

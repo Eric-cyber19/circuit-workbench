@@ -1,0 +1,40 @@
+{
+ "spec": {
+  "description": "With the input high the NPN is driven into saturation (Vce(sat) < ~0.3 V) and the red LED drops about 1.8-2.0 V, so the LED current is set by RLED: I = (5 V - 1.9 V - 0.2 V)/R ~= 13 mA for a 223 ohm resistor, which sits inside the 10-20 mA target band. Base drive is (5 V - 0.8 V)/4.91k ~= 0.85 mA, giving a forced beta of only ~15, comfortably enough to saturate a 2N3904. Checks: LED current between 10 and 20 mA, collector node pulled down to saturation, and the LED forward drop in the normal red-LED range.",
+  "analyses": {
+   "op": true
+  },
+  "assertions": [
+   {
+    "type": "dc_current",
+    "description": "LED current with logic input high is in the 10-20 mA range",
+    "element": "RLED",
+    "min": 0.01,
+    "max": 0.02
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Transistor is saturated: collector node c sits below ~0.4 V",
+    "node": "c",
+    "min": 0.0,
+    "max": 0.4
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Red LED forward drop (node a relative to collector c) is about 1.8-2.0 V",
+    "node": "a",
+    "ref_node": "c",
+    "expected": 1.9,
+    "tol": 0.25
+   },
+   {
+    "type": "dc_current",
+    "description": "Base drive current through RB is sufficient to saturate the NPN (>0.4 mA)",
+    "element": "RB",
+    "min": 0.0004,
+    "max": 0.003
+   }
+  ]
+ },
+ "cost_usd": 0.045375
+}

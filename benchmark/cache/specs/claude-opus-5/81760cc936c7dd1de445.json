@@ -1,0 +1,43 @@
+{
+ "spec": {
+  "description": "Half-wave rectifier with reservoir cap: the output peak is the input peak minus one diode drop, 10 V - 0.7 V = 9.3 V. Load current is about 9.3 V / 1 k = 9.3 mA, so the ripple over one 60 Hz period is dV = I/(f*C) = 9.3 mA/(60 Hz*100 uF) = 1.55 V, giving a mean DC of roughly 9.3 - 1.55/2 = 8.5 V, i.e. 'around 9 V' with under 2 V ripple. Measurements are taken from 100 ms to 200 ms, after the 100 ms RC settling, over about 6 line cycles.",
+  "analyses": {
+   "op": false,
+   "tran": {
+    "step": 2e-05,
+    "stop": 0.2,
+    "start": 0.1
+   }
+  },
+  "assertions": [
+   {
+    "type": "tran_mean",
+    "description": "Average DC output across the 1 k load is about 8.7 V (10 V peak minus a diode drop, minus half the ripple)",
+    "node": "out",
+    "expected": 8.7,
+    "tol": 1.0
+   },
+   {
+    "type": "tran_pkpk",
+    "description": "Peak-to-peak ripple on the output is under 2 V",
+    "node": "out",
+    "min": 0.4,
+    "max": 2.0
+   },
+   {
+    "type": "tran_max",
+    "description": "Output peak reaches the input peak less one diode drop, about 9.3 V",
+    "node": "out",
+    "expected": 9.3,
+    "tol": 0.6
+   },
+   {
+    "type": "tran_min",
+    "description": "Output never droops below about 7.5 V between charging peaks",
+    "node": "out",
+    "min": 7.4
+   }
+  ]
+ },
+ "cost_usd": 0.035259
+}

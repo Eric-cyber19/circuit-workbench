@@ -1,0 +1,51 @@
+{
+ "spec": {
+  "description": "Gain is set by -R2/R1 = -47k/10k = -4.7, so |gain| in dB = 20*log10(4.7) = 13.44 dB. A 1 Vpp (0.5 V amplitude) input therefore gives 4.7 Vpp at the output, centered on 0 V since the non-inverting input is grounded and the inverting node is a virtual ground (~0 V DC). Transient is run for 10 ms (10 cycles of 1 kHz) with measurements taken after 5 ms so the output has settled.",
+  "analyses": {
+   "op": true,
+   "ac": {
+    "start": 10,
+    "stop": 100000,
+    "points_per_decade": 50
+   },
+   "tran": {
+    "step": 5e-06,
+    "stop": 0.01,
+    "start": 0.005
+   }
+  },
+  "assertions": [
+   {
+    "type": "ac_gain_db",
+    "description": "Closed-loop gain at 1 kHz is 20*log10(4.7) = 13.4 dB",
+    "node": "out",
+    "input": "in",
+    "freq": 1000,
+    "expected": 13.44,
+    "tol": 0.8
+   },
+   {
+    "type": "tran_pkpk",
+    "description": "1 Vpp sine input produces about 4.7 Vpp at the output",
+    "node": "out",
+    "expected": 4.7,
+    "tol_pct": 8
+   },
+   {
+    "type": "tran_mean",
+    "description": "Output swing is centered on 0 V (no DC offset)",
+    "node": "out",
+    "expected": 0,
+    "tol": 0.15
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Inverting input sits at the virtual ground, ~0 V",
+    "node": "inv",
+    "expected": 0,
+    "tol": 0.05
+   }
+  ]
+ },
+ "cost_usd": 0.028544
+}

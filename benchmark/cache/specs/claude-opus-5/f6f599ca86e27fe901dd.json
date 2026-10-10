@@ -1,0 +1,33 @@
+{
+ "spec": {
+  "description": "With a red LED (forward drop ~1.8-2.0 V) on a 5 V rail, the series resistor sets the current: I = (5 V - V_LED)/R = (5 - 1.9)/220 \\u2248 14 mA, comfortably inside the 10-20 mA target window. The anode node 'a' should therefore sit at the LED forward voltage (~1.7-2.0 V), and the resistor must drop the remaining ~3.1 V. Check that the resistor really connects the 5 V rail (vcc) to the LED anode so this loop is complete.",
+  "analyses": {
+   "op": true
+  },
+  "assertions": [
+   {
+    "type": "dc_current",
+    "description": "LED forward current is in the safe 10-20 mA range",
+    "element": "D1",
+    "min": 0.01,
+    "max": 0.02
+   },
+   {
+    "type": "dc_voltage",
+    "description": "LED anode sits at the red-LED forward drop (~1.7-2.0 V)",
+    "node": "a",
+    "ref_node": "0",
+    "min": 1.6,
+    "max": 2.1
+   },
+   {
+    "type": "dc_current",
+    "description": "Series resistor carries the same 10-20 mA as the LED",
+    "element": "R1",
+    "min": 0.01,
+    "max": 0.02
+   }
+  ]
+ },
+ "cost_usd": 0.020304
+}

@@ -1,0 +1,41 @@
+{
+ "spec": {
+  "description": "With the logic input high the NPN should be hard-on as a low-side switch: collector to the LED cathode, emitter to ground. LED current = (Vcc - Vf(LED) - Vce(sat))/R = (5 - 1.9 - 0.2)/220 \\u2248 13 mA, comfortably in the 10-20 mA target band. Base drive is (5 - 0.75)/4.7k \\u2248 0.9 mA, giving a forced beta of only ~15, so the transistor is well into saturation and V(c) should sit at about 0.1-0.2 V.",
+  "analyses": {
+   "op": true
+  },
+  "assertions": [
+   {
+    "type": "dc_current",
+    "description": "LED current through the 220 ohm series resistor is in the 10-20 mA design band",
+    "element": "RLED",
+    "min": 0.01,
+    "max": 0.02
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Transistor is saturated: collector node c sits near ground (Vce(sat) < 0.4 V)",
+    "node": "c",
+    "ref_node": "0",
+    "min": -0.05,
+    "max": 0.4
+   },
+   {
+    "type": "dc_current",
+    "description": "Base drive through RB is about (5 - 0.75)/4.7k = 0.9 mA, enough to saturate the transistor",
+    "element": "RB",
+    "expected": 0.0009,
+    "tol_pct": 25
+   },
+   {
+    "type": "dc_voltage",
+    "description": "LED is forward conducting: anode node a is roughly one red-LED drop above the saturated collector (~1.8-2.6 V)",
+    "node": "a",
+    "ref_node": "0",
+    "min": 1.6,
+    "max": 2.6
+   }
+  ]
+ },
+ "cost_usd": 0.031764
+}

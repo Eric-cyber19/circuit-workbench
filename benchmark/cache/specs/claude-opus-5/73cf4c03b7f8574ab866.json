@@ -1,0 +1,39 @@
+{
+ "spec": {
+  "description": "With the Zener holding the output at its 5.1 V knee, the 1 k load draws 5.1 V/1 k = 5.1 mA and the series resistor passes (12 - 5.1)/470 = 14.7 mA, so the Zener shunts the difference, about 9.6 mA \u2014 comfortably above the 1 mA minimum needed to stay in regulation. Targets therefore are V(out) = 5.1 V (\u00b18 % to allow for Zener tolerance and knee slope), I(RL) \u2248 5.1 mA, I(R1) \u2248 14.7 mA, and I(D1) \u2265 1 mA. Note that the 12 V source must sit between 'in' and ground so that the current actually flows through R1 into the Zener/load node.",
+  "analyses": {
+   "op": true
+  },
+  "assertions": [
+   {
+    "type": "dc_voltage",
+    "description": "Regulated output sits at about 5.1 V",
+    "node": "out",
+    "expected": 5.1,
+    "tol_pct": 8
+   },
+   {
+    "type": "dc_current",
+    "description": "Zener carries at least 1 mA so it stays in regulation (expect ~9.6 mA)",
+    "element": "D1",
+    "min": 0.001,
+    "max": 0.025
+   },
+   {
+    "type": "dc_current",
+    "description": "Series resistor current is (12 - 5.1)/470 = 14.7 mA",
+    "element": "R1",
+    "expected": 0.0147,
+    "tol_pct": 12
+   },
+   {
+    "type": "dc_current",
+    "description": "1 k load draws about 5.1 mA at the regulated output",
+    "element": "RL",
+    "expected": 0.0051,
+    "tol_pct": 10
+   }
+  ]
+ },
+ "cost_usd": 0.033419
+}

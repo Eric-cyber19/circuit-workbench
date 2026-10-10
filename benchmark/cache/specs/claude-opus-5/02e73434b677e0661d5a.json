@@ -1,0 +1,39 @@
+{
+ "spec": {
+  "description": "With an ideal inverting summer the op-amp's inverting node is a virtual ground, so V(sum) ~ 0 V and each input drives a current Vin/Rin into it: 1V/10k = 100 uA and 0.5V/20k = 25 uA, total 125 uA. That current flows through Rf = 10k, giving Vout = -125uA * 10k = -1.25 V, i.e. out = -(V1 + 0.5*V2). Check that V1 actually drives the top of R1 (node a) and not the -12 V rail.",
+  "analyses": {
+   "op": true
+  },
+  "assertions": [
+   {
+    "type": "dc_voltage",
+    "description": "Output equals -(V1 + 0.5*V2) = -1.25 V",
+    "node": "out",
+    "expected": -1.25,
+    "tol": 0.08
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Summing node sits at virtual ground (~0 V)",
+    "node": "sum",
+    "expected": 0.0,
+    "tol": 0.05
+   },
+   {
+    "type": "dc_current",
+    "description": "Feedback resistor carries the summed input current, 125 uA",
+    "element": "Rf",
+    "expected": 0.000125,
+    "tol_pct": 10.0
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Negative supply rail stays at -12 V (not loaded or shorted by a signal source)",
+    "node": "vee",
+    "expected": -12.0,
+    "tol": 0.5
+   }
+  ]
+ },
+ "cost_usd": 0.027014
+}

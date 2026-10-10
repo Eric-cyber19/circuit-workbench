@@ -1,0 +1,44 @@
+{
+ "spec": {
+  "description": "For the classic op-amp relaxation oscillator the comparator threshold fraction is beta = R2/(R1+R2); with R1 = R2 beta = 0.5 and the period is T = 2*Rt*Ct*ln((1+beta)/(1-beta)) = 2*Rt*Ct*ln 3. Using Rt = 10 k and Ct = 100 nF: T = 2*1e4*1e-7*1.0986 = 2.197 ms, so f = 455 Hz as stated. The output is a square wave that slams to within ~0.1 V of each rail, so V(out) should reach about +11.9 V and -11.9 V, i.e. about 23.8 V peak-to-peak.",
+  "analyses": {
+   "op": false,
+   "tran": {
+    "step": 5e-06,
+    "stop": 0.05,
+    "start": 0.01
+   }
+  },
+  "assertions": [
+   {
+    "type": "tran_frequency",
+    "description": "Output oscillates near 455 Hz (T = 2*Rt*Ct*ln3)",
+    "node": "out",
+    "expected": 455,
+    "tol_pct": 10
+   },
+   {
+    "type": "tran_pkpk",
+    "description": "Nearly rail-to-rail square wave: about 24 V peak-to-peak on +/-12 V supplies",
+    "node": "out",
+    "expected": 23.8,
+    "tol_pct": 8
+   },
+   {
+    "type": "tran_max",
+    "description": "Positive output level sits just below the +12 V rail",
+    "node": "out",
+    "min": 11.2,
+    "max": 12.1
+   },
+   {
+    "type": "tran_min",
+    "description": "Negative output level sits just above the -12 V rail",
+    "node": "out",
+    "min": -12.1,
+    "max": -11.2
+   }
+  ]
+ },
+ "cost_usd": 0.036434
+}

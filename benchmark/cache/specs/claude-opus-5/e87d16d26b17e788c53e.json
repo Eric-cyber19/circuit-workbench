@@ -1,0 +1,41 @@
+{
+ "spec": {
+  "description": "A red LED drops roughly 1.8-2.0 V, so the resistor sees about 5 - 1.9 = 3.1 V. For the target 10-20 mA band the resistor must be between 3.1/0.020 = 155 ohm and 3.1/0.010 = 310 ohm; the 225 ohm value gives about 3.1/225 = 13.8 mA, comfortably inside the window. Checks: LED current in the 10-20 mA band, LED anode (node a) sitting at the red-LED forward drop, and the rail at 5 V.",
+  "analyses": {
+   "op": true
+  },
+  "assertions": [
+   {
+    "type": "dc_current",
+    "description": "LED current is in the safe 10-20 mA range",
+    "element": "D1",
+    "min": 0.01,
+    "max": 0.02
+   },
+   {
+    "type": "dc_current",
+    "description": "Same current flows through the series limiting resistor R1",
+    "element": "R1",
+    "min": 0.01,
+    "max": 0.02
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Node a (LED anode) sits at the red-LED forward drop, about 1.7-2.0 V",
+    "node": "a",
+    "ref_node": "0",
+    "min": 1.55,
+    "max": 2.15
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Supply rail is 5 V",
+    "node": "vcc",
+    "ref_node": "0",
+    "expected": 5.0,
+    "tol": 0.1
+   }
+  ]
+ },
+ "cost_usd": 0.022804
+}

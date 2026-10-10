@@ -1,0 +1,51 @@
+{
+ "spec": {
+  "description": "Inverting amp gain = -R2/R1, and the student specifies -4.7, so |Av| = 4.7 => 20*log10(4.7) = 13.44 dB at 1 kHz. A 1 Vpp (0.5 V amplitude) input therefore gives 4.7 Vpp at the output, i.e. +/-2.35 V peaks, and since the non-inverting input sits at 0 V the output is centered on 0 V (mean ~ 0, well inside the +/-15 V rails). Tolerances of ~8-10 % allow for 5 % resistors but reject a 2x gain error.",
+  "analyses": {
+   "op": false,
+   "ac": {
+    "start": 10,
+    "stop": 100000,
+    "points_per_decade": 50
+   },
+   "tran": {
+    "step": 5e-06,
+    "stop": 0.005,
+    "start": 0.002
+   }
+  },
+  "assertions": [
+   {
+    "type": "ac_gain_db",
+    "description": "Midband gain magnitude at 1 kHz is 4.7 V/V (13.44 dB)",
+    "node": "out",
+    "input": "in",
+    "freq": 1000,
+    "expected": 13.44,
+    "tol": 0.85
+   },
+   {
+    "type": "tran_pkpk",
+    "description": "1 Vpp, 1 kHz sine input produces about 4.7 Vpp at the output",
+    "node": "out",
+    "expected": 4.7,
+    "tol_pct": 9
+   },
+   {
+    "type": "tran_mean",
+    "description": "Output is centered on 0 V (no DC offset)",
+    "node": "out",
+    "expected": 0,
+    "tol": 0.2
+   },
+   {
+    "type": "tran_max",
+    "description": "Positive output peak is about +2.35 V (half of 4.7 Vpp), not clipping at the rail",
+    "node": "out",
+    "expected": 2.35,
+    "tol_pct": 10
+   }
+  ]
+ },
+ "cost_usd": 0.034979
+}

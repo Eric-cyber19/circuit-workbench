@@ -1,0 +1,40 @@
+{
+ "spec": {
+  "description": "With a 10 V supply, each arm is a 1k/1k divider, so each midpoint sits at 10 V x 1k/(1k+1k) = 5.0 V. Both arms are identical, so the differential output V(a)-V(b) should be 0 V. Check that R3 actually lands on node b (the bridge arm) rather than on a dangling node.",
+  "analyses": {
+   "op": true
+  },
+  "assertions": [
+   {
+    "type": "dc_voltage",
+    "description": "Left midpoint a sits at half the 10 V supply",
+    "node": "a",
+    "expected": 5.0,
+    "tol": 0.3
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Right midpoint b sits at half the 10 V supply",
+    "node": "b",
+    "expected": 5.0,
+    "tol": 0.3
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Bridge is balanced: differential output V(a)-V(b) is zero",
+    "node": "a",
+    "ref_node": "b",
+    "expected": 0.0,
+    "tol": 0.1
+   },
+   {
+    "type": "dc_current",
+    "description": "Each 1k/1k arm draws about 10 V / 2k = 5 mA",
+    "element": "R1",
+    "expected": 0.005,
+    "tol_pct": 10
+   }
+  ]
+ },
+ "cost_usd": 0.020564
+}

@@ -1,0 +1,42 @@
+{
+ "spec": {
+  "description": "With the logic input high the base current is IB = (5 V - 0.7 V)/4.7 k = 0.92 mA, far more than needed, so Q1 is driven hard into saturation (VCE(sat) about 0.1-0.3 V). The LED string current is then ILED = (5 V - VF - VCE(sat))/220 = (5 - 1.8 - 0.2)/220 = 13.6 mA, inside the intended 10-20 mA window. For this to happen the LED anode must face the 220 ohm resistor (node a) and its cathode must face the collector (node c), so that conventional current flows vcc -> RLED -> LED -> collector -> emitter -> ground.",
+  "analyses": {
+   "op": true
+  },
+  "assertions": [
+   {
+    "type": "dc_current",
+    "description": "LED/series-resistor branch current is in the intended 10-20 mA range",
+    "element": "RLED",
+    "expected": 0.0136,
+    "min": 0.01,
+    "max": 0.02
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Transistor is saturated: collector node sits near ground (VCE(sat) < 0.4 V)",
+    "node": "c",
+    "ref_node": "0",
+    "min": 0.0,
+    "max": 0.4
+   },
+   {
+    "type": "dc_current",
+    "description": "Base drive current from the 5 V logic input through RB is about 0.9 mA",
+    "element": "RB",
+    "expected": 0.00092,
+    "tol_pct": 20.0
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Red LED is forward biased with about 1.7-2.0 V across it (anode node a positive with respect to collector node c)",
+    "node": "a",
+    "ref_node": "c",
+    "min": 1.6,
+    "max": 2.1
+   }
+  ]
+ },
+ "cost_usd": 0.031489
+}

@@ -1,0 +1,39 @@
+{
+ "spec": {
+  "description": "Non-inverting amp: Vout = Vin(1 + R2/R1) = 0.5 V x 3.2 = 1.6 V, which needs R2/R1 = 2.2 (e.g. 22k/10k). The op-amp's virtual short forces the feedback node fb to equal the input, 0.5 V. In dB the closed-loop gain is 20*log10(3.2) = 10.1 dB, flat well below the op-amp's bandwidth, so it is checked at 1 kHz.",
+  "analyses": {
+   "op": true,
+   "ac": {
+    "start": 10,
+    "stop": 100000.0,
+    "points_per_decade": 50
+   }
+  },
+  "assertions": [
+   {
+    "type": "dc_voltage",
+    "description": "Output is 3.2 x 0.5 V = 1.6 V DC",
+    "node": "out",
+    "expected": 1.6,
+    "tol_pct": 6
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Virtual short: feedback node sits at the 0.5 V input level",
+    "node": "fb",
+    "expected": 0.5,
+    "tol": 0.04
+   },
+   {
+    "type": "ac_gain_db",
+    "description": "Mid-band closed-loop gain of 3.2 (10.1 dB) at 1 kHz",
+    "node": "out",
+    "input": "in",
+    "freq": 1000.0,
+    "expected": 10.1,
+    "tol": 0.8
+   }
+  ]
+ },
+ "cost_usd": 0.022589
+}

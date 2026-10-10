@@ -1,0 +1,51 @@
+{
+ "spec": {
+  "description": "Inverting amp gain = -R2/R1 = -47k/10k = -4.7, so |gain| in dB = 20*log10(4.7) = 13.44 dB. With a 1 Vpp (0.5 V amplitude) 1 kHz input the output should be 4.7 Vpp (2.35 V amplitude) and, since the + input is grounded and the input has no DC offset, centered on 0 V. Note the feedback resistor must return to the inverting input node for any of this to hold.",
+  "analyses": {
+   "op": false,
+   "ac": {
+    "start": 10,
+    "stop": 100000,
+    "points_per_decade": 50
+   },
+   "tran": {
+    "step": 5e-06,
+    "stop": 0.01,
+    "start": 0.005
+   }
+  },
+  "assertions": [
+   {
+    "type": "ac_gain_db",
+    "description": "Closed-loop gain magnitude at 1 kHz is 20*log10(4.7) = 13.4 dB",
+    "node": "out",
+    "input": "in",
+    "freq": 1000,
+    "expected": 13.44,
+    "tol": 0.8
+   },
+   {
+    "type": "tran_pkpk",
+    "description": "1 Vpp input produces about 4.7 Vpp at the output",
+    "node": "out",
+    "expected": 4.7,
+    "tol_pct": 8
+   },
+   {
+    "type": "tran_mean",
+    "description": "Output sine is centered on 0 V (no DC offset)",
+    "node": "out",
+    "expected": 0,
+    "tol": 0.2
+   },
+   {
+    "type": "tran_frequency",
+    "description": "Output follows the 1 kHz input frequency",
+    "node": "out",
+    "expected": 1000,
+    "tol_pct": 5
+   }
+  ]
+ },
+ "cost_usd": 0.026499
+}

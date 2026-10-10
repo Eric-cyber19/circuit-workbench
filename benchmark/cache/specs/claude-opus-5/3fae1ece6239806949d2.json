@@ -1,0 +1,33 @@
+{
+ "spec": {
+  "description": "With a two-resistor divider off 9 V, V(out) = 9*R2/(R1+R2) = 9*6.8k/(12k+6.8k) = 3.26 V, matching the ~3.3 V target. The series current is 9 V/18.8 k = 0.479 mA, comfortably under the 1 mA budget. Note that for this to hold, the bottom resistor must run from out to ground while the top resistor runs from in to out.",
+  "analyses": {
+   "op": true
+  },
+  "assertions": [
+   {
+    "type": "dc_voltage",
+    "description": "Divider output sits at about 3.3 V",
+    "node": "out",
+    "ref_node": "0",
+    "expected": 3.3,
+    "tol": 0.33
+   },
+   {
+    "type": "dc_current",
+    "description": "Total current drawn from the 9 V battery is under 1 mA (about 0.48 mA)",
+    "element": "V1",
+    "min": 0.0001,
+    "max": 0.001
+   },
+   {
+    "type": "dc_current",
+    "description": "Series current through the top resistor R1 is ~0.48 mA",
+    "element": "R1",
+    "expected": 0.000479,
+    "tol_pct": 10
+   }
+  ]
+ },
+ "cost_usd": 0.020424
+}

@@ -1,0 +1,33 @@
+{
+ "spec": {
+  "description": "With a 10 V supply and equal 1 k arms, each divider gives V = 10 x 1k/(1k+1k) = 5 V, so node a and node b both sit at 5 V. A balanced bridge therefore has V(a) - V(b) = 0 V. Tolerances of +/-0.3 V on each midpoint (6 %) allow for 5 % resistor spread, while the differential is held to +/-0.15 V since matched-ratio errors largely cancel.",
+  "analyses": {
+   "op": true
+  },
+  "assertions": [
+   {
+    "type": "dc_voltage",
+    "description": "Left midpoint a sits at half the 10 V supply",
+    "node": "a",
+    "expected": 5.0,
+    "tol": 0.3
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Right midpoint b sits at half the 10 V supply",
+    "node": "b",
+    "expected": 5.0,
+    "tol": 0.3
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Bridge is balanced: differential output between a and b is zero",
+    "node": "a",
+    "ref_node": "b",
+    "expected": 0.0,
+    "tol": 0.15
+   }
+  ]
+ },
+ "cost_usd": 0.017219
+}

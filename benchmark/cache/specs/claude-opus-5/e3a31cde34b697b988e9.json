@@ -1,0 +1,41 @@
+{
+ "spec": {
+  "description": "A red LED drops roughly 1.7-2.0 V, so the resistor must carry the remaining ~3.0-3.3 V from the 5 V rail. For 10-20 mA you need R = (5 - 1.9)/I, i.e. about 155 Ohm to 310 Ohm; the current is checked directly as I = (5 - Vf)/R. The LED anode node 'a' should sit at the forward drop (1.7-2.0 V) and the resistor/diode current should land in the 10-20 mA window.",
+  "analyses": {
+   "op": true
+  },
+  "assertions": [
+   {
+    "type": "dc_current",
+    "description": "LED current is in the safe 10-20 mA range",
+    "element": "D1",
+    "min": 0.01,
+    "max": 0.02
+   },
+   {
+    "type": "dc_current",
+    "description": "Series resistor carries the same 10-20 mA",
+    "element": "R1",
+    "min": 0.01,
+    "max": 0.02
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Red LED forward drop at node a is about 1.7-2.0 V",
+    "node": "a",
+    "ref_node": "0",
+    "min": 1.6,
+    "max": 2.1
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Supply rail is 5 V",
+    "node": "vcc",
+    "ref_node": "0",
+    "expected": 5.0,
+    "tol": 0.1
+   }
+  ]
+ },
+ "cost_usd": 0.021979
+}

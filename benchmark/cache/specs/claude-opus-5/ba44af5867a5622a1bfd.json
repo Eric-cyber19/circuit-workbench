@@ -1,0 +1,42 @@
+{
+ "spec": {
+  "description": "With the LED string fed from the 5 V rail, the series resistor sets the current: I = (5 V - V_LED - V_CE(sat)) / R = (5 - 1.8 - 0.15)/220 \\u2248 14 mA, which lands in the requested 10-20 mA window. For that to happen the resistor/LED branch must come off the vcc node and the transistor must be in hard saturation, so V(c) should sit at roughly 0.1-0.2 V, not several volts. Base drive is I_B = (5 - 0.7)/4.7k \\u2248 0.91 mA, giving a forced beta of only ~15, plenty for saturation.",
+  "analyses": {
+   "op": true
+  },
+  "assertions": [
+   {
+    "type": "dc_current",
+    "description": "LED forward current is in the intended 10-20 mA range",
+    "element": "D1",
+    "expected": 0.014,
+    "min": 0.01,
+    "max": 0.02
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Transistor is saturated: collector sits near ground (Vce < 0.4 V)",
+    "node": "c",
+    "ref_node": "0",
+    "min": 0.0,
+    "max": 0.4
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Red LED forward drop is about 1.8 V",
+    "node": "a",
+    "ref_node": "c",
+    "expected": 1.85,
+    "tol": 0.35
+   },
+   {
+    "type": "dc_current",
+    "description": "Base drive through RB is about (5 - 0.7)/4.7k = 0.91 mA",
+    "element": "RB",
+    "expected": 0.00091,
+    "tol_pct": 20.0
+   }
+  ]
+ },
+ "cost_usd": 0.031214
+}

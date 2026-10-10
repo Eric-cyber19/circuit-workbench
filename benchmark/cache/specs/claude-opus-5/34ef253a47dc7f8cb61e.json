@@ -1,0 +1,32 @@
+{
+ "spec": {
+  "description": "For an inverting summer the output is out = -Rf*(V1/R1 + V2/R2). The target out = -(V1 + 0.5*V2) requires Rf/R1 = 1 and Rf/R2 = 0.5, so with Rf = 10k the input resistors must be R1 = 10k and R2 = 20k. With V1 = 1 V and V2 = 0.5 V, out = -(1 + 0.25) = -1.25 V, the summing node sits at the virtual ground (0 V), and the current drawn from V1 is 1 V / 10k = 100 uA.",
+  "analyses": {
+   "op": true
+  },
+  "assertions": [
+   {
+    "type": "dc_voltage",
+    "description": "Output equals -(V1 + 0.5*V2) = -1.25 V",
+    "node": "out",
+    "expected": -1.25,
+    "tol": 0.07
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Summing node is held at the virtual ground (~0 V)",
+    "node": "sum",
+    "expected": 0.0,
+    "tol": 0.05
+   },
+   {
+    "type": "dc_current",
+    "description": "Unity-weight input branch draws V1/R1 = 1 V / 10 k = 100 uA from source V1",
+    "element": "V1",
+    "expected": 0.0001,
+    "tol_pct": 10
+   }
+  ]
+ },
+ "cost_usd": 0.030684
+}

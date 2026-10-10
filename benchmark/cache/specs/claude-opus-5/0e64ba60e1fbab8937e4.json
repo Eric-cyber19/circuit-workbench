@@ -1,0 +1,44 @@
+{
+ "spec": {
+  "description": "For the classic op-amp relaxation oscillator the positive-feedback divider R1/R2 sets beta = R2/(R1+R2) = 0.5, so the period is T = 2*Rt*Ct*ln((1+beta)/(1-beta)) = 2*Rt*Ct*ln 3 = 2*10k*100n*1.0986 = 2.197 ms, i.e. f = 455 Hz. The output is a square wave that slews between the comparator-mode saturation levels, within ~0.1 V of the +/-12 V rails, giving about 23.8 V peak-to-peak. Transient is run to 50 ms with measurement starting at 10 ms so the initial capacitor charge-up transient is excluded.",
+  "analyses": {
+   "op": false,
+   "tran": {
+    "step": 2e-06,
+    "stop": 0.05,
+    "start": 0.01
+   }
+  },
+  "assertions": [
+   {
+    "type": "tran_frequency",
+    "description": "Output oscillates at about 455 Hz, set by f = 1/(2*Rt*Ct*ln3)",
+    "node": "out",
+    "expected": 455,
+    "tol_pct": 10
+   },
+   {
+    "type": "tran_pkpk",
+    "description": "Square-wave output swings nearly rail-to-rail on +/-12 V supplies (~23.8 Vpp)",
+    "node": "out",
+    "expected": 23.8,
+    "tol": 1.5
+   },
+   {
+    "type": "tran_max",
+    "description": "Positive output level reaches close to the +12 V rail",
+    "node": "out",
+    "min": 11.0,
+    "max": 12.1
+   },
+   {
+    "type": "tran_min",
+    "description": "Negative output level reaches close to the -12 V rail",
+    "node": "out",
+    "min": -12.1,
+    "max": -11.0
+   }
+  ]
+ },
+ "cost_usd": 0.030919
+}

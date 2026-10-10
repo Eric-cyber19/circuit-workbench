@@ -1,0 +1,43 @@
+{
+ "spec": {
+  "description": "In a bridge rectifier two diodes conduct in series each half cycle, so the capacitor charges to Vpk - 2*Vd = 12 - ~1.5 = ~10.5 V peak, and the mean DC sits roughly half a ripple below that (~10.3-10.5 V). Ripple is dV = I/(f*C) = (10.5 V/1 k)/(120 Hz * 221 uF) = 0.0105/0.0265 = 0.40 V, comfortably under the 1 V budget. Because both halves of the 60 Hz input are used, the ripple waveform repeats at 120 Hz. Transient is measured from 0.1 s to 0.2 s so the reservoir cap is fully charged before statistics are taken.",
+  "analyses": {
+   "op": false,
+   "tran": {
+    "step": 2e-05,
+    "stop": 0.2,
+    "start": 0.1
+   }
+  },
+  "assertions": [
+   {
+    "type": "tran_mean",
+    "description": "Average DC output across the 1 k load is about 10.5 V",
+    "node": "out",
+    "expected": 10.5,
+    "tol": 0.9
+   },
+   {
+    "type": "tran_pkpk",
+    "description": "Peak-to-peak ripple on the output is under 1 V",
+    "node": "out",
+    "min": 0.05,
+    "max": 1.0
+   },
+   {
+    "type": "tran_frequency",
+    "description": "Ripple repeats at 120 Hz (full-wave, twice the 60 Hz line frequency)",
+    "node": "out",
+    "expected": 120.0,
+    "tol_pct": 8.0
+   },
+   {
+    "type": "tran_min",
+    "description": "Output never droops far below the DC level (stays above ~9.5 V)",
+    "node": "out",
+    "min": 9.3
+   }
+  ]
+ },
+ "cost_usd": 0.037629
+}

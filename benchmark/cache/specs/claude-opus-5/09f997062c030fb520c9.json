@@ -1,0 +1,42 @@
+{
+ "spec": {
+  "description": "For a first-order RC low-pass, fc = 1/(2*pi*R*C) = 1/(2*pi*1k*100n) = 1591 Hz, matching the stated ~1.6 kHz target. Well below fc the gain should be ~0 dB, and above fc the response falls at 20 dB/decade, so at 100 kHz the gain is about -20*log10(100k/1.59k) = -36 dB, comfortably beyond the required 30 dB of attenuation. Tolerances: 10 % on the cutoff frequency (component tolerances) and a simple max limit of -30 dB at 100 kHz.",
+  "analyses": {
+   "op": false,
+   "ac": {
+    "start": 10,
+    "stop": 1000000,
+    "points_per_decade": 50
+   }
+  },
+  "assertions": [
+   {
+    "type": "cutoff_freq",
+    "description": "-3 dB cutoff frequency is near 1.6 kHz",
+    "node": "out",
+    "input": "in",
+    "response": "lowpass",
+    "expected": 1591,
+    "tol_pct": 10
+   },
+   {
+    "type": "ac_gain_db",
+    "description": "Passband gain at 100 Hz is essentially unity (0 dB)",
+    "node": "out",
+    "input": "in",
+    "freq": 100,
+    "expected": 0,
+    "tol": 0.6
+   },
+   {
+    "type": "ac_gain_db",
+    "description": "At 100 kHz the signal is attenuated by at least 30 dB",
+    "node": "out",
+    "input": "in",
+    "freq": 100000,
+    "max": -30
+   }
+  ]
+ },
+ "cost_usd": 0.023174
+}

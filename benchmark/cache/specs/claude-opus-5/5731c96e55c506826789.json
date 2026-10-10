@@ -1,0 +1,33 @@
+{
+ "spec": {
+  "description": "With the transistor saturated, the LED branch sees Vcc - Vf(LED) - Vce(sat) = 5 - ~1.9 - ~0.2 = ~2.9 V across the series resistor, so for the stated 10-20 mA the resistor must be about 2.9 V / 15 mA = 190 ohm (a 150-220 ohm standard value). Base drive is (5 - 0.7)/4.7k = 0.91 mA, which with beta >= 100 is ample forced-beta (~16) to hold Q1 in saturation, so V(c) should sit at a few hundred mV. The checks therefore verify LED current in the 10-20 mA window, collector saturation voltage, and a plausible red-LED forward drop.",
+  "analyses": {
+   "op": true
+  },
+  "assertions": [
+   {
+    "type": "dc_current",
+    "description": "LED current set by the collector resistor is in the intended 10-20 mA range",
+    "element": "RLED",
+    "min": 0.009,
+    "max": 0.021
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Transistor is saturated: collector node sits below ~0.3 V with 5 V on the logic input",
+    "node": "c",
+    "ref_node": "0",
+    "max": 0.35
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Red LED is conducting with a forward drop of roughly 1.7-2.0 V",
+    "node": "a",
+    "ref_node": "c",
+    "min": 1.55,
+    "max": 2.2
+   }
+  ]
+ },
+ "cost_usd": 0.041865
+}

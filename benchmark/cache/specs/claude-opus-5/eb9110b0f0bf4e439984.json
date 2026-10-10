@@ -1,0 +1,44 @@
+{
+ "spec": {
+  "description": "For the classic op-amp astable, the positive-feedback divider R1/R2 gives beta = R2/(R1+R2) ~ 0.5, so the period is T = 2*Rt*Ct*ln((1+beta)/(1-beta)) = 2*Rt*Ct*ln3. With the stated target f = 455 Hz the period is about 2.2 ms (Rt*Ct ~ 1.0 ms, e.g. 9.9k x 99n gives 2*9.9k*99n*1.0986 = 2.16 ms -> 463 Hz, within tolerance of the 455 Hz claim). The comparator output slams between the +/-12 V rails, so the square wave should reach within ~0.1-0.2 V of each rail, giving about 23.8 V peak-to-peak. The transient window starts at 10 ms so the initial-condition startup transient is past, and runs to 40 ms to capture ~14 cycles.",
+  "analyses": {
+   "op": false,
+   "tran": {
+    "step": 5e-06,
+    "stop": 0.04,
+    "start": 0.01
+   }
+  },
+  "assertions": [
+   {
+    "type": "tran_frequency",
+    "description": "Output oscillates near 455 Hz as set by 1/(2*Rt*Ct*ln3)",
+    "node": "out",
+    "expected": 455,
+    "tol_pct": 10
+   },
+   {
+    "type": "tran_pkpk",
+    "description": "Square wave swings nearly rail-to-rail on +/-12 V supplies (~23.8 Vpp)",
+    "node": "out",
+    "expected": 23.8,
+    "tol": 1.0
+   },
+   {
+    "type": "tran_max",
+    "description": "Positive output level reaches close to the +12 V rail",
+    "node": "out",
+    "min": 11.5,
+    "max": 12.1
+   },
+   {
+    "type": "tran_min",
+    "description": "Negative output level reaches close to the -12 V rail",
+    "node": "out",
+    "min": -12.1,
+    "max": -11.5
+   }
+  ]
+ },
+ "cost_usd": 0.035179
+}

@@ -1,0 +1,51 @@
+{
+ "spec": {
+  "description": "Inverting amp gain = -R2/R1, so for -4.7 with R1 = 10 k the feedback resistor must be 47 k (the netlist's 47 ohm gives only -0.0047). |Gain| = 4.7 -> 20*log10(4.7) = 13.44 dB at 1 kHz. A 1 Vpp (0.5 V amplitude) input therefore produces 4.7 Vpp at out, inverted and centered on 0 V since both inputs are DC-referenced to ground.",
+  "analyses": {
+   "op": false,
+   "ac": {
+    "start": 10,
+    "stop": 100000,
+    "points_per_decade": 50
+   },
+   "tran": {
+    "step": 5e-06,
+    "stop": 0.01,
+    "start": 0.005
+   }
+  },
+  "assertions": [
+   {
+    "type": "ac_gain_db",
+    "description": "Midband gain magnitude at 1 kHz is 20*log10(4.7) = 13.44 dB",
+    "node": "out",
+    "input": "in",
+    "freq": 1000,
+    "expected": 13.44,
+    "tol": 1.0
+   },
+   {
+    "type": "tran_pkpk",
+    "description": "1 Vpp sine input gives about 4.7 Vpp at the output",
+    "node": "out",
+    "expected": 4.7,
+    "tol_pct": 10
+   },
+   {
+    "type": "tran_mean",
+    "description": "Output sine is centered on 0 V",
+    "node": "out",
+    "expected": 0,
+    "tol": 0.2
+   },
+   {
+    "type": "tran_frequency",
+    "description": "Output follows the 1 kHz input frequency",
+    "node": "out",
+    "expected": 1000,
+    "tol_pct": 5
+   }
+  ]
+ },
+ "cost_usd": 0.024389
+}

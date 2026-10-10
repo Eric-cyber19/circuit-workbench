@@ -1,0 +1,51 @@
+{
+ "spec": {
+  "description": "Intended gain is -R2/R1 = -4.7, so with a 1 Vpp (0.5 V amplitude) 1 kHz input the output should be 4.7 Vpp, inverted and centered on 0 V. In dB that is 20*log10(4.7) = 13.44 dB at 1 kHz. The transient window starts at 2 ms (after two full cycles) so any start-up settling is excluded; the mean output must stay near 0 V since the input has no DC offset and the non-inverting input is grounded.",
+  "analyses": {
+   "op": false,
+   "ac": {
+    "start": 10,
+    "stop": 100000,
+    "points_per_decade": 50
+   },
+   "tran": {
+    "step": 5e-06,
+    "stop": 0.005,
+    "start": 0.002
+   }
+  },
+  "assertions": [
+   {
+    "type": "ac_gain_db",
+    "description": "Closed-loop gain magnitude at 1 kHz is 20*log10(4.7) = 13.4 dB",
+    "node": "out",
+    "input": "in",
+    "freq": 1000,
+    "expected": 13.44,
+    "tol": 0.9
+   },
+   {
+    "type": "tran_pkpk",
+    "description": "1 Vpp input produces about 4.7 Vpp at the output",
+    "node": "out",
+    "expected": 4.7,
+    "tol_pct": 10
+   },
+   {
+    "type": "tran_mean",
+    "description": "Output is centered on 0 V (no DC offset)",
+    "node": "out",
+    "expected": 0,
+    "tol": 0.15
+   },
+   {
+    "type": "tran_max",
+    "description": "Output peak is about +2.35 V, i.e. well clear of the +15 V rail (not clipping)",
+    "node": "out",
+    "expected": 2.35,
+    "tol_pct": 12
+   }
+  ]
+ },
+ "cost_usd": 0.025339
+}

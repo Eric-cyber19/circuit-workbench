@@ -1,0 +1,44 @@
+{
+ "spec": {
+  "description": "For an op-amp relaxation oscillator the threshold ratio is set by the positive-feedback divider: beta = R2/(R1+R2), and f = 1/(2*Rt*Ct*ln(1+2*R2/R1)). With R1 = 10.1k and R2 = 9.58k, ln(1+2*9.58/10.1) = ln(2.897) = 1.064, and Rt*Ct = 10k*103n = 1.03 ms, giving f = 1/(2*1.03m*1.064) = 456 Hz, matching the stated 455 Hz. The output is a square wave that slams between the saturation limits, so it should swing to within ~0.1 V of the +/-12 V rails, i.e. about 23.8 V peak-to-peak. Transient is started at 10 ms so the first-cycle startup transient from the .ic is past, and runs 20 ms (~9 periods) with a 5 us step.",
+  "analyses": {
+   "op": false,
+   "tran": {
+    "step": 5e-06,
+    "stop": 0.03,
+    "start": 0.01
+   }
+  },
+  "assertions": [
+   {
+    "type": "tran_frequency",
+    "description": "Output oscillates near 455 Hz as set by f = 1/(2*Rt*Ct*ln(1+2*R2/R1))",
+    "node": "out",
+    "expected": 455,
+    "tol_pct": 10
+   },
+   {
+    "type": "tran_pkpk",
+    "description": "Nearly rail-to-rail square-wave output on +/-12 V supplies (~23.8 Vpp)",
+    "node": "out",
+    "expected": 23.8,
+    "tol_pct": 8
+   },
+   {
+    "type": "tran_max",
+    "description": "Positive output level saturates close to the +12 V rail",
+    "node": "out",
+    "expected": 11.9,
+    "tol": 0.8
+   },
+   {
+    "type": "tran_min",
+    "description": "Negative output level saturates close to the -12 V rail",
+    "node": "out",
+    "expected": -11.9,
+    "tol": 0.8
+   }
+  ]
+ },
+ "cost_usd": 0.032659
+}

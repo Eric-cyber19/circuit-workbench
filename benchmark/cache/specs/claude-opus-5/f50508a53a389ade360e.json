@@ -1,0 +1,43 @@
+{
+ "spec": {
+  "description": "For a first-order RC low-pass, fc = 1/(2*pi*R*C) = 1/(2*pi*1k*100n) = 1592 Hz, matching the stated ~1.6 kHz. Well below fc the gain should be ~0 dB (unity), and at 100 kHz the roll-off gives |H| = 1/sqrt(1+(100k/1.592k)^2) -> about -36 dB, comfortably past the 30 dB requirement. The signal must flow from the source through R1 into the out node with C1 shunting to ground, so check that R1 is wired in series from in to out.",
+  "analyses": {
+   "op": false,
+   "ac": {
+    "start": 10,
+    "stop": 1000000.0,
+    "points_per_decade": 50
+   }
+  },
+  "assertions": [
+   {
+    "type": "ac_gain_db",
+    "description": "Passband gain near unity (0 dB) at 100 Hz, well below cutoff",
+    "node": "out",
+    "input": "in",
+    "freq": 100.0,
+    "expected": 0.0,
+    "tol": 1.0
+   },
+   {
+    "type": "cutoff_freq",
+    "description": "-3 dB low-pass cutoff near 1.6 kHz",
+    "node": "out",
+    "input": "in",
+    "response": "lowpass",
+    "expected": 1592.0,
+    "tol_pct": 12.0
+   },
+   {
+    "type": "ac_gain_db",
+    "description": "At least 30 dB of attenuation at 100 kHz",
+    "node": "out",
+    "input": "in",
+    "freq": 100000.0,
+    "min": -45.0,
+    "max": -30.0
+   }
+  ]
+ },
+ "cost_usd": 0.023904
+}

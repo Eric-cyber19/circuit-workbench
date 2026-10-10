@@ -1,0 +1,41 @@
+{
+ "spec": {
+  "description": "Series RLC bandpass: f0 = 1/(2*pi*sqrt(L*C)) = 1/(2*pi*sqrt(10 mH * 1 uF)) = 1591 Hz, and the output must be taken across the resistor to ground (R from 'out' to 0), which gives exactly unity gain (0 dB) at f0. With R = 100 ohm, Q = (1/R)*sqrt(L/C) = (1/100)*sqrt(10m/1u) = 1, so well below resonance the response rolls off at +20 dB/decade: |H(100 Hz)| ~ 2*pi*f*R*C = 0.063, i.e. about -24 dB, meeting the >20 dB rejection claim. Checks: 0 dB at 1.59 kHz, peak at 1.59 kHz, and <= -20 dB at 100 Hz.",
+  "analyses": {
+   "op": false,
+   "ac": {
+    "start": 10,
+    "stop": 100000,
+    "points_per_decade": 50
+   }
+  },
+  "assertions": [
+   {
+    "type": "ac_gain_db",
+    "description": "Unity gain (0 dB) at the 1.59 kHz center frequency",
+    "node": "out",
+    "input": "in",
+    "freq": 1591.5,
+    "expected": 0,
+    "tol": 1.5
+   },
+   {
+    "type": "peak_freq",
+    "description": "Band-pass peak occurs near 1.6 kHz",
+    "node": "out",
+    "input": "in",
+    "expected": 1591.5,
+    "tol_pct": 12
+   },
+   {
+    "type": "ac_gain_db",
+    "description": "At least 20 dB of rejection at 100 Hz",
+    "node": "out",
+    "input": "in",
+    "freq": 100,
+    "max": -20
+   }
+  ]
+ },
+ "cost_usd": 0.032884
+}

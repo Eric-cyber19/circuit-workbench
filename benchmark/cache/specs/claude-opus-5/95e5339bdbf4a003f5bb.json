@@ -1,0 +1,42 @@
+{
+ "spec": {
+  "description": "A bridge rectifier conducts on both half-cycles, so the capacitor sees two diodes in series each time: Vout_peak = 12 V - 2(0.7 V) \\u2248 10.6 V, matching the stated ~10.5 V DC. Load current is about 10.5 mA, so the ripple between the 120 Hz recharge pulses is dV = I/(f*C) = 10.5 mA/(120 Hz x 220 uF) \\u2248 0.4 V, comfortably under the 1 V budget. Checks are run on a transient from 50 ms to 150 ms (several 16.7 ms line cycles after start-up) with a 20 us step so the 8.33 ms ripple period is well resolved.",
+  "analyses": {
+   "op": false,
+   "tran": {
+    "step": 2e-05,
+    "stop": 0.15,
+    "start": 0.05
+   }
+  },
+  "assertions": [
+   {
+    "type": "tran_mean",
+    "description": "Average DC output is about 10.5 V (12 V peak minus two diode drops, minus half the ripple)",
+    "node": "out",
+    "expected": 10.4,
+    "tol": 1.0
+   },
+   {
+    "type": "tran_pkpk",
+    "description": "Output ripple is under 1 V peak-to-peak with the 220 uF reservoir into 1 k",
+    "node": "out",
+    "max": 1.0
+   },
+   {
+    "type": "tran_frequency",
+    "description": "Ripple frequency is 120 Hz, confirming full-wave (both half-cycles) rectification",
+    "node": "out",
+    "expected": 120.0,
+    "tol": 12.0
+   },
+   {
+    "type": "tran_min",
+    "description": "Output never droops below about 10 V between recharge pulses",
+    "node": "out",
+    "min": 9.6
+   }
+  ]
+ },
+ "cost_usd": 0.035019
+}

@@ -1,0 +1,41 @@
+{
+ "spec": {
+  "description": "For a series RLC with the output taken across R1, the center frequency is f0 = 1/(2*pi*sqrt(L*C)) = 1/(2*pi*sqrt(10 mH * 1 uF)) = 1591 Hz, where the inductive and capacitive reactances cancel and the gain is R/R = 1 (0 dB). Q = (1/R)*sqrt(L/C) = (1/100)*sqrt(0.01/1e-6) = 1, so the skirts roll off at 20 dB/decade; at 100 Hz the capacitor dominates (1/(wC) = 1592 ohm) giving |H| = 100/sqrt(100^2+1585^2) = 0.063, i.e. about -24 dB, comfortably past the 20 dB rejection requirement. Note that any resistor placed in parallel with C1 would short the capacitor and destroy the band-pass shape.",
+  "analyses": {
+   "op": false,
+   "ac": {
+    "start": 10,
+    "stop": 100000,
+    "points_per_decade": 50
+   }
+  },
+  "assertions": [
+   {
+    "type": "peak_freq",
+    "description": "Band-pass center frequency is near 1.59 kHz",
+    "node": "out",
+    "input": "in",
+    "expected": 1591.5,
+    "tol_pct": 12
+   },
+   {
+    "type": "ac_gain_db",
+    "description": "Unity gain (0 dB) at the 1.59 kHz center frequency",
+    "node": "out",
+    "input": "in",
+    "freq": 1591.5,
+    "expected": 0,
+    "tol": 1.5
+   },
+   {
+    "type": "ac_gain_db",
+    "description": "At least 20 dB of rejection at 100 Hz",
+    "node": "out",
+    "input": "in",
+    "freq": 100,
+    "max": -20
+   }
+  ]
+ },
+ "cost_usd": 0.036299
+}

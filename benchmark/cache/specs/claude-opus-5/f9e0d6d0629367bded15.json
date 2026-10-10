@@ -1,0 +1,43 @@
+{
+ "spec": {
+  "description": "With the input high the transistor saturates (Vce(sat) < 0.3 V) and the red LED drops about 1.8-2.0 V, so the series resistor sets I = (5 V - 1.9 V - 0.2 V) / 220 ohm = 13 mA, inside the 10-20 mA target. The base drive is (5 V - 0.7 V)/4.7 k = 0.9 mA, giving a forced beta of only ~15, which is ample for saturation. Checks are therefore: LED/resistor current in the 10-20 mA window, a real forward drop across the LED (it must not be bypassed or reversed), and a saturated collector node.",
+  "analyses": {
+   "op": true
+  },
+  "assertions": [
+   {
+    "type": "dc_current",
+    "description": "LED current set by the 220 ohm series resistor is in the 10-20 mA range",
+    "element": "RLED",
+    "expected": 0.0132,
+    "min": 0.009,
+    "max": 0.021
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Red LED forward drop (node a relative to collector c) is about 1.8-2.0 V, showing current actually flows through the LED",
+    "node": "a",
+    "ref_node": "c",
+    "min": 1.6,
+    "max": 2.2
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Transistor is saturated: collector voltage below ~0.4 V with the logic input high",
+    "node": "c",
+    "ref_node": "0",
+    "min": 0.0,
+    "max": 0.4
+   },
+   {
+    "type": "dc_current",
+    "description": "Base drive through the 4.7k resistor is roughly 0.9 mA, enough to saturate the 2N3904",
+    "element": "RB",
+    "expected": 0.0009,
+    "min": 0.0005,
+    "max": 0.0015
+   }
+  ]
+ },
+ "cost_usd": 0.028434
+}

@@ -1,0 +1,46 @@
+{
+ "spec": {
+  "description": "With a 12 V rail the divider sets Vb = 12\u00b710k/(47k+10k) \u2248 2.1 V, so Ve \u2248 2.1 \u2212 0.7 = 1.4 V and Ic \u2248 Ie = 1.4 V/1k \u2248 1.4 mA; then Vc = 12 \u2212 1.4 mA\u00b74.7k \u2248 5.4 V, i.e. near mid-supply. With the emitter bypassed, gm = Ic/VT \u2248 1.4 mA/26 mV \u2248 54 mA/V and Av = gm\u00b7(RC||RL) = 54 m\u00b7(4.7k||100k \u2248 4.49k) \u2248 240 \u2248 48 dB, comfortably over the 40 dB claim. The supply node must actually sit at +12 V for any of this to hold, so that is checked too.",
+  "analyses": {
+   "op": true,
+   "ac": {
+    "start": 10,
+    "stop": 1000000.0,
+    "points_per_decade": 50
+   }
+  },
+  "assertions": [
+   {
+    "type": "dc_voltage",
+    "description": "Supply node vcc sits at +12 V with respect to ground",
+    "node": "vcc",
+    "expected": 12.0,
+    "tol": 0.3
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Collector quiescent voltage near mid-supply (~5.4 V from divider bias, Ic ~1.4 mA)",
+    "node": "c",
+    "expected": 5.6,
+    "tol": 1.6
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Emitter DC voltage about 1.4 V (sets the ~1.4 mA bias current)",
+    "node": "e",
+    "expected": 1.4,
+    "tol": 0.45
+   },
+   {
+    "type": "ac_gain_db",
+    "description": "Midband voltage gain at 1 kHz exceeds 40 dB (expected ~48 dB)",
+    "node": "out",
+    "input": "in",
+    "freq": 1000.0,
+    "min": 40.0,
+    "max": 58.0
+   }
+  ]
+ },
+ "cost_usd": 0.037019
+}

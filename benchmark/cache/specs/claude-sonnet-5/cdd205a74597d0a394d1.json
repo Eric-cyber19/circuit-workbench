@@ -1,0 +1,25 @@
+{
+ "spec": {
+  "description": "For a simple resistive divider Vout = V1*R2/(R1+R2); to hit the stated ~3.3 V target from 9 V the ratio R2/(R1+R2) should be about 0.367, and the divider current I = V1/(R1+R2) should stay below 1 mA as required. These targets are taken directly from the student's description since the netlist's resistor values may contain the error to be caught.",
+  "analyses": {
+   "op": true
+  },
+  "assertions": [
+   {
+    "type": "dc_voltage",
+    "description": "Output node should sit near the stated 3.3 V reference level",
+    "node": "out",
+    "ref_node": "0",
+    "expected": 3.3,
+    "tol": 0.4
+   },
+   {
+    "type": "dc_current",
+    "description": "Divider current drawn from the 9 V battery must stay below 1 mA as specified",
+    "element": "V1",
+    "max": 0.001
+   }
+  ]
+ },
+ "cost_usd": 0.0102456
+}

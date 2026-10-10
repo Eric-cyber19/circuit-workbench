@@ -1,0 +1,44 @@
+{
+ "spec": {
+  "description": "For the classic op-amp relaxation oscillator, the positive-feedback divider R1/R2 sets beta = 10k/(10k+10k) = 0.5, so f = 1/(2*Rt*Ct*ln((1+beta)/(1-beta))) = 1/(2*10k*100n*ln3) = 1/(2.197 ms) = 455 Hz. With the comparator output slamming to within ~0.1 V of the +/-12 V rails, V(out) should swing about +11.9 V to -11.9 V, i.e. ~23.8 Vpp. Transient is run to 40 ms with measurement starting at 10 ms so the startup transient on Ct has settled; the step (5 us) is ~1/440 of the 2.2 ms period.",
+  "analyses": {
+   "op": false,
+   "tran": {
+    "step": 5e-06,
+    "stop": 0.04,
+    "start": 0.01
+   }
+  },
+  "assertions": [
+   {
+    "type": "tran_frequency",
+    "description": "Output oscillates near 455 Hz as set by f = 1/(2*Rt*Ct*ln3)",
+    "node": "out",
+    "expected": 455.0,
+    "tol_pct": 10.0
+   },
+   {
+    "type": "tran_pkpk",
+    "description": "Output square wave is nearly rail-to-rail on +/-12 V supplies (~23.8 Vpp)",
+    "node": "out",
+    "expected": 23.8,
+    "tol_pct": 8.0
+   },
+   {
+    "type": "tran_max",
+    "description": "Positive output level reaches close to the +12 V rail",
+    "node": "out",
+    "min": 11.4,
+    "max": 12.1
+   },
+   {
+    "type": "tran_min",
+    "description": "Negative output level reaches close to the -12 V rail",
+    "node": "out",
+    "min": -12.1,
+    "max": -11.4
+   }
+  ]
+ },
+ "cost_usd": 0.031719
+}

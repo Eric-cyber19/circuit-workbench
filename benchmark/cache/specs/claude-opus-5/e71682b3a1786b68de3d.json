@@ -1,0 +1,51 @@
+{
+ "spec": {
+  "description": "For a first-order RC high-pass, fc = 1/(2\"pi\"RC) = 1/(2*pi*10k*10n) = 1591 Hz, matching the stated ~1.6 kHz. Well below fc the response rolls off at 20 dB/decade, so at 10 Hz the gain is about 20*log10(10/1591) = -44 dB, comfortably past the 40 dB rejection requirement. Well above fc the filter passes the signal with ~0 dB gain, checked at 50 kHz. The AC source must drive the filter input node (in) for any of this to hold.",
+  "analyses": {
+   "op": false,
+   "ac": {
+    "start": 1,
+    "stop": 1000000,
+    "points_per_decade": 50
+   }
+  },
+  "assertions": [
+   {
+    "type": "cutoff_freq",
+    "description": "-3 dB high-pass corner is near 1.59 kHz",
+    "node": "out",
+    "input": "in",
+    "response": "highpass",
+    "expected": 1591,
+    "tol_pct": 12
+   },
+   {
+    "type": "ac_gain_db",
+    "description": "10 Hz is attenuated by at least 40 dB",
+    "node": "out",
+    "input": "in",
+    "freq": 10,
+    "max": -40
+   },
+   {
+    "type": "ac_gain_db",
+    "description": "Passband gain at 50 kHz is essentially unity (0 dB)",
+    "node": "out",
+    "input": "in",
+    "freq": 50000,
+    "expected": 0,
+    "tol": 1
+   },
+   {
+    "type": "ac_gain_db",
+    "description": "Gain at the 1.6 kHz corner is about -3 dB",
+    "node": "out",
+    "input": "in",
+    "freq": 1600,
+    "expected": -3,
+    "tol": 1.2
+   }
+  ]
+ },
+ "cost_usd": 0.027894
+}

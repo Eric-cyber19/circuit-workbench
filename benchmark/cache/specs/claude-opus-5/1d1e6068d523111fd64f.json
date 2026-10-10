@@ -1,0 +1,39 @@
+{
+ "spec": {
+  "description": "With the intended divider (about 47k/10k from 12 V) the base sits near 2.1 V, so VE ~ 1.4 V and IC ~ 1.4 mA through RE = 1 k. The collector then rests at 12 - 1.4 mA x 4.7 k ~ 5.4 V, i.e. near mid-supply (checked as 6 V +/- 1.5 V). Small-signal gain with the emitter bypassed is (RC||RL)/re = (4.7k||100k)/(26 mV/1.4 mA) ~ 4.5k/18.5 ~ 240, or about 47 dB, comfortably over the 40 dB claim.",
+  "analyses": {
+   "op": true,
+   "ac": {
+    "start": 10,
+    "stop": 1000000,
+    "points_per_decade": 50
+   }
+  },
+  "assertions": [
+   {
+    "type": "dc_voltage",
+    "description": "Collector DC bias sits near mid-supply (~6 V of the 12 V rail)",
+    "node": "c",
+    "expected": 6.0,
+    "tol": 1.5
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Emitter is biased on at roughly 1.4 V, setting ~1.4 mA collector current",
+    "node": "e",
+    "expected": 1.4,
+    "tol": 0.6
+   },
+   {
+    "type": "ac_gain_db",
+    "description": "Midband voltage gain at 1 kHz exceeds 40 dB",
+    "node": "out",
+    "input": "in",
+    "freq": 1000.0,
+    "min": 40.0,
+    "max": 60.0
+   }
+  ]
+ },
+ "cost_usd": 0.032644
+}

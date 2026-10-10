@@ -1,0 +1,46 @@
+{
+ "spec": {
+  "description": "Divider bias: V(b) = 12*10k/(47k+10k) = 2.11 V, so V(e) = 2.11 - 0.7 = 1.4 V and IC \\u2248 IE = 1.4 V/1k = 1.4 mA. Collector sits at V(c) = 12 - 1.4 mA*4.7k \\u2248 5.4 V, i.e. near mid-supply. With the emitter fully bypassed, gm = IC/VT = 1.4 mA/25.9 mV = 54 mS and Av = gm*(RC||RL) = 54 mS*4.49k \\u2248 243 \\u2192 about 47.7 dB at 1 kHz (the 10 uF coupling caps and 100 uF bypass are well below 1 kHz in corner frequency).",
+  "analyses": {
+   "op": true,
+   "ac": {
+    "start": 10,
+    "stop": 1000000,
+    "points_per_decade": 50
+   }
+  },
+  "assertions": [
+   {
+    "type": "dc_voltage",
+    "description": "Base bias voltage set by the 47k/10k divider is about 2.1 V",
+    "node": "b",
+    "expected": 2.11,
+    "tol": 0.35
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Collector quiescent voltage near mid-supply (~5.4 V of 12 V)",
+    "node": "c",
+    "expected": 5.4,
+    "tol": 1.5
+   },
+   {
+    "type": "dc_current",
+    "description": "Collector bias current approximately 1.4 mA through RC",
+    "element": "RC",
+    "expected": 0.0014,
+    "tol_pct": 25
+   },
+   {
+    "type": "ac_gain_db",
+    "description": "Midband voltage gain at 1 kHz exceeds 40 dB",
+    "node": "out",
+    "input": "in",
+    "freq": 1000,
+    "min": 40,
+    "max": 56
+   }
+  ]
+ },
+ "cost_usd": 0.032079
+}

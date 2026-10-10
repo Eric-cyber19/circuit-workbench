@@ -1,0 +1,42 @@
+{
+ "spec": {
+  "description": "For the single-pole RC low-pass, fc = 1/(2*pi*R*C) = 1/(2*pi*1k*100n) = 1.59 kHz, matching the stated ~1.6 kHz target. In the passband (100 Hz, well below fc) the gain should be essentially 0 dB, and at 100 kHz the response rolls off at 20 dB/decade: |gain| = 1/sqrt(1+(100k/1.59k)^2) ~ 1/62.8 ~ -36 dB, comfortably past the 30 dB attenuation requirement. Note that any resistive path from out to ground much smaller than 1k would kill the passband gain entirely.",
+  "analyses": {
+   "op": false,
+   "ac": {
+    "start": 10,
+    "stop": 1000000,
+    "points_per_decade": 50
+   }
+  },
+  "assertions": [
+   {
+    "type": "cutoff_freq",
+    "description": "-3 dB cutoff frequency is near 1.6 kHz",
+    "node": "out",
+    "input": "in",
+    "response": "lowpass",
+    "expected": 1591,
+    "tol_pct": 10
+   },
+   {
+    "type": "ac_gain_db",
+    "description": "Passband gain at 100 Hz is essentially unity (0 dB)",
+    "node": "out",
+    "input": "in",
+    "freq": 100,
+    "expected": 0,
+    "tol": 1
+   },
+   {
+    "type": "ac_gain_db",
+    "description": "100 kHz is attenuated by at least 30 dB",
+    "node": "out",
+    "input": "in",
+    "freq": 100000,
+    "max": -30
+   }
+  ]
+ },
+ "cost_usd": 0.023374
+}

@@ -1,0 +1,43 @@
+{
+ "spec": {
+  "description": "A bridge rectifier puts two diode drops in series with the load each half cycle, so the peak output is Vpk - 2*Vd = 12 - 2*0.7 \u2248 10.6 V, and the capacitor-smoothed average sits just below that at ~10.4-10.5 V. Ripple for a full-wave rectifier is dV \u2248 I/(f_ripple*C) = (10.5 V/1 k)/(120 Hz*231 uF) \u2248 0.38 V, comfortably under the 1 V budget. The ripple repeats at twice the line frequency, 120 Hz. Measurement window is 150-200 ms, well after the reservoir cap has charged through the diodes in the first couple of cycles.",
+  "analyses": {
+   "op": false,
+   "tran": {
+    "step": 2e-05,
+    "stop": 0.2,
+    "start": 0.15
+   }
+  },
+  "assertions": [
+   {
+    "type": "tran_mean",
+    "description": "Average DC output across the 1 k load is about 10.5 V (12 V peak minus two diode drops)",
+    "node": "out",
+    "expected": 10.5,
+    "tol": 1.0
+   },
+   {
+    "type": "tran_pkpk",
+    "description": "Peak-to-peak ripple on the output is under 1 V",
+    "node": "out",
+    "max": 1.0
+   },
+   {
+    "type": "tran_frequency",
+    "description": "Ripple frequency is 120 Hz (full-wave, twice the 60 Hz line)",
+    "node": "out",
+    "expected": 120.0,
+    "tol_pct": 12.0
+   },
+   {
+    "type": "tran_max",
+    "description": "Output peak reaches roughly 10.6 V (12 V peak less two 0.7 V diode drops)",
+    "node": "out",
+    "expected": 10.6,
+    "tol": 1.0
+   }
+  ]
+ },
+ "cost_usd": 0.039969
+}

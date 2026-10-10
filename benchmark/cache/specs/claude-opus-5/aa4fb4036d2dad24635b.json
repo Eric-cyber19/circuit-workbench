@@ -1,0 +1,47 @@
+{
+ "spec": {
+  "description": "Divider bias: VB = 12\u00b7R2/(R1+R2) \u2248 12\u00b79.88k/55.5k \u2248 2.14 V, so VE \u2248 2.14 \u2212 0.7 \u2248 1.44 V and IC \u2248 IE = 1.44 V/1.05k \u2248 1.37 mA, giving VC = 12 \u2212 1.37 mA\u00b74.76k \u2248 5.5 V, i.e. roughly half of the 12 V supply as intended. With the emitter fully bypassed, gm = IC/VT \u2248 1.37 mA/26 mV \u2248 53 mA/V and the load is RC||RL = 4.76k||96.2k \u2248 4.54k, so Av \u2248 gm\u00b7(RC||RL) \u2248 240 \u2248 47.6 dB (inverting), comfortably over the 40 dB target. The spec therefore checks the collector sits near mid-supply (4.5\u20137.5 V), the transistor stays in the active region (VCE > 1 V), and the midband gain at 1 kHz is between 40 and 58 dB.",
+  "analyses": {
+   "op": true,
+   "ac": {
+    "start": 10,
+    "stop": 1000000,
+    "points_per_decade": 50
+   }
+  },
+  "assertions": [
+   {
+    "type": "dc_voltage",
+    "description": "Collector DC bias sits near mid-supply (~6 V on a 12 V rail)",
+    "node": "c",
+    "expected": 6.0,
+    "tol": 1.5
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Transistor biased in the active region: VCE at least 1 V",
+    "node": "c",
+    "ref_node": "e",
+    "min": 1.0
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Emitter DC voltage set by the divider, about 1.4 V",
+    "node": "e",
+    "ref_node": "0",
+    "expected": 1.44,
+    "tol": 0.45
+   },
+   {
+    "type": "ac_gain_db",
+    "description": "Midband voltage gain at 1 kHz exceeds 40 dB (expected ~48 dB)",
+    "node": "out",
+    "input": "in",
+    "freq": 1000,
+    "min": 40,
+    "max": 58
+   }
+  ]
+ },
+ "cost_usd": 0.041779
+}

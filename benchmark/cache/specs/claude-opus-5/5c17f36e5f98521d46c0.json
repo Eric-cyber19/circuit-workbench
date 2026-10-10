@@ -1,0 +1,39 @@
+{
+ "spec": {
+  "description": "With a 5.1 V Zener shunting the output, V(out) should sit at about 5.1 V. The series resistor then carries I_R1 = (12 - 5.1)/470 = 14.7 mA, the 1 k load draws 5.1/1000 = 5.1 mA, and the Zener takes the difference, I_Z = 14.7 - 5.1 = 9.6 mA, comfortably above the 1 mA minimum needed to stay in regulation.",
+  "analyses": {
+   "op": true
+  },
+  "assertions": [
+   {
+    "type": "dc_voltage",
+    "description": "Regulated output sits at about 5.1 V",
+    "node": "out",
+    "expected": 5.1,
+    "tol": 0.3
+   },
+   {
+    "type": "dc_current",
+    "description": "Zener current stays above 1 mA (still in regulation) and below ~20 mA",
+    "element": "D1",
+    "min": 0.001,
+    "max": 0.02
+   },
+   {
+    "type": "dc_current",
+    "description": "Series resistor current is (12 - 5.1)/470 = 14.7 mA",
+    "element": "R1",
+    "expected": 0.0147,
+    "tol_pct": 15
+   },
+   {
+    "type": "dc_current",
+    "description": "1 k load draws about 5.1 mA at the regulated output",
+    "element": "RL",
+    "expected": 0.0051,
+    "tol_pct": 15
+   }
+  ]
+ },
+ "cost_usd": 0.027649
+}

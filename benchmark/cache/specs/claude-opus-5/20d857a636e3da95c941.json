@@ -1,0 +1,44 @@
+{
+ "spec": {
+  "description": "For an op-amp relaxation oscillator the positive-feedback divider sets beta = R2/(R1+R2) and f = 1/(2*Rt*Ct*ln((1+beta)/(1-beta))). The stated design uses the ln(3) form, which requires beta = 0.5, i.e. the two positive-feedback resistors equal; with Rt = 10k and Ct = 100n this gives f = 1/(2*10e3*100e-9*1.0986) = 455 Hz. The output is a square wave saturating within ~0.1 V of the +/-12 V rails, so |Vout| ~ 11.9 V and Vpp ~ 23.8 V.",
+  "analyses": {
+   "op": false,
+   "tran": {
+    "step": 2e-06,
+    "stop": 0.06,
+    "start": 0.01
+   }
+  },
+  "assertions": [
+   {
+    "type": "tran_frequency",
+    "description": "Output oscillates near 455 Hz as set by f = 1/(2*Rt*Ct*ln3)",
+    "node": "out",
+    "expected": 455.0,
+    "tol_pct": 10.0
+   },
+   {
+    "type": "tran_max",
+    "description": "Output swings up to within ~0.1 V of the +12 V rail",
+    "node": "out",
+    "min": 11.5,
+    "max": 12.1
+   },
+   {
+    "type": "tran_min",
+    "description": "Output swings down to within ~0.1 V of the -12 V rail",
+    "node": "out",
+    "min": -12.1,
+    "max": -11.5
+   },
+   {
+    "type": "tran_pkpk",
+    "description": "Nearly rail-to-rail square wave: about 24 V peak-to-peak",
+    "node": "out",
+    "expected": 23.8,
+    "tol": 1.2
+   }
+  ]
+ },
+ "cost_usd": 0.036864
+}

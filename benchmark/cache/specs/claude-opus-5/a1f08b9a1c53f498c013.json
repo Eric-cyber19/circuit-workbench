@@ -1,0 +1,39 @@
+{
+ "spec": {
+  "description": "Divider bias: VB = 12 V x 10k/(47k+10k) = 2.11 V, so VE = 2.11 - 0.7 = 1.4 V and IC ~ IE = 1.4 V/1k = 1.4 mA. With RC = 4.7 k from VCC to the collector, VC = 12 - 1.4 mA x 4.7 k = 5.4 V, i.e. near mid-supply. With the emitter bypassed by CE, Av = gm(RC||RL) = (1.4 mA/26 mV) x (4.7k||100k) = 53.8 x 4.48k = 241 ~ 47.6 dB, comfortably over the 40 dB claimed.",
+  "analyses": {
+   "op": true,
+   "ac": {
+    "start": 10,
+    "stop": 1000000,
+    "points_per_decade": 50
+   }
+  },
+  "assertions": [
+   {
+    "type": "dc_voltage",
+    "description": "Collector sits near mid-supply (about 5-6 V on a 12 V rail)",
+    "node": "c",
+    "min": 4.0,
+    "max": 8.0
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Emitter voltage set by the divider: VB - VBE = 2.1 - 0.7 = 1.4 V",
+    "node": "e",
+    "expected": 1.4,
+    "tol": 0.35
+   },
+   {
+    "type": "ac_gain_db",
+    "description": "Voltage gain at 1 kHz exceeds 40 dB (expected ~47 dB with bypassed emitter)",
+    "node": "out",
+    "input": "in",
+    "freq": 1000,
+    "min": 40.0,
+    "max": 57.0
+   }
+  ]
+ },
+ "cost_usd": 0.030169
+}

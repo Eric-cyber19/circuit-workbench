@@ -1,0 +1,42 @@
+{
+ "spec": {
+  "description": "With the control input at 5 V the base current is (5 V - 0.7 V)/4.7 k = 0.91 mA, which is far more than needed to saturate a 2N3904 at ~15 mA of collector current, so Vce(sat) should sit near 0.1-0.2 V. The LED branch current is then I = (5 V - Vf(LED) - Vce(sat))/220 = (5 - 1.8 - 0.15)/220 = 13.9 mA, comfortably in the 10-20 mA target window. Note that the LED cathode must return to the transistor collector node for any current to flow at all.",
+  "analyses": {
+   "op": true
+  },
+  "assertions": [
+   {
+    "type": "dc_current",
+    "description": "LED current is in the intended 10-20 mA range (nominally ~14 mA through the 220 ohm series resistor)",
+    "element": "RLED",
+    "expected": 0.014,
+    "min": 0.01,
+    "max": 0.02
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Transistor is saturated: collector node sits below ~0.4 V with the input high",
+    "node": "c",
+    "ref_node": "0",
+    "min": 0.0,
+    "max": 0.4
+   },
+   {
+    "type": "dc_current",
+    "description": "Base drive current is about (5 V - 0.7 V)/4.7k = 0.91 mA",
+    "element": "RB",
+    "expected": 0.00091,
+    "tol_pct": 20
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Red LED is forward conducting, dropping roughly 1.8 V from its anode to the collector node",
+    "node": "a",
+    "ref_node": "c",
+    "expected": 1.8,
+    "tol": 0.35
+   }
+  ]
+ },
+ "cost_usd": 0.030849
+}

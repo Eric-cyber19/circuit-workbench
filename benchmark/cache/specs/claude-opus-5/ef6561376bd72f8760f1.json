@@ -1,0 +1,51 @@
+{
+ "spec": {
+  "description": "Inverting amp: Vout/Vin = -R2/R1 = -47k/10k = -4.7, so |gain| in dB = 20*log10(4.7) = 13.44 dB at 1 kHz (well inside the op-amp bandwidth). A 1 Vpp (0.5 V amplitude) input therefore gives 4.7 Vpp out, i.e. +/-2.35 V peaks centered on 0 V, since the non-inverting input must sit at ground. AC sweep 10 Hz-100 kHz; transient uses 5 us steps and measures after 2 ms (2 periods) so the output has settled.",
+  "analyses": {
+   "op": false,
+   "ac": {
+    "start": 10,
+    "stop": 100000,
+    "points_per_decade": 50
+   },
+   "tran": {
+    "step": 5e-06,
+    "stop": 0.005,
+    "start": 0.002
+   }
+  },
+  "assertions": [
+   {
+    "type": "ac_gain_db",
+    "description": "Closed-loop gain at 1 kHz is 20*log10(4.7) = 13.4 dB",
+    "node": "out",
+    "input": "in",
+    "freq": 1000,
+    "expected": 13.44,
+    "tol": 1.0
+   },
+   {
+    "type": "tran_pkpk",
+    "description": "1 Vpp input produces about 4.7 Vpp at the output",
+    "node": "out",
+    "expected": 4.7,
+    "tol_pct": 10
+   },
+   {
+    "type": "tran_mean",
+    "description": "Output is centered on 0 V (no DC offset)",
+    "node": "out",
+    "expected": 0,
+    "tol": 0.15
+   },
+   {
+    "type": "tran_max",
+    "description": "Positive peak of the output is about +2.35 V",
+    "node": "out",
+    "expected": 2.35,
+    "tol_pct": 10
+   }
+  ]
+ },
+ "cost_usd": 0.030714
+}

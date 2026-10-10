@@ -1,0 +1,51 @@
+{
+ "spec": {
+  "description": "Inverting amp gain = -R2/R1 = -47k/10k = -4.7, so a 0.5 V amplitude (1 Vpp) 1 kHz input gives |Av|=4.7 \u2192 4.7 Vpp output, centered at 0 V since no DC offset and no bias current issues. AC gain in dB = 20*log10(4.7) \u2248 13.4 dB at 1 kHz. Transient window spans several periods (1 ms period) with settle time before measuring.",
+  "analyses": {
+   "op": false,
+   "ac": {
+    "start": 10,
+    "stop": 100000,
+    "points_per_decade": 50
+   },
+   "tran": {
+    "step": 5e-06,
+    "stop": 0.005,
+    "start": 0.002
+   }
+  },
+  "assertions": [
+   {
+    "type": "ac_gain_db",
+    "description": "Inverting gain magnitude at 1 kHz should be ~13.4 dB (|Av|=4.7)",
+    "node": "out",
+    "input": "in",
+    "freq": 1000,
+    "expected": 13.44,
+    "tol": 1.0
+   },
+   {
+    "type": "tran_pkpk",
+    "description": "Output peak-to-peak amplitude should be about 4.7 Vpp (gain -4.7 on 1 Vpp input)",
+    "node": "out",
+    "expected": 4.7,
+    "tol_pct": 10
+   },
+   {
+    "type": "tran_mean",
+    "description": "Output should be centered on 0 V with no DC offset",
+    "node": "out",
+    "expected": 0,
+    "tol": 0.15
+   },
+   {
+    "type": "tran_frequency",
+    "description": "Output frequency should match the 1 kHz input",
+    "node": "out",
+    "expected": 1000,
+    "tol_pct": 5
+   }
+  ]
+ },
+ "cost_usd": 0.015624
+}

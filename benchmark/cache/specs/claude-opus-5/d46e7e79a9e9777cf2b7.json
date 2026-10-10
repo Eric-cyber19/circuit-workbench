@@ -1,0 +1,39 @@
+{
+ "spec": {
+  "description": "For an inverting summer with feedback Rf = 10k, the output is V_out = -(Rf/R1\u00b7V1 + Rf/R2\u00b7V2) = -(10k/10k\u00b71 V + 10k/20k\u00b70.5 V) = -(1 + 0.25) = -1.25 V. The inverting input (node sum) is held at the virtual-ground potential of the grounded + input, i.e. ~0 V. This requires the op-amp to be powered from a positive rail on vcc (+12 V) and a negative rail on vee (-12 V) so that -1.25 V is well inside the linear range.",
+  "analyses": {
+   "op": true
+  },
+  "assertions": [
+   {
+    "type": "dc_voltage",
+    "description": "Output equals -(V1 + 0.5*V2) = -1.25 V",
+    "node": "out",
+    "expected": -1.25,
+    "tol": 0.07
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Summing node sits at virtual ground (~0 V)",
+    "node": "sum",
+    "expected": 0.0,
+    "tol": 0.05
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Positive supply rail node vcc is at +12 V",
+    "node": "vcc",
+    "expected": 12.0,
+    "tol": 0.6
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Negative supply rail node vee is at -12 V",
+    "node": "vee",
+    "expected": -12.0,
+    "tol": 0.6
+   }
+  ]
+ },
+ "cost_usd": 0.029034
+}

@@ -1,0 +1,41 @@
+{
+ "spec": {
+  "description": "Series RLC band-pass with the output taken across the resistor: f0 = 1/(2*pi*sqrt(L*C)) = 1/(2*pi*sqrt(10 mH * 1 uF)) = 1591 Hz, and Q = (1/R)*sqrt(L/C) = (1/100)*sqrt(10 mH/1 uF) = 1, so the peak gain is unity (0 dB) at f0. At 100 Hz the transfer function jwRC/(1 - w^2LC + jwRC) gives |H| = 0.063, i.e. about -24 dB, comfortably past the 20 dB rejection requirement. The output node must sit across R1 with L and C in series from the source, so the resistor sees the full series current.",
+  "analyses": {
+   "op": false,
+   "ac": {
+    "start": 10,
+    "stop": 100000,
+    "points_per_decade": 50
+   }
+  },
+  "assertions": [
+   {
+    "type": "peak_freq",
+    "description": "Band-pass center frequency near 1.6 kHz",
+    "node": "out",
+    "input": "in",
+    "expected": 1591,
+    "tol_pct": 10
+   },
+   {
+    "type": "ac_gain_db",
+    "description": "Unity gain (0 dB) at the 1.6 kHz center frequency",
+    "node": "out",
+    "input": "in",
+    "freq": 1591,
+    "expected": 0,
+    "tol": 1.5
+   },
+   {
+    "type": "ac_gain_db",
+    "description": "At least 20 dB of rejection at 100 Hz",
+    "node": "out",
+    "input": "in",
+    "freq": 100,
+    "max": -20
+   }
+  ]
+ },
+ "cost_usd": 0.031284
+}

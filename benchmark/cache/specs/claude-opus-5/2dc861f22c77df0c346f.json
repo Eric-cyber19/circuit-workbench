@@ -1,0 +1,33 @@
+{
+ "spec": {
+  "description": "The LED should sit in series with R1: current flows V1 -> R1 -> node a -> D1 -> ground. A red LED drops about 1.8-2.0 V, so the resistor sees 5 - 1.8 = 3.2 V and with 220 ohm gives I = 3.2/220 = 14.5 mA, comfortably inside the 10-20 mA target. Node a (the LED anode) should therefore sit at roughly the LED forward voltage, ~1.8 V, not at 0 V or 5 V.",
+  "analyses": {
+   "op": true
+  },
+  "assertions": [
+   {
+    "type": "dc_current",
+    "description": "LED current is in the safe 10-20 mA range",
+    "element": "D1",
+    "min": 0.01,
+    "max": 0.02
+   },
+   {
+    "type": "dc_current",
+    "description": "The same current flows through the series current-limiting resistor R1",
+    "element": "R1",
+    "min": 0.01,
+    "max": 0.02
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Node a (LED anode) sits at the red LED forward drop, about 1.8 V",
+    "node": "a",
+    "ref_node": "0",
+    "expected": 1.8,
+    "tol": 0.3
+   }
+  ]
+ },
+ "cost_usd": 0.020639
+}

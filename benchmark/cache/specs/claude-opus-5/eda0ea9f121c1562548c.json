@@ -1,0 +1,39 @@
+{
+ "spec": {
+  "description": "With a 12 V source feeding a 470 \\u03a9 series resistor into a 5.1 V Zener, the output should sit at the Zener knee, ~5.1 V. Total series current is (12 - 5.1)/470 = 14.7 mA; the 1 k load takes 5.1/1000 = 5.1 mA, leaving about 9.6 mA through the Zener, comfortably above the 1 mA minimum needed to stay in regulation. The spec therefore checks the 5.1 V output, the ~5.1 mA load current, and that the Zener current is at least 1 mA (and not so large that the resistor is undersized).",
+  "analyses": {
+   "op": true
+  },
+  "assertions": [
+   {
+    "type": "dc_voltage",
+    "description": "Regulated output is about 5.1 V",
+    "node": "out",
+    "expected": 5.1,
+    "tol": 0.35
+   },
+   {
+    "type": "dc_current",
+    "description": "Zener keeps at least 1 mA of holding current (and stays under ~20 mA)",
+    "element": "D1",
+    "min": 0.001,
+    "max": 0.02
+   },
+   {
+    "type": "dc_current",
+    "description": "1 k load draws about 5.1 mA at the regulated output",
+    "element": "RL",
+    "expected": 0.0051,
+    "tol_pct": 10
+   },
+   {
+    "type": "dc_current",
+    "description": "Total current drawn from the 12 V supply is about 14.7 mA (series resistor sets it)",
+    "element": "V1",
+    "expected": 0.0147,
+    "tol_pct": 15
+   }
+  ]
+ },
+ "cost_usd": 0.030099
+}

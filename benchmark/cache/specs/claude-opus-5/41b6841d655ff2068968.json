@@ -1,0 +1,44 @@
+{
+ "spec": {
+  "description": "For an op-amp relaxation oscillator the period is set by Rt*Ct and the positive-feedback divider: f = 1/(2*Rt*Ct*ln((1+beta)/(1-beta))) with beta = R2/(R1+R2). The stated 455 Hz corresponds to beta = 0.5 (equal positive-feedback resistors), giving ln(3) = 1.0986 and f = 1/(2*10k*100n*1.0986) = 455 Hz. The comparator output slams to the rails, so V(out) should swing about +/-11.9 V (23.8 V peak-to-peak) on +/-12 V supplies.",
+  "analyses": {
+   "op": false,
+   "tran": {
+    "step": 2e-06,
+    "stop": 0.05,
+    "start": 0.02
+   }
+  },
+  "assertions": [
+   {
+    "type": "tran_frequency",
+    "description": "Output oscillates near 455 Hz as set by 1/(2*Rt*Ct*ln3)",
+    "node": "out",
+    "expected": 455,
+    "tol_pct": 10
+   },
+   {
+    "type": "tran_pkpk",
+    "description": "Nearly rail-to-rail square wave: ~23.8 V peak-to-peak on +/-12 V rails",
+    "node": "out",
+    "expected": 23.8,
+    "tol": 1.2
+   },
+   {
+    "type": "tran_max",
+    "description": "Positive output level reaches close to the +12 V rail",
+    "node": "out",
+    "min": 11.0,
+    "max": 12.05
+   },
+   {
+    "type": "tran_min",
+    "description": "Negative output level reaches close to the -12 V rail",
+    "node": "out",
+    "min": -12.05,
+    "max": -11.0
+   }
+  ]
+ },
+ "cost_usd": 0.034214
+}

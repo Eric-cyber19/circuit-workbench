@@ -1,0 +1,39 @@
+{
+ "spec": {
+  "description": "Non-inverting amp: Vout = Vin*(1 + R2/R1) = 0.5 V * 3.2 = 1.6 V DC. Negative feedback forces the inverting node (fb) to track the input, so V(fb) should equal 0.5 V. The small-signal gain is the same 3.2 V/V = 20*log10(3.2) = 10.1 dB, flat well below the op-amp's bandwidth (checked at 1 kHz). Note 1 + 21.1k/9.75k = 3.16, so the resistor pair should give 3.2 within tolerance; targets are taken from the stated gain of 3.2.",
+  "analyses": {
+   "op": true,
+   "ac": {
+    "start": 10,
+    "stop": 100000,
+    "points_per_decade": 50
+   }
+  },
+  "assertions": [
+   {
+    "type": "dc_voltage",
+    "description": "0.5 V DC input amplified by 3.2 gives 1.6 V at the output",
+    "node": "out",
+    "expected": 1.6,
+    "tol": 0.12
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Feedback node sits at the input voltage (virtual short) = 0.5 V",
+    "node": "fb",
+    "expected": 0.5,
+    "tol": 0.03
+   },
+   {
+    "type": "ac_gain_db",
+    "description": "Mid-band small-signal gain of 3.2 V/V = 10.1 dB at 1 kHz",
+    "node": "out",
+    "input": "in",
+    "freq": 1000,
+    "expected": 10.1,
+    "tol": 0.7
+   }
+  ]
+ },
+ "cost_usd": 0.024659
+}

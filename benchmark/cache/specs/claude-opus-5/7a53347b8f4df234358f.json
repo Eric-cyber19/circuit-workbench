@@ -1,0 +1,32 @@
+{
+ "spec": {
+  "description": "For an inverting summer the output is out = -(Rf/R1)*V1 - (Rf/R2)*V2, so the stated gains require Rf/R1 = 1 and Rf/R2 = 0.5 (e.g. Rf = 10 k, R1 = 10 k, R2 = 20 k). With V1 = 1 V and V2 = 0.5 V that gives out = -(1*1 + 0.5*0.5) = -1.25 V. The summing node is a virtual ground held within a few millivolts of 0 V by the op-amp feedback, which is the easiest way to see whether the resistor ratios are the only thing in question.",
+  "analyses": {
+   "op": true
+  },
+  "assertions": [
+   {
+    "type": "dc_voltage",
+    "description": "Output equals -(V1 + 0.5*V2) = -1.25 V",
+    "node": "out",
+    "expected": -1.25,
+    "tol": 0.07
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Inverting input is a virtual ground (near 0 V)",
+    "node": "sum",
+    "expected": 0.0,
+    "tol": 0.01
+   },
+   {
+    "type": "dc_current",
+    "description": "Input branch from V1 carries Rf-scaled current of about 1 V / 10 k = 100 uA, i.e. well below 1 mA",
+    "element": "V1",
+    "expected": 0.0001,
+    "tol_pct": 15.0
+   }
+  ]
+ },
+ "cost_usd": 0.026584
+}

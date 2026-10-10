@@ -1,0 +1,42 @@
+{
+ "spec": {
+  "description": "For a first-order RC low-pass, fc = 1/(2*pi*R*C) = 1/(2*pi*1k*100n) = 1.59 kHz, matching the stated ~1.6 kHz target. Well below fc the gain is flat at 0 dB (V(out)/V(in) = 1), and at 100 kHz the gain is 1/sqrt(1+(100k/1.59k)^2) = -36 dB, comfortably past the 30 dB attenuation requirement. The AC sweep runs 10 Hz to 1 MHz at 50 points/decade so both the corner and the 100 kHz point are well resolved; note the source must drive the filter input node for any of this to be measurable.",
+  "analyses": {
+   "op": false,
+   "ac": {
+    "start": 10,
+    "stop": 1000000.0,
+    "points_per_decade": 50
+   }
+  },
+  "assertions": [
+   {
+    "type": "cutoff_freq",
+    "description": "-3 dB cutoff frequency is near 1.6 kHz (1/(2*pi*1k*100n) = 1.59 kHz)",
+    "node": "out",
+    "input": "in",
+    "response": "lowpass",
+    "expected": 1591.0,
+    "tol_pct": 12
+   },
+   {
+    "type": "ac_gain_db",
+    "description": "Passband gain at 100 Hz is essentially unity (0 dB)",
+    "node": "out",
+    "input": "in",
+    "freq": 100,
+    "expected": 0.0,
+    "tol": 0.7
+   },
+   {
+    "type": "ac_gain_db",
+    "description": "100 kHz is attenuated by at least 30 dB (ideal single pole gives about -36 dB)",
+    "node": "out",
+    "input": "in",
+    "freq": 100000.0,
+    "max": -30.0
+   }
+  ]
+ },
+ "cost_usd": 0.025029
+}

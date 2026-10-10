@@ -1,0 +1,41 @@
+{
+ "spec": {
+  "description": "For a series RLC with the output taken across R, f0 = 1/(2*pi*sqrt(L*C)) and the gain at f0 is exactly unity (0 dB) since the L and C reactances cancel and all of Vin appears across R. With the stated center of ~1.6 kHz and Q = (1/R)*sqrt(L/C) = 1, the response falls off at 6 dB/octave below f0: at 100 Hz, |H| ~ (f/f0)/Q = 0.063, i.e. about -24 dB, which satisfies the >=20 dB rejection claim. Targets are taken from the description (1.6 kHz center, 0 dB peak, <=-20 dB at 100 Hz), not from the individual L, C, R values.",
+  "analyses": {
+   "op": false,
+   "ac": {
+    "start": 10,
+    "stop": 100000,
+    "points_per_decade": 50
+   }
+  },
+  "assertions": [
+   {
+    "type": "peak_freq",
+    "description": "Band-pass center frequency is near 1.6 kHz",
+    "node": "out",
+    "input": "in",
+    "expected": 1600,
+    "tol_pct": 12
+   },
+   {
+    "type": "ac_gain_db",
+    "description": "Unity gain (0 dB) at the 1.6 kHz center frequency",
+    "node": "out",
+    "input": "in",
+    "freq": 1600,
+    "expected": 0,
+    "tol": 1.5
+   },
+   {
+    "type": "ac_gain_db",
+    "description": "At least 20 dB of rejection at 100 Hz",
+    "node": "out",
+    "input": "in",
+    "freq": 100,
+    "max": -20
+   }
+  ]
+ },
+ "cost_usd": 0.032459
+}

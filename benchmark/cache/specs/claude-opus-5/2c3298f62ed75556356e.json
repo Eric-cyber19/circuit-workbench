@@ -1,0 +1,39 @@
+{
+ "spec": {
+  "description": "Non-inverting amp gain = 1 + R2/R1 = 1 + 22k/10k = 3.2, so a 0.5 V DC input gives V(out) = 0.5 x 3.2 = 1.6 V, and negative feedback forces V(fb) = V(in) = 0.5 V. In dB the closed-loop gain is 20*log10(3.2) = 10.1 dB, flat well below the op-amp's bandwidth; both rails must be referenced to ground for this to hold.",
+  "analyses": {
+   "op": true,
+   "ac": {
+    "start": 1,
+    "stop": 100000,
+    "points_per_decade": 50
+   }
+  },
+  "assertions": [
+   {
+    "type": "dc_voltage",
+    "description": "Output is 3.2 x 0.5 V = 1.6 V DC",
+    "node": "out",
+    "expected": 1.6,
+    "tol": 0.1
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Feedback node sits at the input voltage (0.5 V) due to the virtual short",
+    "node": "fb",
+    "expected": 0.5,
+    "tol": 0.05
+   },
+   {
+    "type": "ac_gain_db",
+    "description": "Mid-band small-signal gain of 3.2 V/V = 10.1 dB at 1 kHz",
+    "node": "out",
+    "input": "in",
+    "freq": 1000,
+    "expected": 10.1,
+    "tol": 0.8
+   }
+  ]
+ },
+ "cost_usd": 0.023514
+}

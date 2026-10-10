@@ -1,0 +1,51 @@
+{
+ "spec": {
+  "description": "Gain is set by -R2/R1; the description fixes |Av| = 4.7, so the output should be 20\u00b7log10(4.7) = 13.44 dB at 1 kHz. With a 1 Vpp (0.5 V amplitude) sine input, the output is 4.7 Vpp centered on 0 V, since the non-inverting input is grounded and the inverting node is held at a virtual ground (~0 V). Transient is measured from 2 ms (after 2 full 1 kHz periods) with a 5 \u00b5s step (1/200 of the 1 ms period).",
+  "analyses": {
+   "op": true,
+   "ac": {
+    "start": 10,
+    "stop": 100000.0,
+    "points_per_decade": 50
+   },
+   "tran": {
+    "step": 5e-06,
+    "stop": 0.005,
+    "start": 0.002
+   }
+  },
+  "assertions": [
+   {
+    "type": "ac_gain_db",
+    "description": "Midband gain at 1 kHz is 4.7 V/V = 13.44 dB",
+    "node": "out",
+    "input": "in",
+    "freq": 1000.0,
+    "expected": 13.44,
+    "tol": 0.8
+   },
+   {
+    "type": "tran_pkpk",
+    "description": "1 Vpp input produces about 4.7 Vpp at the output",
+    "node": "out",
+    "expected": 4.7,
+    "tol_pct": 8
+   },
+   {
+    "type": "tran_mean",
+    "description": "Output swing is centered on 0 V",
+    "node": "out",
+    "expected": 0.0,
+    "tol": 0.15
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Inverting input sits at the virtual ground (~0 V) with no DC input",
+    "node": "inv",
+    "expected": 0.0,
+    "tol": 0.05
+   }
+  ]
+ },
+ "cost_usd": 0.029689
+}

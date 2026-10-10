@@ -1,0 +1,41 @@
+{
+ "spec": {
+  "description": "For a series RLC band-pass taken across the resistor, f0 = 1/(2*pi*sqrt(L*C)) = 1/(2*pi*sqrt(10mH*1uF)) = 1591 Hz, and at f0 the reactances cancel so the output equals the input (0 dB) regardless of R. At 100 Hz the net reactance is wL - 1/(wC) = 6.3 - 1592 = -1585 ohm, so |H| = 100/sqrt(100^2+1585^2) = 0.063, i.e. about -24 dB, which satisfies the >=20 dB rejection claim. The signal path must be V1 -> L1 -> C1 -> out with R1 from out to ground; the output is taken across R1.",
+  "analyses": {
+   "op": false,
+   "ac": {
+    "start": 10,
+    "stop": 100000,
+    "points_per_decade": 50
+   }
+  },
+  "assertions": [
+   {
+    "type": "peak_freq",
+    "description": "Band-pass center frequency near 1.59 kHz",
+    "node": "out",
+    "input": "in",
+    "expected": 1591,
+    "tol_pct": 10
+   },
+   {
+    "type": "ac_gain_db",
+    "description": "Unity gain (0 dB) at the 1.59 kHz center frequency",
+    "node": "out",
+    "input": "in",
+    "freq": 1591,
+    "expected": 0,
+    "tol": 1.5
+   },
+   {
+    "type": "ac_gain_db",
+    "description": "At least 20 dB of rejection at 100 Hz",
+    "node": "out",
+    "input": "in",
+    "freq": 100,
+    "max": -20
+   }
+  ]
+ },
+ "cost_usd": 0.056088
+}

@@ -1,0 +1,31 @@
+{
+ "spec": {
+  "description": "For a two-resistor divider off 9 V, V(out) = 9*R2/(R1+R2); with the intended 12 k / 6.8 k pair this gives 9*6.8/18.8 = 3.26 V, which is the ~3.3 V target. The total divider current is 9 V / 18.8 k = 479 uA, comfortably under the 1 mA budget (and large enough that the node is a stiff reference). I check V(out) to +/-0.3 V and the current through R1 as the divider's quiescent draw.",
+  "analyses": {
+   "op": true
+  },
+  "assertions": [
+   {
+    "type": "dc_voltage",
+    "description": "Output node sits at about 3.3 V",
+    "node": "out",
+    "ref_node": "0",
+    "expected": 3.3,
+    "tol": 0.3
+   },
+   {
+    "type": "dc_current",
+    "description": "Divider current through R1 is below the 1 mA budget",
+    "element": "R1",
+    "max": 0.001
+   },
+   {
+    "type": "dc_current",
+    "description": "Divider still draws enough current (>100 uA) to form a stiff reference",
+    "element": "R1",
+    "min": 0.0001
+   }
+  ]
+ },
+ "cost_usd": 0.021059
+}

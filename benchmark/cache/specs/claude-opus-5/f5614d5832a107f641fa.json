@@ -1,0 +1,36 @@
+{
+ "spec": {
+  "description": "With a 12 V peak input, a bridge puts two diode drops in series with the load, so the capacitor charges to about 12 - 2(0.7) = 10.6 V peak and the DC average sits a few hundred mV below that, ~10.5 V. Ripple for a full-wave rectifier is dV = I/(2*f_line*C) = (10.5 V/1 k)/(2*60*220u) = 0.40 V, comfortably under the 1 V budget, and the ripple repeats at 2*60 = 120 Hz. The transient window starts at 1.4 s so the 0.22 s load time constant has fully settled before measuring.",
+  "analyses": {
+   "op": false,
+   "tran": {
+    "step": 2e-05,
+    "stop": 1.5,
+    "start": 1.4
+   }
+  },
+  "assertions": [
+   {
+    "type": "tran_mean",
+    "description": "Average DC output is about 10.5 V (12 V peak minus two diode drops)",
+    "node": "out",
+    "expected": 10.5,
+    "tol": 0.8
+   },
+   {
+    "type": "tran_pkpk",
+    "description": "Peak-to-peak ripple on the output is under 1 V",
+    "node": "out",
+    "max": 1.0
+   },
+   {
+    "type": "tran_frequency",
+    "description": "Ripple frequency is 120 Hz (full-wave rectification of 60 Hz)",
+    "node": "out",
+    "expected": 120.0,
+    "tol_pct": 8.0
+   }
+  ]
+ },
+ "cost_usd": 0.039254
+}
