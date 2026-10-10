@@ -27,7 +27,7 @@ netlist + intent ─► spec ─► ngspice ─► assertion results ─► diag
 |---|---|---|
 | 1 | Netlist parser, ngspice runner, spec checker, static checks, edit ops, CLI | ✅ done |
 | 2 | Fault injector + benchmark set + rules-only baseline + oracle search reference | ✅ done |
-| 3 | LLM spec compiler, diagnosis, verify-and-retry fix loop, ablations | |
+| 3 | LLM spec compiler, diagnosis, verify-and-retry fix loop, ablations | ✅ done |
 | 4 | 3D frontend (React Three Fiber): node height = voltage, current particles, fault glow | |
 | 5 | Results table, demo GIF, deploy | |
 
@@ -62,8 +62,16 @@ suspect components, and optionally a fix as structured edits. The grader then me
 
 Results, with 95 % confidence intervals, are in [benchmark/RESULTS.md](benchmark/RESULTS.md).
 
-Diagnosers so far:
+Diagnosers:
 
+* **`llm_sim`** (the workbench itself): Claude compiles the description into a spec, ngspice
+  checks it, Claude diagnoses from the *measured* discrepancies and proposes a fix as
+  structured edits, the fix is re-simulated, and failures are fed back for up to three
+  attempts. The first attempt's fix is graded too, which gives the "no verify-and-retry"
+  ablation from the same run.
+* **`llm_spec_search`**: Claude only writes the spec; repair search does the rest.
+* **`llm_only`**: Claude reads the netlist and description with no simulator at all. This
+  isolates what simulation adds.
 * **`rules`**: the no-AI baseline. Static topology checks plus physics sanity checks on
   the simulated operating point (dark LED, part dissipating watts, op-amp pinned to a
   rail, transistor in cutoff). It catches every open connection but almost no wrong

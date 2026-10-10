@@ -73,11 +73,17 @@ def _api_key() -> str | None:
     return None
 
 
+# A typical call takes 10-60 s. The SDK default (10 min per attempt, retried) let a dropped
+# connection stall a benchmark run for over 20 minutes; fail fast and retry instead.
+REQUEST_TIMEOUT = anthropic.Timeout(240.0, connect=15.0)
+
+
 def make_client() -> anthropic.Anthropic:
     key = _api_key()
+    opts = {"max_retries": 3, "timeout": REQUEST_TIMEOUT}
     if key:
-        return anthropic.Anthropic(api_key=key, max_retries=5)
-    return anthropic.Anthropic(max_retries=5)  # SDK default credential chain
+        return anthropic.Anthropic(api_key=key, **opts)
+    return anthropic.Anthropic(**opts)  # SDK default credential chain
 
 
 def credentials_available() -> bool:

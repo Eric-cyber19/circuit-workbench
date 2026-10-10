@@ -86,3 +86,23 @@ def test_grading_rejects_a_fix_that_does_not_work():
     wrong = Diagnosis(True, ["R1"], [Edit("set_value", ref="R1", value="1")])
     rec = grade_case(case, wrong, c)
     assert not rec["top1"] and not rec["fix_pass"] and not rec["fix_exact"]
+
+
+@needs_sim
+def test_benchmark_checkpoint_resumes_without_rerunning(tmp_path):
+    from workbench.bench.evaluate import run_benchmark
+
+    ids = ["voltage_divider/clean-0", "led_driver/reversed-1", "rc_lowpass/open-1"]
+    ckpt = tmp_path / "run.partial.jsonl"
+    first = run_benchmark(RulesDiagnoser(), ids=ids, checkpoint=ckpt, log=lambda *_: None)
+    assert len(ckpt.read_text().splitlines()) == 3
+
+    class MustNotRun:
+        name, uses_spec = "rules", False
+
+        def diagnose(self, case):
+            raise AssertionError("resumed case was re-diagnosed")
+
+    second = run_benchmark(MustNotRun(), ids=ids, checkpoint=ckpt, log=lambda *_: None)
+    assert [r["id"] for r in second["records"]] == [r["id"] for r in first["records"]]
+    assert second["summary"] == first["summary"]

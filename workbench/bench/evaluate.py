@@ -15,10 +15,11 @@ from __future__ import annotations
 
 import json
 import math
+import threading
 import time
 import traceback
 from collections import defaultdict
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 from ..diagnose.base import CaseInput, Diagnoser, Diagnosis
@@ -89,7 +90,8 @@ def _grade_fix(fix, circuit: Circuit, spec, original: Circuit | None) -> tuple[b
 
 
 def run_benchmark(diagnoser: Diagnoser, split: str = "all", workers: int = 4,
-                  limit: int | None = None, ids: list[str] | None = None, log=print) -> dict:
+                  limit: int | None = None, ids: list[str] | None = None,
+                  checkpoint: Path | None = None, log=print) -> dict:
     cases = [c for c in load_cases() if split == "all" or c["split"] == split]
     if ids:
         cases = [c for c in cases if c["id"] in set(ids)]
@@ -113,14 +115,34 @@ def run_benchmark(diagnoser: Diagnoser, split: str = "all", workers: int = 4,
         rec["seconds"] = round(time.time() - t0, 2)
         return rec
 
-    t0 = time.time()
-    records = []
-    with ThreadPoolExecutor(workers) as pool:
-        for i, rec in enumerate(pool.map(run_one, cases), 1):
-            records.append(rec)
-            if i % 25 == 0 or i == len(cases):
-                log(f"  {i}/{len(cases)} cases  ({time.time() - t0:.0f}s)")
+    # Checkpointing: every finished case is appended to a JSONL file immediately, and a
+    # rerun skips cases already there. A crash, hang or Ctrl-C then costs at most the cases
+    # in flight, not the whole run (which matters when each case costs API money).
+    done: dict[str, dict] = {}
+    if checkpoint and checkpoint.exists():
+        for line in checkpoint.read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                rec = json.loads(line)
+                done[rec["id"]] = rec
+        log(f"  resuming: {len(done)} cases already done in {checkpoint.name}")
+    todo = [c for c in cases if c["id"] not in done]
+    lock = threading.Lock()
 
+    t0 = time.time()
+    records = [done[c["id"]] for c in cases if c["id"] in done]
+    with ThreadPoolExecutor(workers) as pool:
+        futures = [pool.submit(run_one, c) for c in todo]
+        for i, fut in enumerate(as_completed(futures), 1):
+            rec = fut.result()
+            records.append(rec)
+            if checkpoint and not rec.get("error"):  # errored cases get retried on resume
+                with lock, open(checkpoint, "a", encoding="utf-8") as f:
+                    f.write(json.dumps(rec) + "\n")
+            if i % 25 == 0 or i == len(todo):
+                log(f"  {len(records)}/{len(cases)} cases  ({time.time() - t0:.0f}s)")
+
+    order = {c["id"]: i for i, c in enumerate(cases)}
+    records.sort(key=lambda r: order[r["id"]])
     llm = getattr(diagnoser, "llm", None)
     meta = {"model": llm.model, "effort": getattr(llm, "effort", None),
             "actual_spend": llm.usage.to_dict() if hasattr(llm, "usage") else None} if llm else {}

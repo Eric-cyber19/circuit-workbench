@@ -86,10 +86,18 @@ def cmd_bench_build(args) -> int:
 def cmd_bench_run(args) -> int:
     from .bench.evaluate import format_summary, run_benchmark, save_results
     from .diagnose import build_diagnoser
+    from .bench.build import BENCH_DIR
     diagnoser = build_diagnoser(args.diagnoser, args.model, args.effort)
+    full_run = not (args.limit or args.ids)
+    checkpoint = None
+    if full_run:
+        checkpoint = BENCH_DIR / "results" / f"{diagnoser.name}_{args.split}.partial.jsonl"
+        checkpoint.parent.mkdir(parents=True, exist_ok=True)
     result = run_benchmark(diagnoser, split=args.split, workers=args.workers, limit=args.limit,
-                           ids=args.ids.split(",") if args.ids else None)
-    path = save_results(result) if not (args.limit or args.ids) else None
+                           ids=args.ids.split(",") if args.ids else None, checkpoint=checkpoint)
+    path = save_results(result) if full_run else None
+    if checkpoint and checkpoint.exists() and not result["summary"].get("errors"):
+        checkpoint.unlink()  # complete run saved; the partial file has served its purpose
     print()
     print(format_summary(result))
     if path:
