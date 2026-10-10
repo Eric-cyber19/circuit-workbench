@@ -1,0 +1,6 @@
+* Half-wave rectifier with reservoir capacitor, 10 V peak 60 Hz input
+Vin in 0 SIN(0 10 60)
+D1 in out D1N4001
+RL out 0 1k
+C1 out 0 100u
+.end

@@ -1,0 +1,5 @@
+* Voltage divider: 9 V battery to ~3.3 V reference
+V1 in 0 DC 9
+R1 in out 12k
+R2 out 0 6.8k
+.end

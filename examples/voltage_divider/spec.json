@@ -1,0 +1,10 @@
+{
+  "description": "Divide a 9 V battery down to about 3.3 V at node out, drawing less than 1 mA.",
+  "analyses": {"op": true},
+  "assertions": [
+    {"type": "dc_voltage", "node": "out", "expected": 3.3, "tol_pct": 5,
+     "description": "Output voltage"},
+    {"type": "dc_current", "element": "V1", "max": "1m",
+     "description": "Battery current"}
+  ]
+}

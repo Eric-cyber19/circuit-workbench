@@ -1,0 +1,10 @@
+{
+  "description": "Light a red LED from 5 V at a safe current between 10 and 20 mA.",
+  "analyses": {"op": true},
+  "assertions": [
+    {"type": "dc_current", "element": "D1", "min": "10m", "max": "20m",
+     "description": "LED forward current"},
+    {"type": "dc_voltage", "node": "a", "min": 1.6, "max": 2.2,
+     "description": "LED forward voltage"}
+  ]
+}

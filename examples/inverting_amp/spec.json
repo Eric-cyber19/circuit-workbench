@@ -1,0 +1,12 @@
+{
+  "description": "Inverting amplifier with a gain of -4.7: a 1 Vpp, 1 kHz sine in gives about 4.7 Vpp out, centered on 0 V.",
+  "analyses": {"op": true, "ac": {"start": 10, "stop": "100k"}, "tran": {"step": "5u", "stop": "5m"}},
+  "assertions": [
+    {"type": "ac_gain_db", "node": "out", "input": "in", "freq": "1k", "expected": 13.44, "tol": 0.5,
+     "description": "Gain magnitude at 1 kHz (|-4.7| = 13.4 dB)"},
+    {"type": "tran_pkpk", "node": "out", "expected": 4.7, "tol_pct": 5,
+     "description": "Output swing"},
+    {"type": "tran_mean", "node": "out", "expected": 0, "tol": 0.1,
+     "description": "Output DC level"}
+  ]
+}

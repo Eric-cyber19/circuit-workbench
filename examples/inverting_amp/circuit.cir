@@ -1,0 +1,8 @@
+* Inverting amplifier, gain = -R2/R1 = -4.7
+VCC vcc 0 DC 15
+VEE vee 0 DC -15
+Vin in 0 DC 0 AC 1 SIN(0 0.5 1k)
+R1 in inv 10k
+R2 inv out 47k
+X1 0 inv out vcc vee OPAMP
+.end

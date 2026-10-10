@@ -1,0 +1,12 @@
+{
+  "description": "Low-pass filter with a cutoff near 1.6 kHz: passes low frequencies, attenuates 100 kHz by at least 30 dB.",
+  "analyses": {"op": false, "ac": {"start": 1, "stop": "1meg", "points_per_decade": 50}},
+  "assertions": [
+    {"type": "cutoff_freq", "node": "out", "input": "in", "expected": 1600, "tol_pct": 10,
+     "description": "-3 dB cutoff"},
+    {"type": "ac_gain_db", "node": "out", "input": "in", "freq": 10, "expected": 0, "tol": 0.5,
+     "description": "Passband gain at 10 Hz"},
+    {"type": "ac_gain_db", "node": "out", "input": "in", "freq": "100k", "max": -30,
+     "description": "Stopband gain at 100 kHz"}
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "description": "Turn a 10 V peak, 60 Hz sine into DC around 9 V with under 2 V of ripple into a 1 k load.",
+  "analyses": {"op": false, "tran": {"step": "50u", "stop": "100m", "start": "50m"}},
+  "assertions": [
+    {"type": "tran_max", "node": "out", "min": 8.8, "max": 9.8,
+     "description": "Peak output (one diode drop below input peak)"},
+    {"type": "tran_min", "node": "out", "min": 7.0,
+     "description": "Output never sags below 7 V"},
+    {"type": "tran_pkpk", "node": "out", "max": 2.0,
+     "description": "Ripple"}
+  ]
+}
