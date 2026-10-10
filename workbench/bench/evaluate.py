@@ -59,6 +59,7 @@ def grade_case(case: dict, diag: Diagnosis, original: Circuit | None) -> dict:
            "label": case["label"], "fault_type": case["fault"]["type"] if case["fault"] else None,
            "predicted_faulty": diag.faulty, "suspects": diag.suspects[:5], "sims": diag.sims,
            "cost_usd": round(diag.cost_usd, 5),
+           "truncated": bool(diag.extras.get("truncated") or diag.extras.get("spec_failed")),
            "fix": [e.to_dict() for e in diag.fix] if diag.fix else None,
            "notes": diag.notes[:6]}
     if case["label"] != "faulty":
@@ -186,6 +187,7 @@ def summarize(records: list[dict]) -> dict:
         "mean_sims_per_case": sum(r["sims"] for r in records) / max(len(records), 1),
         "mean_cost_per_case": sum(r.get("cost_usd", 0) for r in records) / max(len(records), 1),
         "errors": sum(r.get("error", False) for r in records),
+        "no_answer": sum(r.get("truncated", False) for r in records),
     }
 
 
@@ -213,6 +215,8 @@ def format_summary(result: dict) -> str:
              + (f"   (run total ${result['actual_spend']['cost_usd']:.2f} actually spent)"
                 if result.get("actual_spend") else ""),
              *([f"  diagnoser errors  {s['errors']}"] if s.get("errors") else []),
+             *([f"  LLM gave no answer {s['no_answer']} (ran out of output budget)"]
+               if s.get("no_answer") else []),
              "", f"  {'fault type':16s} {'n':>4s} {'detect':>7s} {'loc@1':>7s} {'loc@3':>7s} {'fix':>7s}"]
     for t, b in s["by_fault_type"].items():
         lines.append(f"  {t:16s} {b['detection']['n']:4d} " + " ".join(

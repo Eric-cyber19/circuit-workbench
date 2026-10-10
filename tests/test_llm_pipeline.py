@@ -134,3 +134,32 @@ def test_llm_spec_search_uses_compiled_spec(tmp_path):
     d = LLMSpecSearchDiagnoser(FakeLLM([DIVIDER_SPEC]), SpecCache(tmp_path)).diagnose(
         CaseInput(broken, "3.3 V out"))
     assert d.faulty and d.fix and d.cost_usd == pytest.approx(0.01)
+
+
+class TruncatingLLM(FakeLLM):
+    """Answers from the script until it runs out, then behaves like a runaway response."""
+
+    def json(self, system, messages, schema):
+        if not self.responses:
+            from workbench.llm import LLMTruncated
+            self.calls.append(messages)
+            err = LLMTruncated("used all output tokens without answering")
+            err.cost = 0.6
+            raise err
+        return super().json(system, messages, schema)
+
+
+@needs_sim
+def test_llm_sim_runaway_diagnosis_is_reported_not_retried(tmp_path):
+    broken = apply_edits(divider(), [Edit("set_value", ref="R2", value="68k")])
+    llm = TruncatingLLM([DIVIDER_SPEC])  # spec compiles, then the diagnosis call runs away
+    d = LLMSimDiagnoser(llm, SpecCache(tmp_path)).diagnose(CaseInput(broken, "3.3 V out"))
+    assert d.faulty                    # the spec failure was still detected and reported
+    assert d.fix is None and d.extras["truncated"]
+    assert len(llm.calls) == 2         # exactly one diagnosis call: no expensive retries
+    assert d.cost_usd == pytest.approx(0.61)
+
+
+def test_llm_only_runaway_counts_as_no_answer():
+    d = LLMOnlyDiagnoser(TruncatingLLM([])).diagnose(CaseInput(divider(), "x"))
+    assert not d.faulty and d.extras["truncated"] and d.cost_usd == pytest.approx(0.6)

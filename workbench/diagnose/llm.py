@@ -15,7 +15,7 @@ import dataclasses
 
 from ..checks import static_checks
 from ..edits import Edit, EditError, apply_edits
-from ..llm import JsonLLM
+from ..llm import JsonLLM, LLMTruncated
 from ..netlist import Circuit
 from ..simulator import SimResult, simulate
 from ..spec import Spec, SpecReport, check_spec
@@ -156,8 +156,12 @@ class LLMOnlyDiagnoser:
 
     def diagnose(self, case: CaseInput) -> Diagnosis:
         msg = f"Intended behavior (from the student):\n{case.description}\n\n{describe_circuit(case.circuit)}"
-        out, _, cost = self.llm.json(SYSTEM_NO_SIM, [{"role": "user", "content": msg}],
-                                     DIAGNOSIS_SCHEMA)
+        try:
+            out, _, cost = self.llm.json(SYSTEM_NO_SIM, [{"role": "user", "content": msg}],
+                                         DIAGNOSIS_SCHEMA)
+        except LLMTruncated as e:
+            return Diagnosis(False, notes=[f"no answer: {e}"], cost_usd=e.cost,
+                             extras={"truncated": True})
         fix = _edits(out["fix"]) if out["faulty"] else None
         return _diagnosis_from(out, fix, cost, sims=0, notes=[])
 
@@ -179,7 +183,11 @@ class LLMSimDiagnoser:
 
     def diagnose(self, case: CaseInput) -> Diagnosis:
         c = case.circuit
-        spec_dict, cost = self.cache.get_or_compile(self.llm, c, case.description)
+        try:
+            spec_dict, cost = self.cache.get_or_compile(self.llm, c, case.description)
+        except (ValueError, LLMTruncated) as e:
+            return Diagnosis(False, notes=[f"could not compile a spec: {e}"],
+                             cost_usd=getattr(e, "cost", 0.0), extras={"spec_failed": True})
         spec = Spec.from_dict(spec_dict)
         report, sim = self._check(c, spec)
         findings = static_checks(c)
@@ -204,7 +212,16 @@ class LLMSimDiagnoser:
         out: dict = {}
         fix: list[Edit] | None = None
         for attempt in range(self.max_attempts):
-            out, content, call_cost = self.llm.json(SYSTEM_SIM, messages, DIAGNOSIS_SCHEMA)
+            try:
+                out, content, call_cost = self.llm.json(SYSTEM_SIM, messages, DIAGNOSIS_SCHEMA)
+            except LLMTruncated as e:
+                # The spec already failed, so the discrepancy is real and reported; the
+                # model just couldn't settle on a diagnosis. Keep any earlier attempt's answer.
+                cost += e.cost
+                notes.append(f"diagnosis attempt {attempt + 1} gave no answer: {e}")
+                return Diagnosis(True, dedupe(out.get("suspects", [])), fix, notes, sims=sims,
+                                 cost_usd=cost, extras={"first_fix": first_fix, "verified": False,
+                                                        "truncated": True, "attempts": attempt + 1})
             cost += call_cost
             if not out["faulty"]:
                 return _diagnosis_from(out, None, cost, sims, notes + ["judged the spec, not the circuit, to be wrong"])
@@ -249,7 +266,11 @@ class LLMSpecSearchDiagnoser:
         self.search = SearchDiagnoser()
 
     def diagnose(self, case: CaseInput) -> Diagnosis:
-        spec_dict, cost = self.cache.get_or_compile(self.llm, case.circuit, case.description)
+        try:
+            spec_dict, cost = self.cache.get_or_compile(self.llm, case.circuit, case.description)
+        except (ValueError, LLMTruncated) as e:
+            return Diagnosis(False, notes=[f"could not compile a spec: {e}"],
+                             cost_usd=getattr(e, "cost", 0.0), extras={"spec_failed": True})
         d = self.search.diagnose(CaseInput(case.circuit, case.description, Spec.from_dict(spec_dict)))
         d.cost_usd += cost
         return d

@@ -40,6 +40,14 @@ class LLMError(RuntimeError):
     pass
 
 
+class LLMTruncated(LLMError):
+    """The model used its whole output budget (mostly thinking) without answering.
+
+    On a few hard cases the model can reason at great length without converging. Retrying
+    just repeats the expense, so callers treat this as "no answer" and move on."""
+    cost: float = 0.0
+
+
 def _local_config() -> dict:
     try:
         return json.loads(LOCAL_CONFIG.read_text())
@@ -132,9 +140,10 @@ class JsonLLM(Protocol):
 
 class ClaudeJSON:
     def __init__(self, model: str = DEFAULT_MODEL, effort: str = DEFAULT_EFFORT,
-                 client: anthropic.Anthropic | None = None):
+                 client: anthropic.Anthropic | None = None, max_tokens: int = 24000):
         self.model = model
         self.effort = effort
+        self.max_tokens = max_tokens  # caps the worst-case cost of one call (~$0.60 on Opus 5)
         self.client = client or make_client()
         self.usage = Usage()
 
@@ -143,16 +152,18 @@ class ClaudeJSON:
         if self.model in ("claude-opus-5", "claude-fable-5-1"):
             kwargs = {"betas": [FALLBACK_BETA], "fallbacks": "default"}
         try:
-            response = self.client.beta.messages.create(
+            # Streamed so a large max_tokens can't hit HTTP timeouts.
+            with self.client.beta.messages.stream(
                 model=self.model,
-                max_tokens=16000,
+                max_tokens=self.max_tokens,
                 # the system prompt is identical for every case, so cache it
                 system=[{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}],
                 messages=messages,
                 output_config={"effort": self.effort,
                                "format": {"type": "json_schema", "schema": schema}},
                 **kwargs,
-            )
+            ) as stream:
+                response = stream.get_final_message()
         except anthropic.AuthenticationError as e:
             raise LLMError("Claude API rejected the credentials; check your API key") from e
         except anthropic.APIConnectionError as e:
@@ -162,7 +173,9 @@ class ClaudeJSON:
         if response.stop_reason == "refusal":
             raise LLMError(f"request refused ({getattr(response.stop_details, 'category', None)})")
         if response.stop_reason == "max_tokens":
-            raise LLMError("response hit max_tokens before finishing")
+            err = LLMTruncated(f"used all {self.max_tokens} output tokens without answering")
+            err.cost = cost
+            raise err
         text = next((b.text for b in response.content if b.type == "text"), None)
         if text is None:
             raise LLMError("response had no text block")
