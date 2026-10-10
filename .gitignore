@@ -10,3 +10,4 @@ dist/
 workbench.local.json
 .state/
 .claude/launch.json
+test_images/

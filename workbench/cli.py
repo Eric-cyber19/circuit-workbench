@@ -188,6 +188,12 @@ def main(argv: list[str] | None = None) -> int:
     b = bsub.add_parser("report", help="write benchmark/RESULTS.md from saved runs")
     b.set_defaults(func=cmd_bench_report)
 
+    p = sub.add_parser("reader-test", help="measure the screenshot reader on a folder of images")
+    p.add_argument("folder")
+    p.add_argument("--dry-run", action="store_true", help="only report how many images would be read")
+    p.set_defaults(func=lambda a: (__import__("workbench.reader_test", fromlist=["run"])
+                                   .run(Path(a.folder), a.dry_run), 0)[1])
+
     p = sub.add_parser("serve", help="run the 3D web app (API + built frontend)")
     p.add_argument("--host", default="127.0.0.1")
     p.add_argument("--port", type=int, default=8000)
