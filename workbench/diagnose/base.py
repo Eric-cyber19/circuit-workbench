@@ -29,11 +29,16 @@ class Diagnosis:
     fix: list[Edit] | None = None                       # proposed repair, if any
     notes: list[str] = field(default_factory=list)      # human-readable reasoning
     sims: int = 0                                       # simulations spent (cost metric)
+    cost_usd: float = 0.0                               # LLM spend for this case
+    extras: dict = field(default_factory=dict)          # e.g. "first_fix" for ablations
 
     def to_dict(self) -> dict:
+        extras = {k: ([e.to_dict() for e in v] if isinstance(v, list) else v)
+                  for k, v in self.extras.items()}
         return {"faulty": self.faulty, "suspects": self.suspects,
                 "fix": [e.to_dict() for e in self.fix] if self.fix else None,
-                "notes": self.notes, "sims": self.sims}
+                "notes": self.notes, "sims": self.sims, "cost_usd": self.cost_usd,
+                "extras": extras}
 
 
 class Diagnoser(Protocol):

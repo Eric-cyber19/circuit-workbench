@@ -57,6 +57,7 @@ def grade_case(case: dict, diag: Diagnosis, original: Circuit | None) -> dict:
     rec = {"id": case["id"], "base": case["base"], "split": case["split"],
            "label": case["label"], "fault_type": case["fault"]["type"] if case["fault"] else None,
            "predicted_faulty": diag.faulty, "suspects": diag.suspects[:5], "sims": diag.sims,
+           "cost_usd": round(diag.cost_usd, 5),
            "fix": [e.to_dict() for e in diag.fix] if diag.fix else None,
            "notes": diag.notes[:6]}
     if case["label"] != "faulty":
@@ -66,22 +67,32 @@ def grade_case(case: dict, diag: Diagnosis, original: Circuit | None) -> dict:
     ranked = [s.lower() for s in diag.suspects]
     rec["top1"] = bool(ranked) and ranked[0] in truth
     rec["top3"] = any(s in truth for s in ranked[:3])
-    rec["fix_pass"] = rec["fix_exact"] = False
-    if diag.fix and len(diag.fix) <= MAX_FIX_EDITS:
-        try:
-            fixed = apply_edits(circuit, diag.fix)
-        except EditError as e:
-            rec["fix_error"] = str(e)
-        else:
-            report = check_spec(spec, simulate(fixed, spec.analyses), fixed)
-            rec["fix_pass"] = report.passed
-            rec["fix_exact"] = original is not None and _canonical(fixed) == _canonical(original)
+    rec["fix_pass"], rec["fix_exact"], err = _grade_fix(diag.fix, circuit, spec, original)
+    if err:
+        rec["fix_error"] = err
+    if "first_fix" in diag.extras:
+        rec["fix_pass_first"], _, _ = _grade_fix(diag.extras["first_fix"], circuit, spec, original)
     return rec
 
 
+def _grade_fix(fix, circuit: Circuit, spec, original: Circuit | None) -> tuple[bool, bool, str | None]:
+    """(passes the oracle spec, restores the original exactly, error message)."""
+    if not fix or len(fix) > MAX_FIX_EDITS:
+        return False, False, None
+    try:
+        fixed = apply_edits(circuit, fix)
+    except EditError as e:
+        return False, False, str(e)
+    report = check_spec(spec, simulate(fixed, spec.analyses), fixed)
+    exact = original is not None and _canonical(fixed) == _canonical(original)
+    return report.passed, exact, None
+
+
 def run_benchmark(diagnoser: Diagnoser, split: str = "all", workers: int = 4,
-                  limit: int | None = None, log=print) -> dict:
+                  limit: int | None = None, ids: list[str] | None = None, log=print) -> dict:
     cases = [c for c in load_cases() if split == "all" or c["split"] == split]
+    if ids:
+        cases = [c for c in cases if c["id"] in set(ids)]
     if limit:
         cases = cases[:limit]
     originals = {c["base"]: parse_netlist(c["netlist"]) for c in load_cases()
@@ -97,6 +108,8 @@ def run_benchmark(diagnoser: Diagnoser, split: str = "all", workers: int = 4,
             diag = Diagnosis(False, notes=[f"diagnoser error: {e!r}"])
             traceback.print_exc()
         rec = grade_case(case, diag, originals.get(case["base"]))
+        if any(n.startswith("diagnoser error") for n in diag.notes):
+            rec["error"] = True
         rec["seconds"] = round(time.time() - t0, 2)
         return rec
 
@@ -108,7 +121,10 @@ def run_benchmark(diagnoser: Diagnoser, split: str = "all", workers: int = 4,
             if i % 25 == 0 or i == len(cases):
                 log(f"  {i}/{len(cases)} cases  ({time.time() - t0:.0f}s)")
 
-    return {"diagnoser": diagnoser.name, "split": split, "n_cases": len(records),
+    llm = getattr(diagnoser, "llm", None)
+    meta = {"model": llm.model, "effort": getattr(llm, "effort", None),
+            "actual_spend": llm.usage.to_dict() if hasattr(llm, "usage") else None} if llm else {}
+    return {"diagnoser": diagnoser.name, "split": split, "n_cases": len(records), **meta,
             "summary": summarize(records), "records": records}
 
 
@@ -129,6 +145,8 @@ def summarize(records: list[dict]) -> dict:
             "fix_pass": _rate(sum(r["fix_pass"] for r in fs), len(fs)),
             "fix_exact": _rate(sum(r["fix_exact"] for r in fs), len(fs)),
         }
+        if any("fix_pass_first" in r for r in fs):
+            b["fix_pass_first"] = _rate(sum(r.get("fix_pass_first", False) for r in fs), len(fs))
         if cs is not None:
             b["false_alarm"] = _rate(sum(r["predicted_faulty"] for r in cs), len(cs))
         return b
@@ -144,6 +162,8 @@ def summarize(records: list[dict]) -> dict:
         "by_split": by_split,
         "by_fault_type": {t: block(rs) for t, rs in sorted(by_type.items())},
         "mean_sims_per_case": sum(r["sims"] for r in records) / max(len(records), 1),
+        "mean_cost_per_case": sum(r.get("cost_usd", 0) for r in records) / max(len(records), 1),
+        "errors": sum(r.get("error", False) for r in records),
     }
 
 
@@ -165,7 +185,12 @@ def format_summary(result: dict) -> str:
              f"  localization @3   {pct(o['top3'])}",
              f"  fix pass rate     {pct(o['fix_pass'])}",
              f"  fix exact match   {pct(o['fix_exact'])}",
+             *([f"  fix pass, 1st try {pct(o['fix_pass_first'])}"] if "fix_pass_first" in o else []),
              f"  sims per case     {s['mean_sims_per_case']:.1f}",
+             f"  LLM $ per case    {s['mean_cost_per_case']:.4f}"
+             + (f"   (run total ${result['actual_spend']['cost_usd']:.2f} actually spent)"
+                if result.get("actual_spend") else ""),
+             *([f"  diagnoser errors  {s['errors']}"] if s.get("errors") else []),
              "", f"  {'fault type':16s} {'n':>4s} {'detect':>7s} {'loc@1':>7s} {'loc@3':>7s} {'fix':>7s}"]
     for t, b in s["by_fault_type"].items():
         lines.append(f"  {t:16s} {b['detection']['n']:4d} " + " ".join(
@@ -175,13 +200,18 @@ def format_summary(result: dict) -> str:
 
 DIAGNOSER_LABELS = {
     "rules": "Rules only (no spec, no LLM)",
+    "llm_only": "LLM only (no simulator)",
+    "llm_sim": "LLM + simulation + verify-and-retry",
+    "llm_spec_search": "LLM-compiled spec + repair search",
     "search": "Spec search with oracle spec (upper bound)",
 }
+_ORDER = list(DIAGNOSER_LABELS)
 
 
 def write_report(results_dir: Path = BENCH_DIR / "results", out: Path = BENCH_DIR / "RESULTS.md") -> Path:
     """Collect every saved run into one markdown table."""
-    runs = [json.loads(p.read_text()) for p in sorted(results_dir.glob("*_all.json"))]
+    runs = [json.loads(p.read_text()) for p in results_dir.glob("*_all.json")]
+    runs.sort(key=lambda r: _ORDER.index(r["diagnoser"]) if r["diagnoser"] in _ORDER else 99)
     pct = lambda r: f"{100 * r['rate']:.1f}% <sub>[{100 * r['ci95'][0]:.0f}–{100 * r['ci95'][1]:.0f}]</sub>"  # noqa: E731
     manifest = json.loads((BENCH_DIR / "manifest.json").read_text())
     lines = [
@@ -192,14 +222,17 @@ def write_report(results_dir: Path = BENCH_DIR / "results", out: Path = BENCH_DI
         "base circuits. Brackets are 95 % Wilson intervals.",
         "Generated by `python -m workbench bench report`; do not edit by hand.",
         "",
-        "| Method | Detection ↑ | False alarm ↓ | Loc@1 ↑ | Loc@3 ↑ | Fix passes sim ↑ | Fix = original ↑ | Sims/case |",
-        "|---|---|---|---|---|---|---|---|",
+        "| Method | Detection ↑ | False alarm ↓ | Loc@1 ↑ | Loc@3 ↑ | Fix passes sim ↑ | Fix = original ↑ | Sims/case | LLM $/case |",
+        "|---|---|---|---|---|---|---|---|---|",
     ]
     for r in runs:
         o, s = r["summary"]["overall"], r["summary"]
         lines.append(f"| {DIAGNOSER_LABELS.get(r['diagnoser'], r['diagnoser'])} | {pct(o['detection'])} | "
                      f"{pct(o['false_alarm'])} | {pct(o['top1'])} | {pct(o['top3'])} | "
-                     f"{pct(o['fix_pass'])} | {pct(o['fix_exact'])} | {s['mean_sims_per_case']:.0f} |")
+                     f"{pct(o['fix_pass'])} | {pct(o['fix_exact'])} | {s['mean_sims_per_case']:.0f} | "
+                     f"{'$%.3f' % s.get('mean_cost_per_case', 0) if r.get('model') else '–'} |")
+        if "fix_pass_first" in o:
+            lines.append(f"| ↳ same, first fix only (no retry) | | | | | {pct(o['fix_pass_first'])} | | | |")
     types = sorted({t for r in runs for t in r["summary"]["by_fault_type"]})
     lines += ["", "## Detection / fix pass rate by fault type", "",
               "| Fault type | n | " + " | ".join(r["diagnoser"] for r in runs) + " |",

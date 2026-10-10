@@ -47,7 +47,9 @@ class Edit:
         match self.op:
             case "set_value": return f"set {self.ref} to {self.value}"
             case "rewire": return f"move {self.ref} pin {self.pin} to node {self.node}"
-            case "swap_pins": return f"swap {self.ref} pins {self.pins[0]} and {self.pins[1]}"
+            case "swap_pins":
+                i, j = self.pins or (0, 1)
+                return f"swap {self.ref} pins {i} and {j}"
             case "remove": return f"remove {self.ref}"
             case "add": return f"add `{self.line}`"
         return self.op

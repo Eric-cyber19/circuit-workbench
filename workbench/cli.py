@@ -5,7 +5,9 @@
   python -m workbench deck my.cir --spec my.spec.json          # print the generated ngspice deck
   python -m workbench bench build                              # regenerate benchmark/cases.jsonl
   python -m workbench bench run rules                          # evaluate a diagnoser
+  python -m workbench bench run llm_sim --ids voltage_divider/wrong_value-1
   python -m workbench bench report                             # write benchmark/RESULTS.md
+  python -m workbench debug my.cir "should output 3.3 V from a 9 V battery"   # AI debugging
 """
 
 from __future__ import annotations
@@ -16,6 +18,7 @@ import sys
 from pathlib import Path
 
 from .checks import static_checks
+from .diagnose import DIAGNOSER_NAMES
 from .netlist import load_netlist
 from .simulator import build_deck, simulate
 from .spec import check_spec, load_spec
@@ -82,14 +85,52 @@ def cmd_bench_build(args) -> int:
 
 def cmd_bench_run(args) -> int:
     from .bench.evaluate import format_summary, run_benchmark, save_results
-    from .diagnose import DIAGNOSERS
-    diagnoser = DIAGNOSERS[args.diagnoser]()
-    result = run_benchmark(diagnoser, split=args.split, workers=args.workers, limit=args.limit)
-    path = save_results(result) if not args.limit else None
+    from .diagnose import build_diagnoser
+    diagnoser = build_diagnoser(args.diagnoser, args.model, args.effort)
+    result = run_benchmark(diagnoser, split=args.split, workers=args.workers, limit=args.limit,
+                           ids=args.ids.split(",") if args.ids else None)
+    path = save_results(result) if not (args.limit or args.ids) else None
     print()
     print(format_summary(result))
     if path:
         print(f"\nsaved {path}")
+    return 0
+
+
+def cmd_debug(args) -> int:
+    """The student-facing flow: netlist + plain-English intent in, diagnosis + verified fix out."""
+    from .diagnose import CaseInput, build_diagnoser
+    from .edits import apply_edits
+    from .spec import Spec
+    from .spec_compiler import SpecCache
+
+    circuit = load_netlist(args.netlist)
+    diagnoser = build_diagnoser("llm_sim", args.model, args.effort)
+    d = diagnoser.diagnose(CaseInput(circuit, args.description))
+    entry_spec, _ = diagnoser.cache.get_or_compile(diagnoser.llm, circuit, args.description)
+    spec = Spec.from_dict(entry_spec)
+
+    print(f"Circuit: {circuit.title}")
+    print(f"Intent:  {args.description}\n")
+    print("What I'll check (compiled from your description):")
+    if entry_spec.get("description"):
+        print(f"  {entry_spec['description']}")
+    for a in spec.assertions:
+        print(f"  - {a.raw.get('description') or a.id}: {a.bound.describe()}")
+    print()
+    print("Verdict:", "FAULT FOUND" if d.faulty else "circuit does what you described")
+    for n in d.notes:
+        print(f"  {n}")
+    if d.suspects:
+        print("Most likely culprits:", ", ".join(d.suspects[:3]))
+    if d.fix:
+        verified = d.extras.get("verified")
+        print(f"\nProposed fix ({'verified in simulation' if verified else 'NOT verified'}):")
+        for e in d.fix:
+            print(f"  - {e.describe()}")
+        print("\nCorrected netlist:")
+        print(apply_edits(circuit, d.fix).to_spice())
+    print(f"(LLM cost: ${d.cost_usd:.4f}, {d.sims} simulations)")
     return 0
 
 
@@ -122,13 +163,23 @@ def main(argv: list[str] | None = None) -> int:
     b = bsub.add_parser("build", help="regenerate benchmark/cases.jsonl")
     b.set_defaults(func=cmd_bench_build)
     b = bsub.add_parser("run", help="evaluate a diagnoser")
-    b.add_argument("diagnoser", choices=["rules", "search"])
+    b.add_argument("diagnoser", choices=DIAGNOSER_NAMES)
     b.add_argument("--split", default="all", choices=["all", "dev", "test"])
     b.add_argument("--workers", type=int, default=4)
     b.add_argument("--limit", type=int, help="only the first N cases (quick check, not saved)")
+    b.add_argument("--ids", help="comma-separated case ids (quick check, not saved)")
+    b.add_argument("--model", help="Claude model for LLM diagnosers (default claude-opus-5)")
+    b.add_argument("--effort", choices=["low", "medium", "high", "xhigh", "max"])
     b.set_defaults(func=cmd_bench_run)
     b = bsub.add_parser("report", help="write benchmark/RESULTS.md from saved runs")
     b.set_defaults(func=cmd_bench_report)
+
+    p = sub.add_parser("debug", help="AI debugging: describe what the circuit should do")
+    p.add_argument("netlist", help="SPICE netlist file")
+    p.add_argument("description", help="what the circuit is supposed to do, in plain English")
+    p.add_argument("--model")
+    p.add_argument("--effort", choices=["low", "medium", "high", "xhigh", "max"])
+    p.set_defaults(func=cmd_debug)
 
     args = parser.parse_args(argv)
     return args.func(args)

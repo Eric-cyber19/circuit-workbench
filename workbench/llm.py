@@ -1,0 +1,142 @@
+"""Thin wrapper around the Claude API: credentials, structured JSON calls, and cost tracking.
+
+Credentials: ANTHROPIC_API_KEY if set; otherwise the environment variable *named* by
+"api_key_env" in workbench.local.json (git-ignored, so a personal variable name never
+lands in the repo); otherwise the SDK's own resolution (e.g. an `ant auth login` profile).
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import threading
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Protocol
+
+import anthropic
+
+ROOT = Path(__file__).resolve().parents[1]
+LOCAL_CONFIG = ROOT / "workbench.local.json"
+
+DEFAULT_MODEL = os.environ.get("WORKBENCH_MODEL", "claude-opus-5")
+DEFAULT_EFFORT = os.environ.get("WORKBENCH_EFFORT", "high")
+
+# Server-side refusal fallback: if a request is declined by a safety classifier, the API
+# re-runs it on Anthropic's recommended fallback model inside the same call.
+FALLBACK_BETA = "server-side-fallback-2026-07-01"
+
+# USD per million tokens: (input, output). Cache reads bill at 0.1x input, writes at 1.25x.
+PRICES = {
+    "claude-opus-5": (5.0, 25.0),
+    "claude-opus-5-5": (4.0, 20.0),
+    "claude-opus-4-8": (5.0, 25.0),
+    "claude-sonnet-5": (2.0, 10.0),
+    "claude-haiku-4-5": (1.0, 5.0),
+}
+
+
+class LLMError(RuntimeError):
+    pass
+
+
+def _local_config() -> dict:
+    try:
+        return json.loads(LOCAL_CONFIG.read_text())
+    except (OSError, ValueError):
+        return {}
+
+
+def make_client() -> anthropic.Anthropic:
+    names = ["ANTHROPIC_API_KEY"]
+    if _local_config().get("api_key_env"):
+        names.append(_local_config()["api_key_env"])
+    for name in names:
+        key = os.environ.get(name)
+        if key:
+            return anthropic.Anthropic(api_key=key, max_retries=5)
+    return anthropic.Anthropic(max_retries=5)  # SDK default credential chain
+
+
+def credentials_available() -> bool:
+    names = ["ANTHROPIC_API_KEY", _local_config().get("api_key_env", "")]
+    return any(n and os.environ.get(n) for n in names)
+
+
+@dataclass
+class Usage:
+    calls: int = 0
+    input_tokens: int = 0
+    output_tokens: int = 0
+    cache_read_tokens: int = 0
+    cache_write_tokens: int = 0
+    cost_usd: float = 0.0
+    _lock: threading.Lock = field(default_factory=threading.Lock, repr=False, compare=False)
+
+    def add(self, usage, model: str) -> float:
+        p_in, p_out = PRICES.get(model, PRICES["claude-opus-5"])
+        read = getattr(usage, "cache_read_input_tokens", 0) or 0
+        write = getattr(usage, "cache_creation_input_tokens", 0) or 0
+        cost = (usage.input_tokens * p_in + read * p_in * 0.1 + write * p_in * 1.25
+                + usage.output_tokens * p_out) / 1e6
+        with self._lock:
+            self.calls += 1
+            self.input_tokens += usage.input_tokens
+            self.output_tokens += usage.output_tokens
+            self.cache_read_tokens += read
+            self.cache_write_tokens += write
+            self.cost_usd += cost
+        return cost
+
+    def to_dict(self) -> dict:
+        return {k: getattr(self, k) for k in ("calls", "input_tokens", "output_tokens",
+                                               "cache_read_tokens", "cache_write_tokens", "cost_usd")}
+
+
+class JsonLLM(Protocol):
+    """Anything that can answer a conversation with JSON matching a schema.
+    The real implementation calls Claude; tests substitute a scripted fake."""
+    model: str
+
+    def json(self, system: str, messages: list[dict], schema: dict) -> tuple[dict, list, float]:
+        """Returns (parsed JSON, assistant content blocks to append to history, cost in USD)."""
+        ...
+
+
+class ClaudeJSON:
+    def __init__(self, model: str = DEFAULT_MODEL, effort: str = DEFAULT_EFFORT,
+                 client: anthropic.Anthropic | None = None):
+        self.model = model
+        self.effort = effort
+        self.client = client or make_client()
+        self.usage = Usage()
+
+    def json(self, system: str, messages: list[dict], schema: dict) -> tuple[dict, list, float]:
+        kwargs = {}
+        if self.model in ("claude-opus-5", "claude-fable-5-1"):
+            kwargs = {"betas": [FALLBACK_BETA], "fallbacks": "default"}
+        try:
+            response = self.client.beta.messages.create(
+                model=self.model,
+                max_tokens=16000,
+                # the system prompt is identical for every case, so cache it
+                system=[{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}],
+                messages=messages,
+                output_config={"effort": self.effort,
+                               "format": {"type": "json_schema", "schema": schema}},
+                **kwargs,
+            )
+        except anthropic.AuthenticationError as e:
+            raise LLMError("Claude API rejected the credentials; check your API key") from e
+        except anthropic.APIConnectionError as e:
+            raise LLMError(f"could not reach the Claude API: {e}") from e
+
+        cost = self.usage.add(response.usage, response.model)
+        if response.stop_reason == "refusal":
+            raise LLMError(f"request refused ({getattr(response.stop_details, 'category', None)})")
+        if response.stop_reason == "max_tokens":
+            raise LLMError("response hit max_tokens before finishing")
+        text = next((b.text for b in response.content if b.type == "text"), None)
+        if text is None:
+            raise LLMError("response had no text block")
+        return json.loads(text), list(response.content), cost
