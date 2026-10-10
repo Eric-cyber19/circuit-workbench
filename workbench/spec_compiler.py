@@ -171,9 +171,10 @@ class SpecCache:
         even on a cache hit, so per-case cost reflects the real pipeline, not cache luck."""
         path = self._path(llm.model, circuit, description)
         if path.exists():
-            entry = json.loads(path.read_text())
+            entry = json.loads(path.read_text(encoding="utf-8"))
             return entry["spec"], entry["cost_usd"]
         spec_dict, cost = compile_spec(llm, circuit, description)
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps({"spec": spec_dict, "cost_usd": cost}, indent=1) + "\n")
+        path.write_text(json.dumps({"spec": spec_dict, "cost_usd": cost}, indent=1) + "\n",
+                        encoding="utf-8")
         return spec_dict, cost

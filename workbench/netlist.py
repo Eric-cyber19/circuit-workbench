@@ -67,6 +67,10 @@ class Component:
         return None
 
     def pin_names(self) -> list[str]:
+        if self.kind == "X" and self.value.upper() == "OPAMP" and len(self.nodes) == 5:
+            return ["in+", "in-", "out", "V+", "V-"]
+        if self.kind == "X" and self.value.upper() == "IDEAL_OPAMP" and len(self.nodes) == 3:
+            return ["in+", "in-", "out"]
         names = PIN_NAMES.get(self.kind)
         if names and len(names) == len(self.nodes):
             return names

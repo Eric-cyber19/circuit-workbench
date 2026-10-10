@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import threading
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -46,6 +47,21 @@ class LLMTruncated(LLMError):
     On a few hard cases the model can reason at great length without converging. Retrying
     just repeats the expense, so callers treat this as "no answer" and move on."""
     cost: float = 0.0
+
+
+_ESCAPED_UNICODE = re.compile(r"\\u([0-9a-fA-F]{4})")
+
+
+def unescape_text(value):
+    """Models occasionally double-escape non-ASCII inside JSON strings, so a student would
+    see a literal \\u2248 instead of the approximately-equal sign. Undo that, recursively."""
+    if isinstance(value, str):
+        return _ESCAPED_UNICODE.sub(lambda m: chr(int(m.group(1), 16)), value)
+    if isinstance(value, list):
+        return [unescape_text(v) for v in value]
+    if isinstance(value, dict):
+        return {k: unescape_text(v) for k, v in value.items()}
+    return value
 
 
 def _local_config() -> dict:
@@ -179,4 +195,4 @@ class ClaudeJSON:
         text = next((b.text for b in response.content if b.type == "text"), None)
         if text is None:
             raise LLMError("response had no text block")
-        return json.loads(text), list(response.content), cost
+        return unescape_text(json.loads(text)), list(response.content), cost

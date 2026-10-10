@@ -1,0 +1,60 @@
+{
+ "source": "original example problem",
+ "title": "Superposition: a voltage and a current source",
+ "summary": "A 15 V source drives node A through 5 Ω; A has 10 Ω to ground; a 3 A source pushes current through 2 Ω into A.",
+ "question": "Use superposition to find VA, and how much of it comes from each source.",
+ "netlist": "* Superposition with a voltage and a current source\nV15 tl 0 DC 15\nR5 tl a 5\nR10 a 0 10\nR2 b a 2\nI3 0 b DC 3\n.end\n",
+ "layout": {
+  "nodes": {
+   "tl": [
+    0.1,
+    0.25
+   ],
+   "a": [
+    0.45,
+    0.25
+   ],
+   "b": [
+    0.8,
+    0.25
+   ],
+   "0": [
+    0.45,
+    0.8
+   ]
+  },
+  "components": {
+   "V15": [
+    0.1,
+    0.52,
+    "vertical"
+   ],
+   "R5": [
+    0.27,
+    0.25,
+    "horizontal"
+   ],
+   "R10": [
+    0.45,
+    0.52,
+    "vertical"
+   ],
+   "R2": [
+    0.62,
+    0.25,
+    "horizontal"
+   ],
+   "I3": [
+    0.8,
+    0.52,
+    "vertical"
+   ]
+  }
+ },
+ "labels": {
+  "nodes": {
+   "a": "VA"
+  }
+ },
+ "answerKey": "VA = 20 V: 10 V from the 15 V source alone plus 10 V from the 3 A source alone"
+}

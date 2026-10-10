@@ -1,0 +1,70 @@
+{
+ "source": "original example problem",
+ "title": "Ideal op-amp: inverting summer",
+ "summary": "An ideal op-amp sums 2 V through 10 kΩ and -1 V through 20 kΩ into its inverting input, with 30 kΩ feedback.",
+ "question": "Find the output voltage, and explain why the inverting input sits at 0 V.",
+ "netlist": "* Ideal op-amp inverting summer\nV1 in1 0 DC 2\nV2 in2 0 DC -1\nR1 in1 sum 10k\nR2 in2 sum 20k\nRf sum out 30k\nXU1 0 sum out IDEAL_OPAMP\n.end\n",
+ "layout": {
+  "nodes": {
+   "in1": [
+    0.1,
+    0.25
+   ],
+   "in2": [
+    0.25,
+    0.45
+   ],
+   "sum": [
+    0.45,
+    0.35
+   ],
+   "out": [
+    0.82,
+    0.4
+   ],
+   "0": [
+    0.45,
+    0.85
+   ]
+  },
+  "components": {
+   "V1": [
+    0.1,
+    0.6,
+    "vertical"
+   ],
+   "V2": [
+    0.25,
+    0.68,
+    "vertical"
+   ],
+   "R1": [
+    0.3,
+    0.25,
+    "horizontal"
+   ],
+   "R2": [
+    0.36,
+    0.45,
+    "horizontal"
+   ],
+   "Rf": [
+    0.63,
+    0.15,
+    "horizontal"
+   ],
+   "XU1": [
+    0.63,
+    0.45,
+    null
+   ]
+  }
+ },
+ "labels": {
+  "nodes": {
+   "out": "Vout",
+   "sum": "V−"
+  }
+ },
+ "answerKey": "Vout = -(30k/10k × 2 V + 30k/20k × (-1 V)) = -4.5 V"
+}

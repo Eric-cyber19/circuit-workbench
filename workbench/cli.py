@@ -142,6 +142,12 @@ def cmd_debug(args) -> int:
     return 0
 
 
+def cmd_serve(args) -> int:
+    import uvicorn
+    uvicorn.run("workbench.server:app", host=args.host, port=args.port)
+    return 0
+
+
 def cmd_bench_report(args) -> int:
     from .bench.evaluate import write_report
     print(write_report().read_text(encoding="utf-8"))
@@ -181,6 +187,11 @@ def main(argv: list[str] | None = None) -> int:
     b.set_defaults(func=cmd_bench_run)
     b = bsub.add_parser("report", help="write benchmark/RESULTS.md from saved runs")
     b.set_defaults(func=cmd_bench_report)
+
+    p = sub.add_parser("serve", help="run the 3D web app (API + built frontend)")
+    p.add_argument("--host", default="127.0.0.1")
+    p.add_argument("--port", type=int, default=8000)
+    p.set_defaults(func=cmd_serve)
 
     p = sub.add_parser("debug", help="AI debugging: describe what the circuit should do")
     p.add_argument("netlist", help="SPICE netlist file")

@@ -28,8 +28,55 @@ netlist + intent ─► spec ─► ngspice ─► assertion results ─► diag
 | 1 | Netlist parser, ngspice runner, spec checker, static checks, edit ops, CLI | ✅ done |
 | 2 | Fault injector + benchmark set + rules-only baseline + oracle search reference | ✅ done |
 | 3 | LLM spec compiler, diagnosis, verify-and-retry fix loop, ablations | ✅ done |
-| 4 | 3D frontend (React Three Fiber): node height = voltage, current particles, fault glow | |
+| 4 | 3D web app: voltage landscape, hover details, screenshot reader, chat, debug UI, spend limits | ✅ done |
 | 5 | Results table, demo GIF, deploy | |
+
+## Web app
+
+A 3D workbench in the browser (React + React Three Fiber, FastAPI backend):
+
+* **Explain a circuit from a screenshot.** Drop or paste a picture of a textbook or homework
+  circuit. Claude vision transcribes it into structured JSON (parts, values, node
+  connections, source polarities, the problem's own labels and arrow directions, and where
+  each part sits in the drawing). The workbench turns that into a netlist, solves it with
+  ngspice and rebuilds it in 3D in the same layout as the original figure. If the image
+  shows answers, they are checked against the simulation automatically, so a misread part
+  shows up as a mismatch. You can edit the netlist and re-simulate for free.
+* **Voltage landscape.** Every node is raised to a height proportional to its voltage, so
+  the wires of a node form a flat plateau and each part is a ramp or a lift between
+  plateaus. Animated dots show current, and hovering a part shows its current, direction,
+  voltage and power.
+* **Ask questions.** A chat assistant sees the simulated results and can re-simulate
+  what-if changes itself. Tutor mode (the default) explains the method before giving numbers.
+* **Debug against intent.** The `llm_sim` pipeline in the browser: the culprit glows red,
+  and a slider morphs the landscape from the broken circuit to the verified fix.
+
+Four original practice problems (node voltage, mesh, superposition, ideal op-amp) ship as
+free built-in examples, each checked against a hand solution. In testing on a real
+homework screenshot, the reader transcribed the circuit correctly on its first read and
+all three answers printed in the image matched the simulation.
+
+### Running a public demo
+
+The AI endpoints spend real money, so the server enforces two limits, both persisted in
+`.state/spend.json`:
+
+| Setting (environment variable) | Default |
+|---|---|
+| `WORKBENCH_DAILY_BUDGET_USD`: total AI spend per day; when reached, AI features pause until tomorrow while the viewer, examples and simulation keep working | 3 |
+| `WORKBENCH_QUOTA_EXTRACT` / `_CHAT` / `_DEBUG`: per-visitor daily quotas (IPs are hashed) | 5 / 25 / 3 |
+| `WORKBENCH_TRUST_PROXY=1`: take the client IP from `X-Forwarded-For` behind a proxy | off |
+
+Also set a spend limit in the Anthropic Console as a hard ceiling outside the app.
+Measured costs: a screenshot read is about $0.08, a chat answer $0.01–0.03, and a debug
+run about $0.05–0.08.
+
+```bash
+cd web && npm install && npm run build && cd ..
+python -m workbench serve            # http://127.0.0.1:8000
+```
+
+For frontend development, run `npm run dev` in `web/` (port 5173, proxies `/api` to 8000).
 
 ## Benchmark
 
@@ -163,7 +210,13 @@ workbench/
   models/         standard parts library (diodes, LEDs, BJTs, op-amp macromodel)
   diagnose/       diagnosers: rules baseline, spec-guided search (LLM agents in stage 3)
   bench/          fault injection, dataset builder, evaluator
+  vision.py       screenshot -> structured circuit -> netlist (Claude vision)
+  chat.py         Q&A assistant with a re-simulate tool
+  scene.py, layout.py   3D scene data: positions, voltages, currents, labels
+  server.py, ratelimit.py   FastAPI app and spending limits
+web/              React + React Three Fiber frontend
 examples/         15 base circuits: circuit.cir + spec.json (the hidden oracle)
+  explain/        textbook problems for the screenshot explainer
 benchmark/        cases.jsonl, manifest.json, results/, RESULTS.md
 tests/
 ```

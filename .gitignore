@@ -8,3 +8,5 @@ node_modules/
 dist/
 .env
 workbench.local.json
+.state/
+.claude/launch.json
