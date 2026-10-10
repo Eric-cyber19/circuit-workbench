@@ -1,0 +1,42 @@
+{
+ "spec": {
+  "description": "For a first-order RC low-pass, fc = 1/(2*pi*R*C); the stated target is 1.6 kHz, so R*C must be about 1.0e-4 s (e.g. 1.0 k with 100 nF). Below fc the gain is flat at 0 dB, and above fc the response rolls off at 20 dB/decade, so at 100 kHz the attenuation is 20*log10(100k/1.6k) = 36 dB, comfortably past the 30 dB requirement. I sweep 10 Hz to 1 MHz at 50 points/decade so both the corner and the 100 kHz point are well covered.",
+  "analyses": {
+   "op": false,
+   "ac": {
+    "start": 10,
+    "stop": 1000000,
+    "points_per_decade": 50
+   }
+  },
+  "assertions": [
+   {
+    "type": "cutoff_freq",
+    "description": "-3 dB low-pass corner is near 1.6 kHz",
+    "node": "out",
+    "input": "in",
+    "response": "lowpass",
+    "expected": 1600,
+    "tol_pct": 12
+   },
+   {
+    "type": "ac_gain_db",
+    "description": "Passband gain at 100 Hz is essentially unity (0 dB)",
+    "node": "out",
+    "input": "in",
+    "freq": 100,
+    "expected": 0,
+    "tol": 0.6
+   },
+   {
+    "type": "ac_gain_db",
+    "description": "100 kHz is attenuated by at least 30 dB",
+    "node": "out",
+    "input": "in",
+    "freq": 100000,
+    "max": -30
+   }
+  ]
+ },
+ "cost_usd": 0.024734
+}

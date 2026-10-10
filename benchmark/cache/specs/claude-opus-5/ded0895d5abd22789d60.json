@@ -1,0 +1,51 @@
+{
+ "spec": {
+  "description": "Gain is set by -R2/R1 = -47k/10k = -4.7, i.e. |gain| = 4.7 -> 20*log10(4.7) = 13.44 dB at 1 kHz (well inside the op-amp bandwidth). The 1 Vpp (0.5 V amplitude) input therefore gives 4.7 Vpp at the output, and since the source has no DC offset and the inverting node is a virtual ground, the output must be centered on 0 V. Tolerances of ~8 % cover 5 % resistor spread while still failing a 2x gain error.",
+  "analyses": {
+   "op": false,
+   "ac": {
+    "start": 10,
+    "stop": 100000,
+    "points_per_decade": 50
+   },
+   "tran": {
+    "step": 5e-06,
+    "stop": 0.005,
+    "start": 0.002
+   }
+  },
+  "assertions": [
+   {
+    "type": "ac_gain_db",
+    "description": "Closed-loop gain at 1 kHz is 20*log10(4.7) = 13.4 dB",
+    "node": "out",
+    "input": "in",
+    "freq": 1000,
+    "expected": 13.44,
+    "tol": 0.8
+   },
+   {
+    "type": "tran_pkpk",
+    "description": "1 Vpp input produces about 4.7 Vpp at the output",
+    "node": "out",
+    "expected": 4.7,
+    "tol_pct": 8
+   },
+   {
+    "type": "tran_mean",
+    "description": "Output sine is centered on 0 V (no DC offset)",
+    "node": "out",
+    "expected": 0,
+    "tol": 0.25
+   },
+   {
+    "type": "tran_frequency",
+    "description": "Output follows the 1 kHz input frequency",
+    "node": "out",
+    "expected": 1000,
+    "tol_pct": 5
+   }
+  ]
+ },
+ "cost_usd": 0.042485
+}

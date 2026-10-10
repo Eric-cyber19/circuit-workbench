@@ -1,0 +1,34 @@
+{
+ "spec": {
+  "description": "With a 5 V rail and a red LED dropping about 1.8 V, the resistor sees 5 - 1.8 = 3.2 V, so I = 3.2/220 \\u2248 14.5 mA, comfortably inside the 10-20 mA target window. The checks are: the rail node vcc must sit at +5 V with respect to ground, the LED anode node 'a' must sit at the LED forward drop (~1.8 V), and the LED current must land between 10 and 20 mA.",
+  "analyses": {
+   "op": true
+  },
+  "assertions": [
+   {
+    "type": "dc_voltage",
+    "description": "Supply rail vcc sits at +5 V above ground",
+    "node": "vcc",
+    "ref_node": "0",
+    "expected": 5.0,
+    "tol": 0.25
+   },
+   {
+    "type": "dc_current",
+    "description": "LED current is in the safe 10-20 mA range",
+    "element": "D1",
+    "min": 0.01,
+    "max": 0.02
+   },
+   {
+    "type": "dc_voltage",
+    "description": "LED anode node 'a' sits at the red-LED forward drop (~1.8 V) above ground, i.e. the LED is forward biased",
+    "node": "a",
+    "ref_node": "0",
+    "expected": 1.8,
+    "tol": 0.3
+   }
+  ]
+ },
+ "cost_usd": 0.03331
+}

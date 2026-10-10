@@ -1,0 +1,43 @@
+{
+ "spec": {
+  "description": "A red LED drops about 1.8-2.0 V, so the resistor sees 5 V - 1.9 V = 3.1 V. With the 220 Ohm series resistor the current is I = 3.1/220 = 14 mA, comfortably inside the 10-20 mA target window. Checks: the LED/resistor current must land between 10 mA and 20 mA, the anode node 'a' should sit at the LED forward drop (~1.9 V), and the 5 V rail must actually be across the series pair (V(vcc) = 5 V with respect to ground).",
+  "analyses": {
+   "op": true
+  },
+  "assertions": [
+   {
+    "type": "dc_current",
+    "description": "LED forward current is in the safe 10-20 mA window",
+    "element": "D1",
+    "expected": 0.014,
+    "min": 0.01,
+    "max": 0.02
+   },
+   {
+    "type": "dc_current",
+    "description": "Series resistor carries the same 10-20 mA as the LED",
+    "element": "R1",
+    "expected": 0.014,
+    "min": 0.01,
+    "max": 0.02
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Anode node sits at the red LED forward drop (~1.9 V)",
+    "node": "a",
+    "ref_node": "0",
+    "expected": 1.9,
+    "tol": 0.3
+   },
+   {
+    "type": "dc_voltage",
+    "description": "The 5 V supply rail is referenced to ground",
+    "node": "vcc",
+    "ref_node": "0",
+    "expected": 5.0,
+    "tol": 0.25
+   }
+  ]
+ },
+ "cost_usd": 0.023479
+}

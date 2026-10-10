@@ -47,20 +47,41 @@ def _local_config() -> dict:
         return {}
 
 
-def make_client() -> anthropic.Anthropic:
+def _saved_user_env(name: str) -> str | None:
+    """On Windows, a variable saved for the user (System Properties, SetEnvironmentVariable)
+    only reaches programs started afterwards. Read the saved value directly so a terminal
+    or app that was already open still works."""
+    if os.name != "nt":
+        return None
+    import winreg
+    try:
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, "Environment") as key:
+            value, _ = winreg.QueryValueEx(key, name)
+            return value or None
+    except OSError:
+        return None
+
+
+def _api_key() -> str | None:
     names = ["ANTHROPIC_API_KEY"]
     if _local_config().get("api_key_env"):
         names.append(_local_config()["api_key_env"])
     for name in names:
-        key = os.environ.get(name)
+        key = os.environ.get(name) or _saved_user_env(name)
         if key:
-            return anthropic.Anthropic(api_key=key, max_retries=5)
+            return key
+    return None
+
+
+def make_client() -> anthropic.Anthropic:
+    key = _api_key()
+    if key:
+        return anthropic.Anthropic(api_key=key, max_retries=5)
     return anthropic.Anthropic(max_retries=5)  # SDK default credential chain
 
 
 def credentials_available() -> bool:
-    names = ["ANTHROPIC_API_KEY", _local_config().get("api_key_env", "")]
-    return any(n and os.environ.get(n) for n in names)
+    return _api_key() is not None
 
 
 @dataclass

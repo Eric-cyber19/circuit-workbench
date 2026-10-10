@@ -41,13 +41,12 @@ EDIT_SCHEMA = {
 DIAGNOSIS_SCHEMA = {
     "type": "object",
     "properties": {
-        "reasoning": {"type": "string"},
         "faulty": {"type": "boolean"},
         "suspects": {"type": "array", "items": {"type": "string"}},
         "fix": {"type": "array", "items": EDIT_SCHEMA},
         "explanation": {"type": "string"},
     },
-    "required": ["reasoning", "faulty", "suspects", "fix", "explanation"],
+    "required": ["faulty", "suspects", "fix", "explanation"],
     "additionalProperties": False,
 }
 

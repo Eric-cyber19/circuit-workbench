@@ -35,7 +35,7 @@ def edit(**kw):
 
 
 def diagnosis(faulty=True, suspects=("R2",), fix=()):
-    return {"reasoning": "...", "faulty": faulty, "suspects": list(suspects),
+    return {"faulty": faulty, "suspects": list(suspects),
             "fix": list(fix), "explanation": "R2 is the wrong value."}
 
 

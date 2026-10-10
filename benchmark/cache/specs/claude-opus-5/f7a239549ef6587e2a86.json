@@ -1,0 +1,34 @@
+{
+ "spec": {
+  "description": "Divider output V(out) = 9 V x R2/(R1+R2); for ~3.3 V the lower resistor must be about 0.367 of the total string (e.g. 12k over 6.8k gives 9 x 6.8/18.8 = 3.26 V, within 'about 3.3 V'). Total string current I = 9 V/(R1+R2) must stay under 1 mA, so R1+R2 >= 9 k; with 18.8 k the current is 0.48 mA. Assertions check the output voltage to 10 % and the quiescent current window.",
+  "analyses": {
+   "op": true
+  },
+  "assertions": [
+   {
+    "type": "dc_voltage",
+    "description": "Output node sits at about 3.3 V",
+    "node": "out",
+    "ref_node": "0",
+    "expected": 3.3,
+    "tol_pct": 10
+   },
+   {
+    "type": "dc_current",
+    "description": "Divider string current is below 1 mA (and not negligibly small)",
+    "element": "R1",
+    "min": 5e-05,
+    "max": 0.001
+   },
+   {
+    "type": "dc_voltage",
+    "description": "Voltage across the top resistor is the remaining ~5.7 V of the 9 V supply",
+    "node": "in",
+    "ref_node": "out",
+    "expected": 5.7,
+    "tol_pct": 12
+   }
+  ]
+ },
+ "cost_usd": 0.021599
+}
