@@ -98,7 +98,10 @@ node to its second). Add an explicit element if the control current is through a
 
 If the figure shows a labeled current arrow on an element (e.g. "I3" with an arrow), set \
 `label` to that text and `label_direction` to [node the arrow comes from, node it goes to]. \
-Otherwise use the element's printed name, or null.
+Otherwise use the element's printed name, or null. If a labeled current flows in a plain wire \
+(no element), split that wire with an extra node and insert a voltage_source of value "0" \
+there (an ammeter), carrying the label and direction, with nodes [where the arrow comes from, \
+where it goes].
 
 `given_answers`: if the image already states numeric answers (e.g. "V2 = 4.69 V"), list them, \
 with `kind` and `target` (the node name for a voltage, the component ref for a current). \

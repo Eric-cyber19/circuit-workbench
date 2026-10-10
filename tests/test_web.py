@@ -172,3 +172,10 @@ def test_ai_endpoints_without_credentials(client, monkeypatch):
     monkeypatch.setattr(server, "credentials_available", lambda: False)
     r = client.post("/api/debug", json={"netlist": "t\nV1 a 0 1\nR1 a 0 1\n", "description": "x"})
     assert r.status_code == 503
+
+
+@needs_sim
+def test_non_ascii_title_simulates():
+    # titles come from screenshot summaries and can contain Ω (crashed the simulator once)
+    c = parse_netlist("* 12 Ω and 5 µF circuit\nV1 a 0 DC 9\nR1 a 0 3\n")
+    assert simulate(c).ok

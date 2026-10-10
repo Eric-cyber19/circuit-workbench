@@ -70,6 +70,45 @@ def _manual_checks(answers: dict, scene: dict) -> list[dict]:
     return out
 
 
+def _part_behaviour(circuit, sim) -> list[tuple[str, float, float, float]]:
+    """(kind, value, |current|, |voltage across|) for every two-terminal part."""
+    from .scene import _two_terminal_current, source_dc_value
+    v = {n: sim.voltage(n) for n in circuit.nodes(include_ground=True)}
+    out = []
+    for c in circuit.components:
+        if len(c.nodes) != 2 or c.ref.lower().startswith("vsense"):
+            continue
+        value = c.numeric_value if c.kind in "RCL" else source_dc_value(c.value)
+        if c.kind == "V" and not value:
+            continue  # a 0 V source is an ammeter in a wire: electrically just the wire
+        i = _two_terminal_current(c, sim, v)
+        out.append((c.kind, abs(value or 0.0), abs(i or 0.0), abs(v[c.nodes[0]] - v[c.nodes[1]])))
+    return out
+
+
+def compare_to_truth(read_circuit, read_sim, truth_circuit) -> dict:
+    """Was the circuit read correctly? Node names differ between readings, so compare
+    behaviour instead: every part in the true circuit must have a part of the same kind and
+    value in the reading that carries the same current and has the same voltage across it."""
+    truth_sim = simulate(truth_circuit)
+    truth = _part_behaviour(truth_circuit, truth_sim)
+    read = _part_behaviour(read_circuit, read_sim) if read_sim.ok else []
+    close = lambda a, b: abs(a - b) <= max(0.01 * max(abs(a), abs(b)), 1e-9)  # noqa: E731
+    unmatched_read = list(read)
+    missing = []
+    for t in truth:
+        hit = next((r for r in unmatched_read if r[0] == t[0] and close(r[1], t[1])
+                    and close(r[2], t[2]) and close(r[3], t[3])), None)
+        if hit:
+            unmatched_read.remove(hit)
+        else:
+            missing.append(t)
+    return {"parts": len(truth), "matched": len(truth) - len(missing),
+            "correct": not missing and not unmatched_read,
+            "problems": [f"{k}={v:g}: expected {i:.4g} A, {u:.4g} V" for k, v, i, u in missing]
+                        + [f"extra/odd {k}={v:g}: {i:.4g} A, {u:.4g} V" for k, v, i, u in unmatched_read]}
+
+
 def run(folder: Path, dry_run: bool = False, log=print) -> dict:
     images = sorted(p for p in folder.iterdir() if p.suffix.lower() in IMAGE_TYPES)
     if not images:
@@ -101,33 +140,46 @@ def run(folder: Path, dry_run: bool = False, log=print) -> dict:
         manual = p.with_name(p.stem + ".answers.json")
         if manual.exists():
             checks += _manual_checks(json.loads(manual.read_text(encoding="utf-8")), scene)
+        truth_file = p.with_name(p.stem + ".truth.cir")
+        truth = None
+        if truth_file.exists():
+            from .netlist import load_netlist
+            truth = compare_to_truth(circuit, sim, load_netlist(truth_file))
         if not sim.ok:
             status = "simulation failed"
-        elif not checks:
-            status = "no answers to check"
-        elif all(c["match"] for c in checks):
-            status = "correct"
+        elif truth is not None:
+            status = "circuit correct" if truth["correct"] else "CIRCUIT WRONG"
+        elif checks:
+            status = "answers match" if all(c["match"] for c in checks) else "ANSWERS DIFFER"
         else:
-            status = "MISMATCH"
+            status = "nothing to check against"
         rows.append({**row, "status": status, "summary": raw["summary"], "question": raw.get("question"),
-                     "notes": raw.get("notes"), "warnings": warnings, "checks": checks,
+                     "notes": raw.get("notes"), "warnings": warnings, "checks": checks, "truth": truth,
                      "netlist": circuit.to_spice()})
-        log(f"  {p.name}: {status}" + (f"  ({sum(c['match'] for c in checks)}/{len(checks)} answers match)" if checks else ""))
+        detail = []
+        if truth:
+            detail.append(f"{truth['matched']}/{truth['parts']} parts match")
+        if checks:
+            detail.append(f"{sum(c['match'] for c in checks)}/{len(checks)} labeled answers match")
+        log(f"  {p.name}: {status}" + (f"  ({'; '.join(detail)})" if detail else ""))
 
-    checked = [r for r in rows if r["status"] in ("correct", "MISMATCH")]
+    with_truth = [r for r in rows if r.get("truth")]
+    label_checks = [c for r in rows for c in r.get("checks", [])]
     summary = {
         "images": len(rows),
         "read": sum(r["status"] != "not read" for r in rows),
-        "checked_against_answers": len(checked),
-        "correct": sum(r["status"] == "correct" for r in checked),
+        "with_ground_truth": len(with_truth),
+        "circuit_correct": sum(r["truth"]["correct"] for r in with_truth),
+        "labeled_answers": len(label_checks),
+        "labeled_answers_match": sum(c["match"] for c in label_checks),
         "spent_this_run": round(sum(r["cost"] for r in rows if not r["cached"]), 4),
     }
     report = folder / "report.md"
     report.write_text(_markdown(summary, rows), encoding="utf-8")
     (folder / "report.json").write_text(json.dumps({"summary": summary, "rows": rows}, indent=1,
                                                    ensure_ascii=False), encoding="utf-8")
-    log(f"\nRead {summary['read']}/{summary['images']}; correct on "
-        f"{summary['correct']}/{summary['checked_against_answers']} with answers to check. "
+    log(f"\nCircuit read correctly: {summary['circuit_correct']}/{summary['with_ground_truth']}. "
+        f"Labeled answers matching: {summary['labeled_answers_match']}/{summary['labeled_answers']}. "
         f"Spent ${summary['spent_this_run']:.2f}. Report: {report}")
     return summary
 
@@ -135,8 +187,9 @@ def run(folder: Path, dry_run: bool = False, log=print) -> dict:
 def _markdown(summary: dict, rows: list[dict]) -> str:
     lines = ["# Screenshot reader test", "",
              f"- Images: {summary['images']}, read: {summary['read']}",
-             f"- Correct (all answers match): {summary['correct']} / {summary['checked_against_answers']} "
-             "with answers to check",
+             f"- Circuit read correctly (vs. hand-written ground truth): {summary['circuit_correct']} / "
+             f"{summary['with_ground_truth']}",
+             f"- Labeled answers matching: {summary['labeled_answers_match']} / {summary['labeled_answers']}",
              f"- Spent this run: ${summary['spent_this_run']:.2f}", ""]
     for r in rows:
         lines += [f"## {r['image']}: {r['status']}", ""]
@@ -144,6 +197,9 @@ def _markdown(summary: dict, rows: list[dict]) -> str:
             lines += [r["detail"], ""]
             continue
         lines += [r["summary"], ""]
+        if r.get("truth"):
+            lines.append(f"- Parts matching ground truth: {r['truth']['matched']}/{r['truth']['parts']}")
+            lines += [f"  - {x}" for x in r["truth"]["problems"]]
         for c in r["checks"]:
             sim = "–" if c["simulated"] is None else f"{c['simulated']:.4g}"
             lines.append(f"- {'✓' if c['match'] else '✗'} {c['quantity']}: answer {c['given']}, simulated {sim}")

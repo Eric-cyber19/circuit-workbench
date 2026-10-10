@@ -43,6 +43,9 @@ def source_dc_value(value: str) -> float | None:
 def _kind_name(c) -> str:
     if c.kind == "X" and c.value.upper() in ("OPAMP", "IDEAL_OPAMP"):
         return "op-amp"
+    if (c.kind == "V" and source_dc_value(c.value) == 0
+            and "AC" not in c.value.upper() and "(" not in c.value):  # not AC / SIN / PULSE
+        return "ammeter"
     if c.kind == "D" and c.value.upper().startswith("LED"):
         return "LED"
     if c.kind == "D" and c.value.upper().startswith("DZ"):

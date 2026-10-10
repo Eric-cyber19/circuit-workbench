@@ -243,7 +243,8 @@ def _run(exe: str, deck: str, analyses: Analyses, timeout: float,
          want_stab: bool) -> tuple[SimResult, dict[str, float] | None]:
     with tempfile.TemporaryDirectory(prefix="wb_sim_") as tmp:
         tmpdir = Path(tmp)
-        (tmpdir / "deck.cir").write_text(deck)
+        # ngspice wants plain ASCII; titles from screenshots can contain Ω, µ, etc.
+        (tmpdir / "deck.cir").write_text(deck, encoding="ascii", errors="replace")
         try:
             proc = subprocess.run([exe, "-b", "deck.cir"], cwd=tmpdir, capture_output=True,
                                   text=True, timeout=timeout)

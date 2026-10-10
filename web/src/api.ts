@@ -161,6 +161,7 @@ export function fmt(value: number | null | undefined, unit: string, digits = 3):
 /** Component value with its natural unit, e.g. "4.7k" resistor -> "4.7 kΩ". */
 export function valueWithUnit(c: SceneComponent): string {
   if (c.kind === "X" || c.kind === "Q") return c.kind === "Q" ? c.value : c.kindName;
+  if (c.kindName === "ammeter") return "ammeter";
   const unit: Record<string, string> = { R: "Ω", C: "F", L: "H", V: "V", I: "A" };
   const raw = c.value.replace(/^dc\s+/i, "").split(/\s+/)[0];
   const m = raw.match(/^([+-]?[\d.]+(?:e[+-]?\d+)?)(meg|[tgkmunpf])?/i);

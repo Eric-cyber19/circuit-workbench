@@ -52,9 +52,19 @@ A 3D workbench in the browser (React + React Three Fiber, FastAPI backend):
   and a slider morphs the landscape from the broken circuit to the verified fix.
 
 Four original practice problems (node voltage, mesh, superposition, ideal op-amp) ship as
-free built-in examples, each checked against a hand solution. In testing on a real
-homework screenshot, the reader transcribed the circuit correctly on its first read and
-all three answers printed in the image matched the simulation.
+free built-in examples, each checked against a hand solution.
+
+**Screenshot reader accuracy.** On 7 real homework problems from an introductory circuits
+course (node voltage, mesh, superposition; 5 to 7 parts each, including a mesh problem
+asking for six branch currents), the reader transcribed **7/7 circuits correctly** and
+**20/20 labeled answers** (I1, Ix, io, ...) came out with the right value and direction.
+"Correct" is checked against hand-written ground-truth netlists by comparing every part's
+current and voltage, which is independent of how nodes are named; a single flipped source
+fails it. When a problem labels a current in a plain wire, the reader inserts a 0 V source
+as an ammeter, the standard SPICE technique. Run your own test with
+`python -m workbench reader-test <folder>` (images stay out of git). Seven problems from
+one course is a small sample: unusual drawings, hand sketches and dependent sources are
+still untested.
 
 ### Running a public demo
 

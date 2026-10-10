@@ -454,6 +454,22 @@ function renderBody(c: SceneComponent, L: number, mat: Mat) {
         </group>
       );
     case "V":
+      if (c.kindName === "ammeter") {
+        // a 0 V source inserted to measure a wire current: draw it as a small meter
+        return (
+          <group>
+            <mesh rotation={[Math.PI / 2, 0, 0]}>
+              <cylinderGeometry args={[0.2, 0.2, 0.12, 32]} />
+              {mat("#f8fafc", { clearcoat: 1, roughness: 0.15 })}
+            </mesh>
+            <mesh rotation={[Math.PI / 2, 0, 0]}>
+              <torusGeometry args={[0.2, 0.025, 10, 32]} />
+              {mat("#6366f1")}
+            </mesh>
+            <Label position={[0, 0.02, 0]}><span className="pol">A</span></Label>
+          </group>
+        );
+      }
       // battery: nodes[0] (the + terminal) is the -x end of the body frame
       return (
         <group rotation={[0, 0, Math.PI / 2]}>
