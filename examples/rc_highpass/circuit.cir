@@ -1,0 +1,5 @@
+* First-order RC high-pass filter, fc ~ 1.59 kHz
+V1 in 0 DC 0 AC 1
+C1 in out 10n
+R1 out 0 10k
+.end

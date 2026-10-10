@@ -1,0 +1,12 @@
+{
+  "description": "High-pass filter that blocks low frequencies and passes everything above roughly 1.6 kHz; 10 Hz should be cut by at least 40 dB.",
+  "analyses": {"op": false, "ac": {"start": 1, "stop": "1meg"}},
+  "assertions": [
+    {"type": "cutoff_freq", "node": "out", "input": "in", "response": "highpass", "expected": 1600, "tol_pct": 10,
+     "description": "-3 dB cutoff"},
+    {"type": "ac_gain_db", "node": "out", "input": "in", "freq": "100k", "expected": 0, "tol": 0.5,
+     "description": "Passband gain at 100 kHz"},
+    {"type": "ac_gain_db", "node": "out", "input": "in", "freq": 10, "max": -40,
+     "description": "Stopband gain at 10 Hz"}
+  ]
+}

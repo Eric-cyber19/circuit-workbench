@@ -1,0 +1,10 @@
+{
+  "description": "Weighted inverting summer: out = -(V1 + 0.5*V2). With V1 = 1 V and V2 = 0.5 V the output should be -1.25 V.",
+  "analyses": {"op": true},
+  "assertions": [
+    {"type": "dc_voltage", "node": "out", "expected": -1.25, "tol": 0.04,
+     "description": "Summed output"},
+    {"type": "dc_voltage", "node": "sum", "expected": 0, "tol": 0.01,
+     "description": "Virtual ground at the summing node"}
+  ]
+}

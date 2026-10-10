@@ -1,0 +1,13 @@
+* Common-emitter amplifier, divider bias, bypassed emitter
+VCC vcc 0 DC 12
+Vin in 0 DC 0 AC 1
+C1 in b 10u
+R1 vcc b 47k
+R2 b 0 10k
+Q1 c b e 2N3904
+RC vcc c 4.7k
+RE e 0 1k
+CE e 0 100u
+C2 c out 10u
+RL out 0 100k
+.end

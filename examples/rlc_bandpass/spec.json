@@ -1,0 +1,12 @@
+{
+  "description": "Band-pass filter centered near 1.6 kHz with unity gain at the center and at least 20 dB of rejection at 100 Hz.",
+  "analyses": {"op": false, "ac": {"start": 10, "stop": "1meg", "points_per_decade": 100}},
+  "assertions": [
+    {"type": "peak_freq", "node": "out", "input": "in", "expected": 1600, "tol_pct": 10,
+     "description": "Center frequency"},
+    {"type": "ac_gain_db", "node": "out", "input": "in", "freq": 1591, "expected": 0, "tol": 1,
+     "description": "Gain at center"},
+    {"type": "ac_gain_db", "node": "out", "input": "in", "freq": 100, "max": -20,
+     "description": "Rejection at 100 Hz"}
+  ]
+}

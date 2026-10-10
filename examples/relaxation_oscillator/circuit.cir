@@ -1,0 +1,10 @@
+* Op-amp relaxation oscillator (astable), f = 1/(2*Rt*Ct*ln 3) ~ 455 Hz
+VCC vcc 0 DC 12
+VEE vee 0 DC -12
+X1 inp inn out vcc vee OPAMP
+R1 out inp 10k
+R2 inp 0 10k
+Rt out inn 10k
+Ct inn 0 100n
+.ic v(inn)=1
+.end

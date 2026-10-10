@@ -1,0 +1,12 @@
+{
+  "description": "Full-wave bridge rectifier: 12 V peak 60 Hz in, about 10.5 V DC out with under 1 V of ripple at 120 Hz into a 1 k load.",
+  "analyses": {"op": false, "tran": {"step": "20u", "stop": "100m", "start": "50m"}},
+  "assertions": [
+    {"type": "tran_max", "node": "out", "min": 10.0, "max": 11.2,
+     "description": "Peak output (two diode drops below input peak)"},
+    {"type": "tran_pkpk", "node": "out", "max": 1.0,
+     "description": "Ripple"},
+    {"type": "tran_frequency", "node": "out", "expected": 120, "tol_pct": 10,
+     "description": "Ripple frequency (full-wave = 2 x 60 Hz)"}
+  ]
+}

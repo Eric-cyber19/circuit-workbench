@@ -25,6 +25,12 @@ Rin inp inn 10meg
 G1 0 n1 inp inn 1m
 R1 n1 0 100meg
 C1 n1 0 159p
+* keep the gain node within the rails so the model recovers quickly from saturation
+Ehi hi 0 vcc 0 1
+Elo lo 0 vee 0 1
+Dhi n1 hi DCLAMP
+Dlo lo n1 DCLAMP
+.model DCLAMP D(Is=1e-15 N=0.05)
 Bclamp n2 0 V = min(max(v(n1), v(vee) + 0.1), v(vcc) - 0.1)
 Rout n2 out 10
 Rq vcc vee 100k

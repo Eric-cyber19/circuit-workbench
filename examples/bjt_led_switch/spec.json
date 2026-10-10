@@ -1,0 +1,10 @@
+{
+  "description": "When the 5 V logic input is high, the NPN transistor saturates and lights the red LED at 10-20 mA.",
+  "analyses": {"op": true},
+  "assertions": [
+    {"type": "dc_current", "element": "D1", "min": "10m", "max": "20m",
+     "description": "LED current"},
+    {"type": "dc_voltage", "node": "c", "max": 0.3,
+     "description": "Transistor saturated (collector near 0 V)"}
+  ]
+}

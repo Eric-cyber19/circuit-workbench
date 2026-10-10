@@ -1,0 +1,6426 @@
+{
+ "diagnoser": "rules",
+ "split": "all",
+ "n_cases": 315,
+ "summary": {
+  "overall": {
+   "detection": {
+    "k": 112,
+    "n": 242,
+    "rate": 0.4628099173553719,
+    "ci95": [
+     0.4010588433683356,
+     0.5257232797548463
+    ]
+   },
+   "top1": {
+    "k": 49,
+    "n": 242,
+    "rate": 0.2024793388429752,
+    "ci95": [
+     0.15668073873376223,
+     0.25757624625169184
+    ]
+   },
+   "top3": {
+    "k": 79,
+    "n": 242,
+    "rate": 0.32644628099173556,
+    "ci95": [
+     0.27047901754999326,
+     0.3878375570248551
+    ]
+   },
+   "fix_pass": {
+    "k": 3,
+    "n": 242,
+    "rate": 0.012396694214876033,
+    "ci95": [
+     0.004224710065100178,
+     0.03580757088328285
+    ]
+   },
+   "fix_exact": {
+    "k": 3,
+    "n": 242,
+    "rate": 0.012396694214876033,
+    "ci95": [
+     0.004224710065100178,
+     0.03580757088328285
+    ]
+   },
+   "false_alarm": {
+    "k": 5,
+    "n": 73,
+    "rate": 0.0684931506849315,
+    "ci95": [
+     0.029608602066378893,
+     0.15052299331945376
+    ]
+   }
+  },
+  "by_split": {
+   "dev": {
+    "detection": {
+     "k": 35,
+     "n": 75,
+     "rate": 0.4666666666666667,
+     "ci95": [
+      0.35815509458811656,
+      0.5784266084721967
+     ]
+    },
+    "top1": {
+     "k": 19,
+     "n": 75,
+     "rate": 0.25333333333333335,
+     "ci95": [
+      0.16859919647948146,
+      0.36210540616683723
+     ]
+    },
+    "top3": {
+     "k": 28,
+     "n": 75,
+     "rate": 0.37333333333333335,
+     "ci95": [
+      0.2725580313531414,
+      0.4864524402760493
+     ]
+    },
+    "fix_pass": {
+     "k": 1,
+     "n": 75,
+     "rate": 0.013333333333333334,
+     "ci95": [
+      0.002357490433136912,
+      0.07173537424743781
+     ]
+    },
+    "fix_exact": {
+     "k": 1,
+     "n": 75,
+     "rate": 0.013333333333333334,
+     "ci95": [
+      0.002357490433136912,
+      0.07173537424743781
+     ]
+    },
+    "false_alarm": {
+     "k": 0,
+     "n": 25,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.13319649395317873
+     ]
+    }
+   },
+   "test": {
+    "detection": {
+     "k": 77,
+     "n": 167,
+     "rate": 0.46107784431137727,
+     "ci95": [
+      0.3871982458698945,
+      0.5367078753558492
+     ]
+    },
+    "top1": {
+     "k": 30,
+     "n": 167,
+     "rate": 0.17964071856287425,
+     "ci95": [
+      0.12882975377757394,
+      0.2448590901573927
+     ]
+    },
+    "top3": {
+     "k": 51,
+     "n": 167,
+     "rate": 0.30538922155688625,
+     "ci95": [
+      0.24056198602326126,
+      0.37896862010545684
+     ]
+    },
+    "fix_pass": {
+     "k": 2,
+     "n": 167,
+     "rate": 0.011976047904191617,
+     "ci95": [
+      0.003290362993248832,
+      0.042609464683382614
+     ]
+    },
+    "fix_exact": {
+     "k": 2,
+     "n": 167,
+     "rate": 0.011976047904191617,
+     "ci95": [
+      0.003290362993248832,
+      0.042609464683382614
+     ]
+    },
+    "false_alarm": {
+     "k": 5,
+     "n": 48,
+     "rate": 0.10416666666666667,
+     "ci95": [
+      0.045321050901178245,
+      0.2216768812614093
+     ]
+    }
+   }
+  },
+  "by_fault_type": {
+   "miswire": {
+    "detection": {
+     "k": 26,
+     "n": 45,
+     "rate": 0.5777777777777777,
+     "ci95": [
+      0.433005327959445,
+      0.7103151201831219
+     ]
+    },
+    "top1": {
+     "k": 4,
+     "n": 45,
+     "rate": 0.08888888888888889,
+     "ci95": [
+      0.035110548134203154,
+      0.20733851168365702
+     ]
+    },
+    "top3": {
+     "k": 11,
+     "n": 45,
+     "rate": 0.24444444444444444,
+     "ci95": [
+      0.14235335025509283,
+      0.3867366058479013
+     ]
+    },
+    "fix_pass": {
+     "k": 0,
+     "n": 45,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.07865426194064076
+     ]
+    },
+    "fix_exact": {
+     "k": 0,
+     "n": 45,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.07865426194064076
+     ]
+    }
+   },
+   "open": {
+    "detection": {
+     "k": 45,
+     "n": 45,
+     "rate": 1.0,
+     "ci95": [
+      0.9213457380593594,
+      1.0
+     ]
+    },
+    "top1": {
+     "k": 33,
+     "n": 45,
+     "rate": 0.7333333333333333,
+     "ci95": [
+      0.5896088330282471,
+      0.8403525113994538
+     ]
+    },
+    "top3": {
+     "k": 45,
+     "n": 45,
+     "rate": 1.0,
+     "ci95": [
+      0.9213457380593594,
+      1.0
+     ]
+    },
+    "fix_pass": {
+     "k": 0,
+     "n": 45,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.07865426194064076
+     ]
+    },
+    "fix_exact": {
+     "k": 0,
+     "n": 45,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.07865426194064076
+     ]
+    }
+   },
+   "reversed": {
+    "detection": {
+     "k": 13,
+     "n": 25,
+     "rate": 0.52,
+     "ci95": [
+      0.334982179531473,
+      0.6996899607103998
+     ]
+    },
+    "top1": {
+     "k": 2,
+     "n": 25,
+     "rate": 0.08,
+     "ci95": [
+      0.02221993369109193,
+      0.24966512122957818
+     ]
+    },
+    "top3": {
+     "k": 10,
+     "n": 25,
+     "rate": 0.4,
+     "ci95": [
+      0.23403057664190918,
+      0.5926087221487266
+     ]
+    },
+    "fix_pass": {
+     "k": 3,
+     "n": 25,
+     "rate": 0.12,
+     "ci95": [
+      0.04166741357068093,
+      0.2995619218337349
+     ]
+    },
+    "fix_exact": {
+     "k": 3,
+     "n": 25,
+     "rate": 0.12,
+     "ci95": [
+      0.04166741357068093,
+      0.2995619218337349
+     ]
+    }
+   },
+   "short": {
+    "detection": {
+     "k": 8,
+     "n": 38,
+     "rate": 0.21052631578947367,
+     "ci95": [
+      0.1107466035209593,
+      0.36346088376442165
+     ]
+    },
+    "top1": {
+     "k": 4,
+     "n": 38,
+     "rate": 0.10526315789473684,
+     "ci95": [
+      0.041701897932665793,
+      0.24130831200194466
+     ]
+    },
+    "top3": {
+     "k": 4,
+     "n": 38,
+     "rate": 0.10526315789473684,
+     "ci95": [
+      0.041701897932665793,
+      0.24130831200194466
+     ]
+    },
+    "fix_pass": {
+     "k": 0,
+     "n": 38,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.09181293258383999
+     ]
+    },
+    "fix_exact": {
+     "k": 0,
+     "n": 38,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.09181293258383999
+     ]
+    }
+   },
+   "swapped_inputs": {
+    "detection": {
+     "k": 4,
+     "n": 4,
+     "rate": 1.0,
+     "ci95": [
+      0.5100999795960008,
+      1.0
+     ]
+    },
+    "top1": {
+     "k": 4,
+     "n": 4,
+     "rate": 1.0,
+     "ci95": [
+      0.5100999795960008,
+      1.0
+     ]
+    },
+    "top3": {
+     "k": 4,
+     "n": 4,
+     "rate": 1.0,
+     "ci95": [
+      0.5100999795960008,
+      1.0
+     ]
+    },
+    "fix_pass": {
+     "k": 0,
+     "n": 4,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.48990002040399916
+     ]
+    },
+    "fix_exact": {
+     "k": 0,
+     "n": 4,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.48990002040399916
+     ]
+    }
+   },
+   "unit_error": {
+    "detection": {
+     "k": 14,
+     "n": 44,
+     "rate": 0.3181818181818182,
+     "ci95": [
+      0.19999129931673562,
+      0.46557172533126934
+     ]
+    },
+    "top1": {
+     "k": 2,
+     "n": 44,
+     "rate": 0.045454545454545456,
+     "ci95": [
+      0.012554846366981079,
+      0.15135271525303162
+     ]
+    },
+    "top3": {
+     "k": 4,
+     "n": 44,
+     "rate": 0.09090909090909091,
+     "ci95": [
+      0.035921611478836546,
+      0.21159519397917487
+     ]
+    },
+    "fix_pass": {
+     "k": 0,
+     "n": 44,
+     "rate": 0.0,
+     "ci95": [
+      6.938893903907228e-18,
+      0.08029831778201396
+     ]
+    },
+    "fix_exact": {
+     "k": 0,
+     "n": 44,
+     "rate": 0.0,
+     "ci95": [
+      6.938893903907228e-18,
+      0.08029831778201396
+     ]
+    }
+   },
+   "wrong_value": {
+    "detection": {
+     "k": 2,
+     "n": 41,
+     "rate": 0.04878048780487805,
+     "ci95": [
+      0.013480662282573552,
+      0.16139266962351367
+     ]
+    },
+    "top1": {
+     "k": 0,
+     "n": 41,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.08567044886890744
+     ]
+    },
+    "top3": {
+     "k": 1,
+     "n": 41,
+     "rate": 0.024390243902439025,
+     "ci95": [
+      0.00431842027071648,
+      0.12595347011678087
+     ]
+    },
+    "fix_pass": {
+     "k": 0,
+     "n": 41,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.08567044886890744
+     ]
+    },
+    "fix_exact": {
+     "k": 0,
+     "n": 41,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.08567044886890744
+     ]
+    }
+   }
+  },
+  "mean_sims_per_case": 1.0
+ },
+ "records": [
+  {
+   "id": "bjt_led_switch/clean-0",
+   "base": "bjt_led_switch",
+   "split": "test",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "seconds": 0.23
+  },
+  {
+   "id": "bjt_led_switch/clean-1",
+   "base": "bjt_led_switch",
+   "split": "test",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "seconds": 0.23
+  },
+  {
+   "id": "bjt_led_switch/clean-2",
+   "base": "bjt_led_switch",
+   "split": "test",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "seconds": 0.23
+  },
+  {
+   "id": "bjt_led_switch/clean-3",
+   "base": "bjt_led_switch",
+   "split": "test",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "seconds": 0.24
+  },
+  {
+   "id": "bjt_led_switch/clean-4",
+   "base": "bjt_led_switch",
+   "split": "test",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "seconds": 0.24
+  },
+  {
+   "id": "bjt_led_switch/wrong_value-1",
+   "base": "bjt_led_switch",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "wrong_value",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.23
+  },
+  {
+   "id": "bjt_led_switch/wrong_value-2",
+   "base": "bjt_led_switch",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "wrong_value",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.23
+  },
+  {
+   "id": "bjt_led_switch/unit_error-1",
+   "base": "bjt_led_switch",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "unit_error",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.23
+  },
+  {
+   "id": "bjt_led_switch/unit_error-2",
+   "base": "bjt_led_switch",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "unit_error",
+   "predicted_faulty": true,
+   "suspects": [
+    "D1",
+    "Q1",
+    "RLED"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "D1 (LED) carries only 0.091 mA, so it is dark"
+   ],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.23
+  },
+  {
+   "id": "bjt_led_switch/unit_error-3",
+   "base": "bjt_led_switch",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "unit_error",
+   "predicted_faulty": true,
+   "suspects": [
+    "D1",
+    "Q1",
+    "RLED"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "D1 (LED) carries only 0.016 mA, so it is dark"
+   ],
+   "top1": false,
+   "top3": true,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.22
+  },
+  {
+   "id": "bjt_led_switch/reversed-1",
+   "base": "bjt_led_switch",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "reversed",
+   "predicted_faulty": true,
+   "suspects": [
+    "Q1",
+    "RB",
+    "D1",
+    "RLED"
+   ],
+   "sims": 1,
+   "fix": [
+    {
+     "op": "swap_pins",
+     "ref": "D1",
+     "pins": [
+      0,
+      1
+     ]
+    }
+   ],
+   "notes": [
+    "Q1 is in cutoff (Ic = 5.79 uA)",
+    "D1 (LED) carries only -0.006 mA, so it is dark",
+    "D1 is reverse biased; it is probably in backwards"
+   ],
+   "top1": false,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 0.38
+  },
+  {
+   "id": "bjt_led_switch/reversed-2",
+   "base": "bjt_led_switch",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "reversed",
+   "predicted_faulty": true,
+   "suspects": [
+    "Q1",
+    "RB",
+    "D1",
+    "RLED"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "Q1 is in cutoff (Ic = 0.00 uA)",
+    "D1 (LED) carries only 0.000 mA, so it is dark"
+   ],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.22
+  },
+  {
+   "id": "bjt_led_switch/reversed-3",
+   "base": "bjt_led_switch",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "reversed",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.22
+  },
+  {
+   "id": "bjt_led_switch/open-1",
+   "base": "bjt_led_switch",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "open",
+   "predicted_faulty": true,
+   "suspects": [
+    "V1",
+    "RLED",
+    "Q1",
+    "RB",
+    "D1"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "Node 'vcc' connects only to V1 (pos); that terminal is open.",
+    "Node 'n100' connects only to RLED (pin1); that terminal is open.",
+    "Q1 is in cutoff (Ic = -0.00 uA)",
+    "D1 (LED) carries only 0.000 mA, so it is dark"
+   ],
+   "top1": false,
+   "top3": true,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.16
+  },
+  {
+   "id": "bjt_led_switch/open-2",
+   "base": "bjt_led_switch",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "open",
+   "predicted_faulty": true,
+   "suspects": [
+    "Q1",
+    "D1",
+    "RB",
+    "RLED"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "Node 'c' connects only to Q1 (collector); that terminal is open.",
+    "Node 'n100' connects only to D1 (cathode); that terminal is open.",
+    "Q1 is in cutoff (Ic = -0.00 uA)",
+    "D1 (LED) carries only 0.000 mA, so it is dark"
+   ],
+   "top1": false,
+   "top3": true,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.14
+  },
+  {
+   "id": "bjt_led_switch/open-3",
+   "base": "bjt_led_switch",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "open",
+   "predicted_faulty": true,
+   "suspects": [
+    "RLED",
+    "D1",
+    "Q1",
+    "RB"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "Node 'a' connects only to RLED (pin2); that terminal is open.",
+    "Node 'n100' connects only to D1 (anode); that terminal is open.",
+    "Q1 is in cutoff (Ic = -0.00 uA)",
+    "D1 (LED) carries only 0.000 mA, so it is dark"
+   ],
+   "top1": false,
+   "top3": true,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.14
+  },
+  {
+   "id": "bjt_led_switch/short-1",
+   "base": "bjt_led_switch",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "short",
+   "predicted_faulty": true,
+   "suspects": [
+    "D1",
+    "Q1",
+    "RLED",
+    "R1"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "D1 (LED) carries only 0.000 mA, so it is dark"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.14
+  },
+  {
+   "id": "bjt_led_switch/short-2",
+   "base": "bjt_led_switch",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "short",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.14
+  },
+  {
+   "id": "bjt_led_switch/miswire-1",
+   "base": "bjt_led_switch",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "miswire",
+   "predicted_faulty": true,
+   "suspects": [
+    "Q1",
+    "V1",
+    "RB",
+    "RLED",
+    "D1"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "Q1 is in cutoff (Ic = -0.00 uA)",
+    "D1 (LED) carries only 0.000 mA, so it is dark"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.15
+  },
+  {
+   "id": "bjt_led_switch/miswire-2",
+   "base": "bjt_led_switch",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "miswire",
+   "predicted_faulty": true,
+   "suspects": [
+    "RB",
+    "V1",
+    "Vctl",
+    "Q1",
+    "RLED"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "Node 'ctl' connects only to RB (pin1); that terminal is open.",
+    "V1 and Vctl are voltage sources across the same nodes.",
+    "operating point failed to converge: op analysis produced no output; Warning: singular matrix:  check node v1#branch"
+   ],
+   "top1": false,
+   "top3": true,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.13
+  },
+  {
+   "id": "bjt_led_switch/miswire-3",
+   "base": "bjt_led_switch",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "miswire",
+   "predicted_faulty": true,
+   "suspects": [
+    "RLED",
+    "V1",
+    "Vctl",
+    "Q1",
+    "RB"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "Node 'vcc' connects only to RLED (pin1); that terminal is open.",
+    "V1 and Vctl are voltage sources across the same nodes.",
+    "operating point failed to converge: op analysis produced no output; Warning: singular matrix:  check node v1#branch"
+   ],
+   "top1": false,
+   "top3": true,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.15
+  },
+  {
+   "id": "bridge_rectifier/clean-0",
+   "base": "bridge_rectifier",
+   "split": "test",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "seconds": 0.16
+  },
+  {
+   "id": "bridge_rectifier/clean-1",
+   "base": "bridge_rectifier",
+   "split": "test",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "seconds": 0.15
+  },
+  {
+   "id": "bridge_rectifier/clean-2",
+   "base": "bridge_rectifier",
+   "split": "test",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "seconds": 0.15
+  },
+  {
+   "id": "bridge_rectifier/clean-3",
+   "base": "bridge_rectifier",
+   "split": "test",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "seconds": 0.14
+  },
+  {
+   "id": "bridge_rectifier/clean-4",
+   "base": "bridge_rectifier",
+   "split": "test",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "seconds": 0.15
+  },
+  {
+   "id": "bridge_rectifier/wrong_value-1",
+   "base": "bridge_rectifier",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "wrong_value",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.25
+  },
+  {
+   "id": "bridge_rectifier/wrong_value-2",
+   "base": "bridge_rectifier",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "wrong_value",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.15
+  },
+  {
+   "id": "bridge_rectifier/unit_error-1",
+   "base": "bridge_rectifier",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "unit_error",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.15
+  },
+  {
+   "id": "bridge_rectifier/unit_error-2",
+   "base": "bridge_rectifier",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "unit_error",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.16
+  },
+  {
+   "id": "bridge_rectifier/unit_error-3",
+   "base": "bridge_rectifier",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "unit_error",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.15
+  },
+  {
+   "id": "bridge_rectifier/reversed-1",
+   "base": "bridge_rectifier",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "reversed",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.15
+  },
+  {
+   "id": "bridge_rectifier/reversed-2",
+   "base": "bridge_rectifier",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "reversed",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.15
+  },
+  {
+   "id": "bridge_rectifier/reversed-3",
+   "base": "bridge_rectifier",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "reversed",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.15
+  },
+  {
+   "id": "bridge_rectifier/open-1",
+   "base": "bridge_rectifier",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "open",
+   "predicted_faulty": true,
+   "suspects": [
+    "D2"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "Node 'n100' connects only to D2 (cathode); that terminal is open."
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.12
+  },
+  {
+   "id": "bridge_rectifier/open-2",
+   "base": "bridge_rectifier",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "open",
+   "predicted_faulty": true,
+   "suspects": [
+    "C1"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "Node 'n100' connects only to C1 (pin2); that terminal is open.",
+    "No DC path to ground from node(s) 'n100'; their DC voltage is undefined."
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.27
+  },
+  {
+   "id": "bridge_rectifier/open-3",
+   "base": "bridge_rectifier",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "open",
+   "predicted_faulty": true,
+   "suspects": [
+    "D3"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "Node 'n100' connects only to D3 (anode); that terminal is open."
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.17
+  },
+  {
+   "id": "bridge_rectifier/short-1",
+   "base": "bridge_rectifier",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "short",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.16
+  },
+  {
+   "id": "bridge_rectifier/short-2",
+   "base": "bridge_rectifier",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "short",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.17
+  },
+  {
+   "id": "bridge_rectifier/short-3",
+   "base": "bridge_rectifier",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "short",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.21
+  },
+  {
+   "id": "bridge_rectifier/miswire-1",
+   "base": "bridge_rectifier",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "miswire",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.2
+  },
+  {
+   "id": "bridge_rectifier/miswire-2",
+   "base": "bridge_rectifier",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "miswire",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.2
+  },
+  {
+   "id": "bridge_rectifier/miswire-3",
+   "base": "bridge_rectifier",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "miswire",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.2
+  },
+  {
+   "id": "common_emitter_amp/clean-0",
+   "base": "common_emitter_amp",
+   "split": "test",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "seconds": 0.19
+  },
+  {
+   "id": "common_emitter_amp/clean-1",
+   "base": "common_emitter_amp",
+   "split": "test",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "seconds": 0.19
+  },
+  {
+   "id": "common_emitter_amp/clean-2",
+   "base": "common_emitter_amp",
+   "split": "test",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "seconds": 0.18
+  },
+  {
+   "id": "common_emitter_amp/clean-3",
+   "base": "common_emitter_amp",
+   "split": "test",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "seconds": 0.14
+  },
+  {
+   "id": "common_emitter_amp/clean-4",
+   "base": "common_emitter_amp",
+   "split": "test",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "seconds": 0.11
+  },
+  {
+   "id": "common_emitter_amp/wrong_value-1",
+   "base": "common_emitter_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "wrong_value",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.11
+  },
+  {
+   "id": "common_emitter_amp/wrong_value-2",
+   "base": "common_emitter_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "wrong_value",
+   "predicted_faulty": true,
+   "suspects": [
+    "Q1",
+    "C1",
+    "R1",
+    "R2",
+    "RC"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "Q1 is in cutoff (Ic = 0.00 uA)"
+   ],
+   "top1": false,
+   "top3": true,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.12
+  },
+  {
+   "id": "common_emitter_amp/wrong_value-3",
+   "base": "common_emitter_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "wrong_value",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.18
+  },
+  {
+   "id": "common_emitter_amp/unit_error-1",
+   "base": "common_emitter_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "unit_error",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.18
+  },
+  {
+   "id": "common_emitter_amp/unit_error-2",
+   "base": "common_emitter_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "unit_error",
+   "predicted_faulty": true,
+   "suspects": [
+    "Q1",
+    "C1",
+    "R1",
+    "R2",
+    "RC"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "Q1 is in cutoff (Ic = 0.00 uA)"
+   ],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.17
+  },
+  {
+   "id": "common_emitter_amp/unit_error-3",
+   "base": "common_emitter_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "unit_error",
+   "predicted_faulty": true,
+   "suspects": [
+    "Q1",
+    "C1",
+    "R1",
+    "R2",
+    "RC"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "Q1 is in cutoff (Ic = 1.58 uA)"
+   ],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.17
+  },
+  {
+   "id": "common_emitter_amp/reversed-1",
+   "base": "common_emitter_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "reversed",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.16
+  },
+  {
+   "id": "common_emitter_amp/reversed-2",
+   "base": "common_emitter_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "reversed",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.17
+  },
+  {
+   "id": "common_emitter_amp/open-1",
+   "base": "common_emitter_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "open",
+   "predicted_faulty": true,
+   "suspects": [
+    "Q1",
+    "C1",
+    "R1",
+    "R2",
+    "RE"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "Node 'n100' connects only to Q1 (collector); that terminal is open.",
+    "Q1 is in cutoff (Ic = 0.00 uA)"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.17
+  },
+  {
+   "id": "common_emitter_amp/open-2",
+   "base": "common_emitter_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "open",
+   "predicted_faulty": true,
+   "suspects": [
+    "R2"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "Node 'n100' connects only to R2 (pin1); that terminal is open."
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.16
+  },
+  {
+   "id": "common_emitter_amp/open-3",
+   "base": "common_emitter_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "open",
+   "predicted_faulty": true,
+   "suspects": [
+    "C1"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "Node 'n100' connects only to C1 (pin2); that terminal is open.",
+    "No DC path to ground from node(s) 'n100'; their DC voltage is undefined."
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.17
+  },
+  {
+   "id": "common_emitter_amp/short-1",
+   "base": "common_emitter_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "short",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.17
+  },
+  {
+   "id": "common_emitter_amp/short-2",
+   "base": "common_emitter_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "short",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.16
+  },
+  {
+   "id": "common_emitter_amp/short-3",
+   "base": "common_emitter_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "short",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.15
+  },
+  {
+   "id": "common_emitter_amp/miswire-1",
+   "base": "common_emitter_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "miswire",
+   "predicted_faulty": true,
+   "suspects": [
+    "Q1",
+    "C1",
+    "R1",
+    "R2",
+    "RC"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "Q1 is in cutoff (Ic = 0.38 uA)"
+   ],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.17
+  },
+  {
+   "id": "common_emitter_amp/miswire-2",
+   "base": "common_emitter_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "miswire",
+   "predicted_faulty": true,
+   "suspects": [
+    "C2",
+    "Q1",
+    "C1",
+    "R1",
+    "R2"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "Node 'out' connects only to C2 (pin2); that terminal is open.",
+    "No DC path to ground from node(s) 'out'; their DC voltage is undefined.",
+    "Q1 is in cutoff (Ic = -0.00 uA)"
+   ],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.15
+  },
+  {
+   "id": "common_emitter_amp/miswire-3",
+   "base": "common_emitter_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "miswire",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.17
+  },
+  {
+   "id": "half_wave_rectifier/clean-0",
+   "base": "half_wave_rectifier",
+   "split": "dev",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "seconds": 0.17
+  },
+  {
+   "id": "half_wave_rectifier/clean-1",
+   "base": "half_wave_rectifier",
+   "split": "dev",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "seconds": 0.13
+  },
+  {
+   "id": "half_wave_rectifier/clean-2",
+   "base": "half_wave_rectifier",
+   "split": "dev",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "seconds": 0.16
+  },
+  {
+   "id": "half_wave_rectifier/clean-3",
+   "base": "half_wave_rectifier",
+   "split": "dev",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "seconds": 0.16
+  },
+  {
+   "id": "half_wave_rectifier/clean-4",
+   "base": "half_wave_rectifier",
+   "split": "dev",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "seconds": 0.16
+  },
+  {
+   "id": "half_wave_rectifier/wrong_value-1",
+   "base": "half_wave_rectifier",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "wrong_value",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.25
+  },
+  {
+   "id": "half_wave_rectifier/wrong_value-2",
+   "base": "half_wave_rectifier",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "wrong_value",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.16
+  },
+  {
+   "id": "half_wave_rectifier/unit_error-1",
+   "base": "half_wave_rectifier",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "unit_error",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.16
+  },
+  {
+   "id": "half_wave_rectifier/unit_error-2",
+   "base": "half_wave_rectifier",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "unit_error",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.16
+  },
+  {
+   "id": "half_wave_rectifier/unit_error-3",
+   "base": "half_wave_rectifier",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "unit_error",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.13
+  },
+  {
+   "id": "half_wave_rectifier/reversed-1",
+   "base": "half_wave_rectifier",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "reversed",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.14
+  },
+  {
+   "id": "half_wave_rectifier/open-1",
+   "base": "half_wave_rectifier",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "open",
+   "predicted_faulty": true,
+   "suspects": [
+    "Vin"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "Node 'n100' connects only to Vin (neg); that terminal is open."
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.14
+  },
+  {
+   "id": "half_wave_rectifier/open-2",
+   "base": "half_wave_rectifier",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "open",
+   "predicted_faulty": true,
+   "suspects": [
+    "D1"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "Node 'n100' connects only to D1 (cathode); that terminal is open."
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.15
+  },
+  {
+   "id": "half_wave_rectifier/open-3",
+   "base": "half_wave_rectifier",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "open",
+   "predicted_faulty": true,
+   "suspects": [
+    "C1"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "Node 'n100' connects only to C1 (pin2); that terminal is open.",
+    "No DC path to ground from node(s) 'n100'; their DC voltage is undefined."
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.16
+  },
+  {
+   "id": "half_wave_rectifier/short-1",
+   "base": "half_wave_rectifier",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "short",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.16
+  },
+  {
+   "id": "half_wave_rectifier/short-2",
+   "base": "half_wave_rectifier",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "short",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.15
+  },
+  {
+   "id": "half_wave_rectifier/short-3",
+   "base": "half_wave_rectifier",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "short",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.15
+  },
+  {
+   "id": "half_wave_rectifier/miswire-1",
+   "base": "half_wave_rectifier",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "miswire",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.15
+  },
+  {
+   "id": "half_wave_rectifier/miswire-2",
+   "base": "half_wave_rectifier",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "miswire",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.15
+  },
+  {
+   "id": "half_wave_rectifier/miswire-3",
+   "base": "half_wave_rectifier",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "miswire",
+   "predicted_faulty": true,
+   "suspects": [
+    "Vin"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "Node 'in' connects only to Vin (pos); that terminal is open."
+   ],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.15
+  },
+  {
+   "id": "inverting_amp/clean-0",
+   "base": "inverting_amp",
+   "split": "dev",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "seconds": 0.16
+  },
+  {
+   "id": "inverting_amp/clean-1",
+   "base": "inverting_amp",
+   "split": "dev",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "seconds": 0.23
+  },
+  {
+   "id": "inverting_amp/clean-2",
+   "base": "inverting_amp",
+   "split": "dev",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "seconds": 0.2
+  },
+  {
+   "id": "inverting_amp/clean-3",
+   "base": "inverting_amp",
+   "split": "dev",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "seconds": 0.22
+  },
+  {
+   "id": "inverting_amp/clean-4",
+   "base": "inverting_amp",
+   "split": "dev",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "seconds": 0.21
+  },
+  {
+   "id": "inverting_amp/wrong_value-1",
+   "base": "inverting_amp",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "wrong_value",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.29
+  },
+  {
+   "id": "inverting_amp/wrong_value-2",
+   "base": "inverting_amp",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "wrong_value",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.27
+  },
+  {
+   "id": "inverting_amp/wrong_value-3",
+   "base": "inverting_amp",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "wrong_value",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.22
+  },
+  {
+   "id": "inverting_amp/unit_error-1",
+   "base": "inverting_amp",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "unit_error",
+   "predicted_faulty": true,
+   "suspects": [
+    "X1",
+    "VCC",
+    "VEE",
+    "R1",
+    "R2"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "X1 output is stuck at a supply rail (-14.90 V)"
+   ],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.28
+  },
+  {
+   "id": "inverting_amp/unit_error-2",
+   "base": "inverting_amp",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "unit_error",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.2
+  },
+  {
+   "id": "inverting_amp/unit_error-3",
+   "base": "inverting_amp",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "unit_error",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.2
+  },
+  {
+   "id": "inverting_amp/reversed-1",
+   "base": "inverting_amp",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "reversed",
+   "predicted_faulty": true,
+   "suspects": [
+    "X1",
+    "VCC",
+    "VEE",
+    "R1",
+    "R2"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "X1 has no supply voltage across its power pins"
+   ],
+   "top1": false,
+   "top3": true,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.2
+  },
+  {
+   "id": "inverting_amp/reversed-2",
+   "base": "inverting_amp",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "reversed",
+   "predicted_faulty": true,
+   "suspects": [
+    "X1",
+    "VCC",
+    "VEE",
+    "R1",
+    "R2"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "X1 has no supply voltage across its power pins"
+   ],
+   "top1": false,
+   "top3": true,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.14
+  },
+  {
+   "id": "inverting_amp/swapped_inputs-1",
+   "base": "inverting_amp",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "swapped_inputs",
+   "predicted_faulty": true,
+   "suspects": [
+    "X1",
+    "VCC",
+    "VEE",
+    "R1",
+    "R2"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "X1 output is stuck at a supply rail (14.90 V)"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.39
+  },
+  {
+   "id": "inverting_amp/open-1",
+   "base": "inverting_amp",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "open",
+   "predicted_faulty": true,
+   "suspects": [
+    "VCC",
+    "X1",
+    "VEE",
+    "R1",
+    "R2"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "Node 'n100' connects only to VCC (neg); that terminal is open.",
+    "X1 has no supply voltage across its power pins"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.28
+  },
+  {
+   "id": "inverting_amp/open-2",
+   "base": "inverting_amp",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "open",
+   "predicted_faulty": true,
+   "suspects": [
+    "VEE",
+    "X1",
+    "VCC",
+    "R1",
+    "R2"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "Node 'n100' connects only to VEE (neg); that terminal is open.",
+    "X1 has no supply voltage across its power pins"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.23
+  },
+  {
+   "id": "inverting_amp/open-3",
+   "base": "inverting_amp",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "open",
+   "predicted_faulty": true,
+   "suspects": [
+    "R2"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "Node 'n100' connects only to R2 (pin1); that terminal is open."
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.3
+  },
+  {
+   "id": "inverting_amp/short-1",
+   "base": "inverting_amp",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "short",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.27
+  },
+  {
+   "id": "inverting_amp/short-2",
+   "base": "inverting_amp",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "short",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.2
+  },
+  {
+   "id": "inverting_amp/miswire-1",
+   "base": "inverting_amp",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "miswire",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.21
+  },
+  {
+   "id": "inverting_amp/miswire-2",
+   "base": "inverting_amp",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "miswire",
+   "predicted_faulty": true,
+   "suspects": [
+    "X1",
+    "R2",
+    "VCC",
+    "VEE",
+    "R1"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "Node 'vcc' connects only to X1 (pin4); that terminal is open.",
+    "VCC supplies 3.0 A; something is shorted",
+    "X1 has no supply voltage across its power pins"
+   ],
+   "top1": false,
+   "top3": true,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.21
+  },
+  {
+   "id": "inverting_amp/miswire-3",
+   "base": "inverting_amp",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "miswire",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.2
+  },
+  {
+   "id": "led_driver/clean-0",
+   "base": "led_driver",
+   "split": "dev",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "seconds": 0.16
+  },
+  {
+   "id": "led_driver/clean-1",
+   "base": "led_driver",
+   "split": "dev",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "seconds": 0.12
+  },
+  {
+   "id": "led_driver/clean-2",
+   "base": "led_driver",
+   "split": "dev",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "seconds": 0.12
+  },
+  {
+   "id": "led_driver/clean-3",
+   "base": "led_driver",
+   "split": "dev",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "seconds": 0.19
+  },
+  {
+   "id": "led_driver/clean-4",
+   "base": "led_driver",
+   "split": "dev",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "seconds": 0.17
+  },
+  {
+   "id": "led_driver/wrong_value-1",
+   "base": "led_driver",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "wrong_value",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.17
+  },
+  {
+   "id": "led_driver/wrong_value-2",
+   "base": "led_driver",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "wrong_value",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.17
+  },
+  {
+   "id": "led_driver/unit_error-1",
+   "base": "led_driver",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "unit_error",
+   "predicted_faulty": true,
+   "suspects": [
+    "R1",
+    "V1",
+    "D1"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "V1 supplies 1.4 A; something is shorted",
+    "D1 carries 1.38 A, enough to destroy it"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.15
+  },
+  {
+   "id": "led_driver/unit_error-2",
+   "base": "led_driver",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "unit_error",
+   "predicted_faulty": true,
+   "suspects": [
+    "D1",
+    "R1"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "D1 (LED) carries only 0.016 mA, so it is dark"
+   ],
+   "top1": false,
+   "top3": true,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.15
+  },
+  {
+   "id": "led_driver/reversed-1",
+   "base": "led_driver",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "reversed",
+   "predicted_faulty": true,
+   "suspects": [
+    "D1",
+    "R1"
+   ],
+   "sims": 1,
+   "fix": [
+    {
+     "op": "swap_pins",
+     "ref": "D1",
+     "pins": [
+      0,
+      1
+     ]
+    }
+   ],
+   "notes": [
+    "D1 (LED) carries only -0.010 mA, so it is dark",
+    "D1 is reverse biased; it is probably in backwards"
+   ],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.28
+  },
+  {
+   "id": "led_driver/reversed-2",
+   "base": "led_driver",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "reversed",
+   "predicted_faulty": true,
+   "suspects": [
+    "D1",
+    "R1"
+   ],
+   "sims": 1,
+   "fix": [
+    {
+     "op": "swap_pins",
+     "ref": "D1",
+     "pins": [
+      0,
+      1
+     ]
+    }
+   ],
+   "notes": [
+    "D1 (LED) carries only -0.010 mA, so it is dark",
+    "D1 is reverse biased; it is probably in backwards"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 0.28
+  },
+  {
+   "id": "led_driver/open-1",
+   "base": "led_driver",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "open",
+   "predicted_faulty": true,
+   "suspects": [
+    "V1",
+    "D1",
+    "R1"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "Node 'n100' connects only to V1 (neg); that terminal is open.",
+    "D1 (LED) carries only 0.000 mA, so it is dark"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.14
+  },
+  {
+   "id": "led_driver/open-2",
+   "base": "led_driver",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "open",
+   "predicted_faulty": true,
+   "suspects": [
+    "D1",
+    "R1"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "Node 'n100' connects only to D1 (cathode); that terminal is open.",
+    "D1 (LED) carries only 0.000 mA, so it is dark"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.12
+  },
+  {
+   "id": "led_driver/open-3",
+   "base": "led_driver",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "open",
+   "predicted_faulty": true,
+   "suspects": [
+    "V1",
+    "R1",
+    "D1"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "Node 'vcc' connects only to V1 (pos); that terminal is open.",
+    "Node 'n100' connects only to R1 (pin1); that terminal is open.",
+    "D1 (LED) carries only 0.000 mA, so it is dark"
+   ],
+   "top1": false,
+   "top3": true,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.12
+  },
+  {
+   "id": "led_driver/short-1",
+   "base": "led_driver",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "short",
+   "predicted_faulty": true,
+   "suspects": [
+    "D1",
+    "R1",
+    "R2"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "D1 (LED) carries only 0.000 mA, so it is dark"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.12
+  },
+  {
+   "id": "led_driver/short-2",
+   "base": "led_driver",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "short",
+   "predicted_faulty": true,
+   "suspects": [
+    "R1",
+    "R2",
+    "V1",
+    "D1"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "V1 supplies 1.5 A; something is shorted",
+    "D1 carries 1.53 A, enough to destroy it"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.13
+  },
+  {
+   "id": "led_driver/miswire-1",
+   "base": "led_driver",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "miswire",
+   "predicted_faulty": true,
+   "suspects": [
+    "R1",
+    "D1",
+    "V1"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "Node 'a' connects only to R1 (pin2); that terminal is open.",
+    "V1 supplies 1.5 A; something is shorted",
+    "D1 carries 1.53 A, enough to destroy it"
+   ],
+   "top1": false,
+   "top3": true,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.13
+  },
+  {
+   "id": "led_driver/miswire-2",
+   "base": "led_driver",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "miswire",
+   "predicted_faulty": true,
+   "suspects": [
+    "D1",
+    "V1",
+    "R1"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "D1 (LED) carries only 0.000 mA, so it is dark"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.12
+  },
+  {
+   "id": "led_driver/miswire-3",
+   "base": "led_driver",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "miswire",
+   "predicted_faulty": true,
+   "suspects": [
+    "D1",
+    "V1",
+    "R1"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "D1 (LED) carries only 0.000 mA, so it is dark"
+   ],
+   "top1": false,
+   "top3": true,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.14
+  },
+  {
+   "id": "noninverting_amp/clean-0",
+   "base": "noninverting_amp",
+   "split": "test",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "seconds": 0.21
+  },
+  {
+   "id": "noninverting_amp/clean-1",
+   "base": "noninverting_amp",
+   "split": "test",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "seconds": 0.21
+  },
+  {
+   "id": "noninverting_amp/clean-2",
+   "base": "noninverting_amp",
+   "split": "test",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "seconds": 0.19
+  },
+  {
+   "id": "noninverting_amp/clean-3",
+   "base": "noninverting_amp",
+   "split": "test",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "seconds": 0.2
+  },
+  {
+   "id": "noninverting_amp/clean-4",
+   "base": "noninverting_amp",
+   "split": "test",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "seconds": 0.2
+  },
+  {
+   "id": "noninverting_amp/wrong_value-1",
+   "base": "noninverting_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "wrong_value",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.16
+  },
+  {
+   "id": "noninverting_amp/wrong_value-2",
+   "base": "noninverting_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "wrong_value",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.27
+  },
+  {
+   "id": "noninverting_amp/wrong_value-3",
+   "base": "noninverting_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "wrong_value",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.16
+  },
+  {
+   "id": "noninverting_amp/unit_error-1",
+   "base": "noninverting_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "unit_error",
+   "predicted_faulty": true,
+   "suspects": [
+    "X1",
+    "VCC",
+    "VEE",
+    "Vin",
+    "R1"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "X1 output is stuck at a supply rail (11.89 V)"
+   ],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.15
+  },
+  {
+   "id": "noninverting_amp/unit_error-2",
+   "base": "noninverting_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "unit_error",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.17
+  },
+  {
+   "id": "noninverting_amp/unit_error-3",
+   "base": "noninverting_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "unit_error",
+   "predicted_faulty": true,
+   "suspects": [
+    "X1",
+    "VCC",
+    "VEE",
+    "Vin",
+    "R1"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "X1 output is stuck at a supply rail (11.90 V)"
+   ],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.18
+  },
+  {
+   "id": "noninverting_amp/reversed-1",
+   "base": "noninverting_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "reversed",
+   "predicted_faulty": true,
+   "suspects": [
+    "X1",
+    "VCC",
+    "VEE",
+    "Vin",
+    "R1"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "X1 has no supply voltage across its power pins"
+   ],
+   "top1": false,
+   "top3": true,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.19
+  },
+  {
+   "id": "noninverting_amp/reversed-2",
+   "base": "noninverting_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "reversed",
+   "predicted_faulty": true,
+   "suspects": [
+    "X1",
+    "VCC",
+    "VEE",
+    "Vin",
+    "R1"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "X1 has no supply voltage across its power pins"
+   ],
+   "top1": false,
+   "top3": true,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.19
+  },
+  {
+   "id": "noninverting_amp/reversed-3",
+   "base": "noninverting_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "reversed",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.3
+  },
+  {
+   "id": "noninverting_amp/swapped_inputs-1",
+   "base": "noninverting_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "swapped_inputs",
+   "predicted_faulty": true,
+   "suspects": [
+    "X1",
+    "VCC",
+    "VEE",
+    "Vin",
+    "R1"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "X1 output is stuck at a supply rail (-11.90 V)"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.35
+  },
+  {
+   "id": "noninverting_amp/open-1",
+   "base": "noninverting_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "open",
+   "predicted_faulty": true,
+   "suspects": [
+    "Vin",
+    "X1"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "Node 'in' connects only to Vin (pos); that terminal is open.",
+    "Node 'n100' connects only to X1 (pin1); that terminal is open."
+   ],
+   "top1": false,
+   "top3": true,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.26
+  },
+  {
+   "id": "noninverting_amp/open-2",
+   "base": "noninverting_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "open",
+   "predicted_faulty": true,
+   "suspects": [
+    "VEE",
+    "X1",
+    "VCC",
+    "Vin",
+    "R1"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "Node 'n100' connects only to VEE (neg); that terminal is open.",
+    "X1 has no supply voltage across its power pins"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.18
+  },
+  {
+   "id": "noninverting_amp/open-3",
+   "base": "noninverting_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "open",
+   "predicted_faulty": true,
+   "suspects": [
+    "Vin"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "Node 'n100' connects only to Vin (neg); that terminal is open."
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.19
+  },
+  {
+   "id": "noninverting_amp/short-1",
+   "base": "noninverting_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "short",
+   "predicted_faulty": true,
+   "suspects": [
+    "X1",
+    "VCC",
+    "VEE",
+    "Vin",
+    "R1"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "X1 output is stuck at a supply rail (11.89 V)"
+   ],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.17
+  },
+  {
+   "id": "noninverting_amp/short-2",
+   "base": "noninverting_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "short",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.17
+  },
+  {
+   "id": "noninverting_amp/miswire-1",
+   "base": "noninverting_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "miswire",
+   "predicted_faulty": true,
+   "suspects": [
+    "X1",
+    "VCC",
+    "VEE",
+    "Vin",
+    "R2"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "X1 output is stuck at a supply rail (11.90 V)"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.17
+  },
+  {
+   "id": "noninverting_amp/miswire-2",
+   "base": "noninverting_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "miswire",
+   "predicted_faulty": true,
+   "suspects": [
+    "X1",
+    "VCC",
+    "Vin",
+    "VEE",
+    "R1"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "Node 'vcc' connects only to X1 (pin4); that terminal is open.",
+    "VCC and Vin are voltage sources across the same nodes.",
+    "operating point failed to converge: op analysis produced no output; Warning: singular matrix:  check node vcc#branch"
+   ],
+   "top1": false,
+   "top3": true,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.11
+  },
+  {
+   "id": "noninverting_amp/miswire-3",
+   "base": "noninverting_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "miswire",
+   "predicted_faulty": true,
+   "suspects": [
+    "X1",
+    "VCC",
+    "VEE",
+    "Vin",
+    "R1"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "Node 'out' connects only to X1 (pin3); that terminal is open.",
+    "X1 output is stuck at a supply rail (-11.90 V)"
+   ],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.14
+  },
+  {
+   "id": "rc_highpass/clean-0",
+   "base": "rc_highpass",
+   "split": "test",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "seconds": 0.12
+  },
+  {
+   "id": "rc_highpass/clean-1",
+   "base": "rc_highpass",
+   "split": "test",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "seconds": 0.14
+  },
+  {
+   "id": "rc_highpass/clean-2",
+   "base": "rc_highpass",
+   "split": "test",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "seconds": 0.14
+  },
+  {
+   "id": "rc_highpass/clean-3",
+   "base": "rc_highpass",
+   "split": "test",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "seconds": 0.17
+  },
+  {
+   "id": "rc_highpass/clean-4",
+   "base": "rc_highpass",
+   "split": "test",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "seconds": 0.17
+  },
+  {
+   "id": "rc_highpass/wrong_value-1",
+   "base": "rc_highpass",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "wrong_value",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.15
+  },
+  {
+   "id": "rc_highpass/wrong_value-2",
+   "base": "rc_highpass",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "wrong_value",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.15
+  },
+  {
+   "id": "rc_highpass/wrong_value-3",
+   "base": "rc_highpass",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "wrong_value",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.15
+  },
+  {
+   "id": "rc_highpass/unit_error-1",
+   "base": "rc_highpass",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "unit_error",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.16
+  },
+  {
+   "id": "rc_highpass/unit_error-2",
+   "base": "rc_highpass",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "unit_error",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.16
+  },
+  {
+   "id": "rc_highpass/unit_error-3",
+   "base": "rc_highpass",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "unit_error",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.13
+  },
+  {
+   "id": "rc_highpass/open-1",
+   "base": "rc_highpass",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "open",
+   "predicted_faulty": true,
+   "suspects": [
+    "V1",
+    "C1"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "Node 'n100' connects only to V1 (pos); that terminal is open.",
+    "Node 'in' connects only to C1 (pin1); that terminal is open.",
+    "No DC path to ground from node(s) 'in'; their DC voltage is undefined."
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.23
+  },
+  {
+   "id": "rc_highpass/open-2",
+   "base": "rc_highpass",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "open",
+   "predicted_faulty": true,
+   "suspects": [
+    "R1",
+    "C1"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "Node 'n100' connects only to R1 (pin2); that terminal is open.",
+    "No DC path to ground from node(s) 'out', 'n100'; their DC voltage is undefined."
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.13
+  },
+  {
+   "id": "rc_highpass/open-3",
+   "base": "rc_highpass",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "open",
+   "predicted_faulty": true,
+   "suspects": [
+    "C1",
+    "R1"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "Node 'out' connects only to C1 (pin2); that terminal is open.",
+    "Node 'n100' connects only to R1 (pin1); that terminal is open.",
+    "No DC path to ground from node(s) 'out'; their DC voltage is undefined."
+   ],
+   "top1": false,
+   "top3": true,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.13
+  },
+  {
+   "id": "rc_highpass/short-1",
+   "base": "rc_highpass",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "short",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.14
+  },
+  {
+   "id": "rc_highpass/short-2",
+   "base": "rc_highpass",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "short",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.15
+  },
+  {
+   "id": "rc_highpass/miswire-1",
+   "base": "rc_highpass",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "miswire",
+   "predicted_faulty": true,
+   "suspects": [
+    "C1"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "Node 'out' connects only to C1 (pin2); that terminal is open.",
+    "No DC path to ground from node(s) 'out'; their DC voltage is undefined."
+   ],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.15
+  },
+  {
+   "id": "rc_highpass/miswire-2",
+   "base": "rc_highpass",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "miswire",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.24
+  },
+  {
+   "id": "rc_highpass/miswire-3",
+   "base": "rc_highpass",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "miswire",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.14
+  },
+  {
+   "id": "rc_lowpass/clean-0",
+   "base": "rc_lowpass",
+   "split": "dev",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "seconds": 0.16
+  },
+  {
+   "id": "rc_lowpass/clean-1",
+   "base": "rc_lowpass",
+   "split": "dev",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "seconds": 0.15
+  },
+  {
+   "id": "rc_lowpass/clean-2",
+   "base": "rc_lowpass",
+   "split": "dev",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "seconds": 0.15
+  },
+  {
+   "id": "rc_lowpass/clean-3",
+   "base": "rc_lowpass",
+   "split": "dev",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "seconds": 0.15
+  },
+  {
+   "id": "rc_lowpass/clean-4",
+   "base": "rc_lowpass",
+   "split": "dev",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "seconds": 0.12
+  },
+  {
+   "id": "rc_lowpass/wrong_value-1",
+   "base": "rc_lowpass",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "wrong_value",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.12
+  },
+  {
+   "id": "rc_lowpass/wrong_value-2",
+   "base": "rc_lowpass",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "wrong_value",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.11
+  },
+  {
+   "id": "rc_lowpass/wrong_value-3",
+   "base": "rc_lowpass",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "wrong_value",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.13
+  },
+  {
+   "id": "rc_lowpass/unit_error-1",
+   "base": "rc_lowpass",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "unit_error",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.13
+  },
+  {
+   "id": "rc_lowpass/unit_error-2",
+   "base": "rc_lowpass",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "unit_error",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.13
+  },
+  {
+   "id": "rc_lowpass/unit_error-3",
+   "base": "rc_lowpass",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "unit_error",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.13
+  },
+  {
+   "id": "rc_lowpass/open-1",
+   "base": "rc_lowpass",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "open",
+   "predicted_faulty": true,
+   "suspects": [
+    "V1",
+    "R1",
+    "C1"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "Node 'n100' connects only to V1 (neg); that terminal is open.",
+    "No DC path to ground from node(s) 'in', 'n100', 'out'; their DC voltage is undefined."
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.16
+  },
+  {
+   "id": "rc_lowpass/open-2",
+   "base": "rc_lowpass",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "open",
+   "predicted_faulty": true,
+   "suspects": [
+    "V1",
+    "R1",
+    "C1"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "Node 'n100' connects only to V1 (pos); that terminal is open.",
+    "Node 'in' connects only to R1 (pin1); that terminal is open.",
+    "No DC path to ground from node(s) 'in', 'out'; their DC voltage is undefined."
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.16
+  },
+  {
+   "id": "rc_lowpass/open-3",
+   "base": "rc_lowpass",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "open",
+   "predicted_faulty": true,
+   "suspects": [
+    "R1",
+    "C1"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "Node 'out' connects only to R1 (pin2); that terminal is open.",
+    "Node 'n100' connects only to C1 (pin1); that terminal is open.",
+    "No DC path to ground from node(s) 'n100'; their DC voltage is undefined."
+   ],
+   "top1": false,
+   "top3": true,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.16
+  },
+  {
+   "id": "rc_lowpass/short-1",
+   "base": "rc_lowpass",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "short",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.15
+  },
+  {
+   "id": "rc_lowpass/short-2",
+   "base": "rc_lowpass",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "short",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.15
+  },
+  {
+   "id": "rc_lowpass/miswire-1",
+   "base": "rc_lowpass",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "miswire",
+   "predicted_faulty": true,
+   "suspects": [
+    "V1",
+    "R1",
+    "C1"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "No DC path to ground from node(s) 'in', 'out'; their DC voltage is undefined."
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.14
+  },
+  {
+   "id": "rc_lowpass/miswire-2",
+   "base": "rc_lowpass",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "miswire",
+   "predicted_faulty": true,
+   "suspects": [
+    "V1"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "Node 'in' connects only to V1 (pos); that terminal is open."
+   ],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.15
+  },
+  {
+   "id": "rc_lowpass/miswire-3",
+   "base": "rc_lowpass",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "miswire",
+   "predicted_faulty": true,
+   "suspects": [
+    "R1"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "Node 'in' connects only to R1 (pin1); that terminal is open."
+   ],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.14
+  },
+  {
+   "id": "relaxation_oscillator/clean-0",
+   "base": "relaxation_oscillator",
+   "split": "test",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": true,
+   "suspects": [
+    "X1",
+    "VCC",
+    "VEE",
+    "R1",
+    "R2"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "X1 output is stuck at a supply rail (-11.89 V)"
+   ],
+   "seconds": 0.34
+  },
+  {
+   "id": "relaxation_oscillator/clean-1",
+   "base": "relaxation_oscillator",
+   "split": "test",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": true,
+   "suspects": [
+    "X1",
+    "VCC",
+    "Ct",
+    "Rt",
+    "R1"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "X1 output is stuck at a supply rail (-11.89 V)"
+   ],
+   "seconds": 0.37
+  },
+  {
+   "id": "relaxation_oscillator/clean-2",
+   "base": "relaxation_oscillator",
+   "split": "test",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": true,
+   "suspects": [
+    "X1",
+    "R1",
+    "Ct",
+    "R2",
+    "Rt"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "X1 output is stuck at a supply rail (-11.89 V)"
+   ],
+   "seconds": 0.27
+  },
+  {
+   "id": "relaxation_oscillator/clean-3",
+   "base": "relaxation_oscillator",
+   "split": "test",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": true,
+   "suspects": [
+    "X1",
+    "Ct",
+    "VCC",
+    "Rt",
+    "R1"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "X1 output is stuck at a supply rail (-11.89 V)"
+   ],
+   "seconds": 0.27
+  },
+  {
+   "id": "relaxation_oscillator/clean-4",
+   "base": "relaxation_oscillator",
+   "split": "test",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": true,
+   "suspects": [
+    "X1",
+    "R1",
+    "Ct",
+    "VCC",
+    "VEE"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "X1 output is stuck at a supply rail (-11.89 V)"
+   ],
+   "seconds": 0.3
+  },
+  {
+   "id": "relaxation_oscillator/wrong_value-1",
+   "base": "relaxation_oscillator",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "wrong_value",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.26
+  },
+  {
+   "id": "relaxation_oscillator/wrong_value-2",
+   "base": "relaxation_oscillator",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "wrong_value",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.29
+  },
+  {
+   "id": "relaxation_oscillator/wrong_value-3",
+   "base": "relaxation_oscillator",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "wrong_value",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.24
+  },
+  {
+   "id": "relaxation_oscillator/unit_error-1",
+   "base": "relaxation_oscillator",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "unit_error",
+   "predicted_faulty": true,
+   "suspects": [
+    "X1",
+    "VCC",
+    "VEE",
+    "R1",
+    "R2"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "X1 output is stuck at a supply rail (11.89 V)"
+   ],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.25
+  },
+  {
+   "id": "relaxation_oscillator/unit_error-2",
+   "base": "relaxation_oscillator",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "unit_error",
+   "predicted_faulty": true,
+   "suspects": [
+    "X1",
+    "VCC",
+    "VEE",
+    "R1",
+    "R2"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "X1 output is stuck at a supply rail (11.89 V)"
+   ],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.36
+  },
+  {
+   "id": "relaxation_oscillator/unit_error-3",
+   "base": "relaxation_oscillator",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "unit_error",
+   "predicted_faulty": true,
+   "suspects": [
+    "X1",
+    "VCC",
+    "VEE",
+    "R1",
+    "R2"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "X1 output is stuck at a supply rail (-11.89 V)"
+   ],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.26
+  },
+  {
+   "id": "relaxation_oscillator/reversed-1",
+   "base": "relaxation_oscillator",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "reversed",
+   "predicted_faulty": true,
+   "suspects": [
+    "X1",
+    "VCC",
+    "VEE",
+    "R1",
+    "R2"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "X1 has no supply voltage across its power pins"
+   ],
+   "top1": false,
+   "top3": true,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.26
+  },
+  {
+   "id": "relaxation_oscillator/reversed-2",
+   "base": "relaxation_oscillator",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "reversed",
+   "predicted_faulty": true,
+   "suspects": [
+    "X1",
+    "VCC",
+    "VEE",
+    "R1",
+    "R2"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "X1 has no supply voltage across its power pins"
+   ],
+   "top1": false,
+   "top3": true,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.33
+  },
+  {
+   "id": "relaxation_oscillator/swapped_inputs-1",
+   "base": "relaxation_oscillator",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "swapped_inputs",
+   "predicted_faulty": true,
+   "suspects": [
+    "X1",
+    "VCC",
+    "VEE",
+    "R1",
+    "R2"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "X1 output is stuck at a supply rail (11.89 V)"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.33
+  },
+  {
+   "id": "relaxation_oscillator/open-1",
+   "base": "relaxation_oscillator",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "open",
+   "predicted_faulty": true,
+   "suspects": [
+    "Ct"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "Node 'n100' connects only to Ct (pin1); that terminal is open.",
+    "No DC path to ground from node(s) 'n100'; their DC voltage is undefined."
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.22
+  },
+  {
+   "id": "relaxation_oscillator/open-2",
+   "base": "relaxation_oscillator",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "open",
+   "predicted_faulty": true,
+   "suspects": [
+    "X1"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "Node 'n100' connects only to X1 (pin1); that terminal is open."
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.33
+  },
+  {
+   "id": "relaxation_oscillator/open-3",
+   "base": "relaxation_oscillator",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "open",
+   "predicted_faulty": true,
+   "suspects": [
+    "VEE",
+    "X1",
+    "VCC",
+    "R1",
+    "R2"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "Node 'vee' connects only to VEE (pos); that terminal is open.",
+    "Node 'n100' connects only to X1 (pin5); that terminal is open.",
+    "X1 has no supply voltage across its power pins"
+   ],
+   "top1": false,
+   "top3": true,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.29
+  },
+  {
+   "id": "relaxation_oscillator/short-1",
+   "base": "relaxation_oscillator",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "short",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.34
+  },
+  {
+   "id": "relaxation_oscillator/short-2",
+   "base": "relaxation_oscillator",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "short",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.23
+  },
+  {
+   "id": "relaxation_oscillator/short-3",
+   "base": "relaxation_oscillator",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "short",
+   "predicted_faulty": true,
+   "suspects": [
+    "X1",
+    "VCC",
+    "VEE",
+    "R1",
+    "R2"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "X1 output is stuck at a supply rail (11.88 V)"
+   ],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.32
+  },
+  {
+   "id": "relaxation_oscillator/miswire-1",
+   "base": "relaxation_oscillator",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "miswire",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.32
+  },
+  {
+   "id": "relaxation_oscillator/miswire-2",
+   "base": "relaxation_oscillator",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "miswire",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.33
+  },
+  {
+   "id": "relaxation_oscillator/miswire-3",
+   "base": "relaxation_oscillator",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "miswire",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.36
+  },
+  {
+   "id": "rlc_bandpass/clean-0",
+   "base": "rlc_bandpass",
+   "split": "test",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "seconds": 0.16
+  },
+  {
+   "id": "rlc_bandpass/clean-1",
+   "base": "rlc_bandpass",
+   "split": "test",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "seconds": 0.22
+  },
+  {
+   "id": "rlc_bandpass/clean-2",
+   "base": "rlc_bandpass",
+   "split": "test",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "seconds": 0.2
+  },
+  {
+   "id": "rlc_bandpass/clean-3",
+   "base": "rlc_bandpass",
+   "split": "test",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "seconds": 0.21
+  },
+  {
+   "id": "rlc_bandpass/clean-4",
+   "base": "rlc_bandpass",
+   "split": "test",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "seconds": 0.21
+  },
+  {
+   "id": "rlc_bandpass/wrong_value-1",
+   "base": "rlc_bandpass",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "wrong_value",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.19
+  },
+  {
+   "id": "rlc_bandpass/wrong_value-2",
+   "base": "rlc_bandpass",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "wrong_value",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.2
+  },
+  {
+   "id": "rlc_bandpass/wrong_value-3",
+   "base": "rlc_bandpass",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "wrong_value",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.17
+  },
+  {
+   "id": "rlc_bandpass/unit_error-1",
+   "base": "rlc_bandpass",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "unit_error",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.17
+  },
+  {
+   "id": "rlc_bandpass/unit_error-2",
+   "base": "rlc_bandpass",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "unit_error",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.17
+  },
+  {
+   "id": "rlc_bandpass/unit_error-3",
+   "base": "rlc_bandpass",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "unit_error",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.16
+  },
+  {
+   "id": "rlc_bandpass/open-1",
+   "base": "rlc_bandpass",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "open",
+   "predicted_faulty": true,
+   "suspects": [
+    "C1",
+    "R1"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "Node 'out' connects only to C1 (pin2); that terminal is open.",
+    "Node 'n100' connects only to R1 (pin1); that terminal is open.",
+    "No DC path to ground from node(s) 'out'; their DC voltage is undefined."
+   ],
+   "top1": false,
+   "top3": true,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.16
+  },
+  {
+   "id": "rlc_bandpass/open-2",
+   "base": "rlc_bandpass",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "open",
+   "predicted_faulty": true,
+   "suspects": [
+    "R1",
+    "C1"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "Node 'n100' connects only to R1 (pin2); that terminal is open.",
+    "No DC path to ground from node(s) 'out', 'n100'; their DC voltage is undefined."
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.15
+  },
+  {
+   "id": "rlc_bandpass/open-3",
+   "base": "rlc_bandpass",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "open",
+   "predicted_faulty": true,
+   "suspects": [
+    "L1",
+    "C1"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "Node 'a' connects only to L1 (pin2); that terminal is open.",
+    "Node 'n100' connects only to C1 (pin1); that terminal is open.",
+    "No DC path to ground from node(s) 'n100'; their DC voltage is undefined."
+   ],
+   "top1": false,
+   "top3": true,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.15
+  },
+  {
+   "id": "rlc_bandpass/short-1",
+   "base": "rlc_bandpass",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "short",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.17
+  },
+  {
+   "id": "rlc_bandpass/short-2",
+   "base": "rlc_bandpass",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "short",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.17
+  },
+  {
+   "id": "rlc_bandpass/short-3",
+   "base": "rlc_bandpass",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "short",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.16
+  },
+  {
+   "id": "rlc_bandpass/miswire-1",
+   "base": "rlc_bandpass",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "miswire",
+   "predicted_faulty": true,
+   "suspects": [
+    "L1",
+    "C1"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "Node 'in' connects only to L1 (pin1); that terminal is open.",
+    "No DC path to ground from node(s) 'in', 'a'; their DC voltage is undefined."
+   ],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.16
+  },
+  {
+   "id": "rlc_bandpass/miswire-2",
+   "base": "rlc_bandpass",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "miswire",
+   "predicted_faulty": true,
+   "suspects": [
+    "R1"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "Node 'out' connects only to R1 (pin1); that terminal is open."
+   ],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.16
+  },
+  {
+   "id": "rlc_bandpass/miswire-3",
+   "base": "rlc_bandpass",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "miswire",
+   "predicted_faulty": true,
+   "suspects": [
+    "L1"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "Node 'a' connects only to L1 (pin2); that terminal is open."
+   ],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.15
+  },
+  {
+   "id": "summing_amp/clean-0",
+   "base": "summing_amp",
+   "split": "test",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "seconds": 0.2
+  },
+  {
+   "id": "summing_amp/clean-1",
+   "base": "summing_amp",
+   "split": "test",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "seconds": 0.18
+  },
+  {
+   "id": "summing_amp/clean-2",
+   "base": "summing_amp",
+   "split": "test",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "seconds": 0.33
+  },
+  {
+   "id": "summing_amp/clean-3",
+   "base": "summing_amp",
+   "split": "test",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "seconds": 0.26
+  },
+  {
+   "id": "summing_amp/clean-4",
+   "base": "summing_amp",
+   "split": "test",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "seconds": 0.16
+  },
+  {
+   "id": "summing_amp/wrong_value-1",
+   "base": "summing_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "wrong_value",
+   "predicted_faulty": true,
+   "suspects": [
+    "X1",
+    "VCC",
+    "VEE",
+    "R1",
+    "R2"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "X1 output is stuck at a supply rail (-11.90 V)"
+   ],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.2
+  },
+  {
+   "id": "summing_amp/wrong_value-2",
+   "base": "summing_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "wrong_value",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.21
+  },
+  {
+   "id": "summing_amp/wrong_value-3",
+   "base": "summing_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "wrong_value",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.18
+  },
+  {
+   "id": "summing_amp/unit_error-1",
+   "base": "summing_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "unit_error",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.21
+  },
+  {
+   "id": "summing_amp/unit_error-2",
+   "base": "summing_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "unit_error",
+   "predicted_faulty": true,
+   "suspects": [
+    "X1",
+    "VCC",
+    "VEE",
+    "R1",
+    "R2"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "X1 output is stuck at a supply rail (-11.90 V)"
+   ],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.18
+  },
+  {
+   "id": "summing_amp/unit_error-3",
+   "base": "summing_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "unit_error",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.21
+  },
+  {
+   "id": "summing_amp/reversed-1",
+   "base": "summing_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "reversed",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.21
+  },
+  {
+   "id": "summing_amp/reversed-2",
+   "base": "summing_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "reversed",
+   "predicted_faulty": true,
+   "suspects": [
+    "X1",
+    "VCC",
+    "VEE",
+    "R1",
+    "R2"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "X1 has no supply voltage across its power pins"
+   ],
+   "top1": false,
+   "top3": true,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.24
+  },
+  {
+   "id": "summing_amp/reversed-3",
+   "base": "summing_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "reversed",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.16
+  },
+  {
+   "id": "summing_amp/swapped_inputs-1",
+   "base": "summing_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "swapped_inputs",
+   "predicted_faulty": true,
+   "suspects": [
+    "X1",
+    "VCC",
+    "VEE",
+    "R1",
+    "R2"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "X1 output is stuck at a supply rail (-11.89 V)"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.21
+  },
+  {
+   "id": "summing_amp/open-1",
+   "base": "summing_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "open",
+   "predicted_faulty": true,
+   "suspects": [
+    "V1"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "Node 'n100' connects only to V1 (neg); that terminal is open."
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.23
+  },
+  {
+   "id": "summing_amp/open-2",
+   "base": "summing_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "open",
+   "predicted_faulty": true,
+   "suspects": [
+    "V2"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "Node 'n100' connects only to V2 (neg); that terminal is open."
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.3
+  },
+  {
+   "id": "summing_amp/open-3",
+   "base": "summing_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "open",
+   "predicted_faulty": true,
+   "suspects": [
+    "VCC",
+    "X1",
+    "VEE",
+    "R1",
+    "R2"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "Node 'vcc' connects only to VCC (pos); that terminal is open.",
+    "Node 'n100' connects only to X1 (pin4); that terminal is open.",
+    "X1 has no supply voltage across its power pins"
+   ],
+   "top1": false,
+   "top3": true,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.26
+  },
+  {
+   "id": "summing_amp/short-1",
+   "base": "summing_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "short",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.27
+  },
+  {
+   "id": "summing_amp/short-2",
+   "base": "summing_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "short",
+   "predicted_faulty": true,
+   "suspects": [
+    "X1",
+    "VCC",
+    "VEE",
+    "R1",
+    "R2"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "X1 output is stuck at a supply rail (-11.89 V)"
+   ],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.24
+  },
+  {
+   "id": "summing_amp/short-3",
+   "base": "summing_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "short",
+   "predicted_faulty": true,
+   "suspects": [
+    "X1",
+    "VCC",
+    "VEE",
+    "R1",
+    "R2"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "X1 output is stuck at a supply rail (-11.89 V)"
+   ],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.24
+  },
+  {
+   "id": "summing_amp/miswire-1",
+   "base": "summing_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "miswire",
+   "predicted_faulty": true,
+   "suspects": [
+    "V1",
+    "X1",
+    "VCC",
+    "VEE",
+    "R1"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "Node 'a' connects only to V1 (pos); that terminal is open.",
+    "X1 output is stuck at a supply rail (-11.89 V)"
+   ],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.25
+  },
+  {
+   "id": "summing_amp/miswire-2",
+   "base": "summing_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "miswire",
+   "predicted_faulty": true,
+   "suspects": [
+    "R1",
+    "VEE",
+    "V1",
+    "VCC",
+    "V2"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "Node 'a' connects only to R1 (pin1); that terminal is open.",
+    "VEE and V1 are voltage sources across the same nodes.",
+    "operating point failed to converge: op analysis produced no output; Warning: singular matrix:  check node vee#branch"
+   ],
+   "top1": false,
+   "top3": true,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.16
+  },
+  {
+   "id": "summing_amp/miswire-3",
+   "base": "summing_amp",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "miswire",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.24
+  },
+  {
+   "id": "voltage_divider/clean-0",
+   "base": "voltage_divider",
+   "split": "dev",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "seconds": 0.15
+  },
+  {
+   "id": "voltage_divider/clean-1",
+   "base": "voltage_divider",
+   "split": "dev",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "seconds": 0.16
+  },
+  {
+   "id": "voltage_divider/clean-2",
+   "base": "voltage_divider",
+   "split": "dev",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "seconds": 0.15
+  },
+  {
+   "id": "voltage_divider/clean-3",
+   "base": "voltage_divider",
+   "split": "dev",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "seconds": 0.19
+  },
+  {
+   "id": "voltage_divider/clean-4",
+   "base": "voltage_divider",
+   "split": "dev",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "seconds": 0.18
+  },
+  {
+   "id": "voltage_divider/wrong_value-1",
+   "base": "voltage_divider",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "wrong_value",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.18
+  },
+  {
+   "id": "voltage_divider/wrong_value-2",
+   "base": "voltage_divider",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "wrong_value",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.18
+  },
+  {
+   "id": "voltage_divider/wrong_value-3",
+   "base": "voltage_divider",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "wrong_value",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.17
+  },
+  {
+   "id": "voltage_divider/unit_error-1",
+   "base": "voltage_divider",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "unit_error",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.17
+  },
+  {
+   "id": "voltage_divider/unit_error-2",
+   "base": "voltage_divider",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "unit_error",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.17
+  },
+  {
+   "id": "voltage_divider/unit_error-3",
+   "base": "voltage_divider",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "unit_error",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.16
+  },
+  {
+   "id": "voltage_divider/reversed-1",
+   "base": "voltage_divider",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "reversed",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.16
+  },
+  {
+   "id": "voltage_divider/open-1",
+   "base": "voltage_divider",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "open",
+   "predicted_faulty": true,
+   "suspects": [
+    "V1"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "Node 'n100' connects only to V1 (neg); that terminal is open."
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.16
+  },
+  {
+   "id": "voltage_divider/open-2",
+   "base": "voltage_divider",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "open",
+   "predicted_faulty": true,
+   "suspects": [
+    "R1",
+    "R2"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "Node 'n100' connects only to R1 (pin2); that terminal is open.",
+    "Node 'out' connects only to R2 (pin1); that terminal is open."
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.16
+  },
+  {
+   "id": "voltage_divider/open-3",
+   "base": "voltage_divider",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "open",
+   "predicted_faulty": true,
+   "suspects": [
+    "V1",
+    "R1"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "Node 'in' connects only to V1 (pos); that terminal is open.",
+    "Node 'n100' connects only to R1 (pin1); that terminal is open."
+   ],
+   "top1": false,
+   "top3": true,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.16
+  },
+  {
+   "id": "voltage_divider/short-1",
+   "base": "voltage_divider",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "short",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.1
+  },
+  {
+   "id": "voltage_divider/short-2",
+   "base": "voltage_divider",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "short",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.1
+  },
+  {
+   "id": "voltage_divider/miswire-1",
+   "base": "voltage_divider",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "miswire",
+   "predicted_faulty": true,
+   "suspects": [
+    "R1"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "Node 'in' connects only to R1 (pin1); that terminal is open."
+   ],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.09
+  },
+  {
+   "id": "voltage_divider/miswire-2",
+   "base": "voltage_divider",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "miswire",
+   "predicted_faulty": true,
+   "suspects": [
+    "R1"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "Node 'out' connects only to R1 (pin2); that terminal is open."
+   ],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.17
+  },
+  {
+   "id": "voltage_divider/miswire-3",
+   "base": "voltage_divider",
+   "split": "dev",
+   "label": "faulty",
+   "fault_type": "miswire",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.15
+  },
+  {
+   "id": "wheatstone_bridge/clean-0",
+   "base": "wheatstone_bridge",
+   "split": "test",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "seconds": 0.14
+  },
+  {
+   "id": "wheatstone_bridge/clean-1",
+   "base": "wheatstone_bridge",
+   "split": "test",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "seconds": 0.15
+  },
+  {
+   "id": "wheatstone_bridge/clean-2",
+   "base": "wheatstone_bridge",
+   "split": "test",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "seconds": 0.17
+  },
+  {
+   "id": "wheatstone_bridge/wrong_value-1",
+   "base": "wheatstone_bridge",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "wrong_value",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.13
+  },
+  {
+   "id": "wheatstone_bridge/wrong_value-2",
+   "base": "wheatstone_bridge",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "wrong_value",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.16
+  },
+  {
+   "id": "wheatstone_bridge/wrong_value-3",
+   "base": "wheatstone_bridge",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "wrong_value",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.15
+  },
+  {
+   "id": "wheatstone_bridge/unit_error-1",
+   "base": "wheatstone_bridge",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "unit_error",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.15
+  },
+  {
+   "id": "wheatstone_bridge/unit_error-2",
+   "base": "wheatstone_bridge",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "unit_error",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.16
+  },
+  {
+   "id": "wheatstone_bridge/unit_error-3",
+   "base": "wheatstone_bridge",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "unit_error",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.17
+  },
+  {
+   "id": "wheatstone_bridge/reversed-1",
+   "base": "wheatstone_bridge",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "reversed",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.15
+  },
+  {
+   "id": "wheatstone_bridge/open-1",
+   "base": "wheatstone_bridge",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "open",
+   "predicted_faulty": true,
+   "suspects": [
+    "R2"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "Node 'n100' connects only to R2 (pin2); that terminal is open."
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.13
+  },
+  {
+   "id": "wheatstone_bridge/open-2",
+   "base": "wheatstone_bridge",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "open",
+   "predicted_faulty": true,
+   "suspects": [
+    "R1"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "Node 'n100' connects only to R1 (pin1); that terminal is open."
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.13
+  },
+  {
+   "id": "wheatstone_bridge/open-3",
+   "base": "wheatstone_bridge",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "open",
+   "predicted_faulty": true,
+   "suspects": [
+    "R3",
+    "Rx"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "Node 'n100' connects only to R3 (pin2); that terminal is open.",
+    "Node 'b' connects only to Rx (pin1); that terminal is open."
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.14
+  },
+  {
+   "id": "wheatstone_bridge/short-1",
+   "base": "wheatstone_bridge",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "short",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.14
+  },
+  {
+   "id": "wheatstone_bridge/short-2",
+   "base": "wheatstone_bridge",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "short",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.14
+  },
+  {
+   "id": "wheatstone_bridge/short-3",
+   "base": "wheatstone_bridge",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "short",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.15
+  },
+  {
+   "id": "wheatstone_bridge/miswire-1",
+   "base": "wheatstone_bridge",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "miswire",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.23
+  },
+  {
+   "id": "wheatstone_bridge/miswire-2",
+   "base": "wheatstone_bridge",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "miswire",
+   "predicted_faulty": true,
+   "suspects": [
+    "R2"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "Node 'a' connects only to R2 (pin1); that terminal is open."
+   ],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.14
+  },
+  {
+   "id": "wheatstone_bridge/miswire-3",
+   "base": "wheatstone_bridge",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "miswire",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.14
+  },
+  {
+   "id": "zener_regulator/clean-0",
+   "base": "zener_regulator",
+   "split": "test",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "seconds": 0.14
+  },
+  {
+   "id": "zener_regulator/clean-1",
+   "base": "zener_regulator",
+   "split": "test",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "seconds": 0.14
+  },
+  {
+   "id": "zener_regulator/clean-2",
+   "base": "zener_regulator",
+   "split": "test",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "seconds": 0.13
+  },
+  {
+   "id": "zener_regulator/clean-3",
+   "base": "zener_regulator",
+   "split": "test",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "seconds": 0.13
+  },
+  {
+   "id": "zener_regulator/clean-4",
+   "base": "zener_regulator",
+   "split": "test",
+   "label": "clean",
+   "fault_type": null,
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "seconds": 0.24
+  },
+  {
+   "id": "zener_regulator/wrong_value-1",
+   "base": "zener_regulator",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "wrong_value",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.15
+  },
+  {
+   "id": "zener_regulator/wrong_value-2",
+   "base": "zener_regulator",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "wrong_value",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.13
+  },
+  {
+   "id": "zener_regulator/wrong_value-3",
+   "base": "zener_regulator",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "wrong_value",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.13
+  },
+  {
+   "id": "zener_regulator/unit_error-1",
+   "base": "zener_regulator",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "unit_error",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.15
+  },
+  {
+   "id": "zener_regulator/unit_error-2",
+   "base": "zener_regulator",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "unit_error",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.14
+  },
+  {
+   "id": "zener_regulator/unit_error-3",
+   "base": "zener_regulator",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "unit_error",
+   "predicted_faulty": true,
+   "suspects": [
+    "R1",
+    "V1",
+    "D1",
+    "RL"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "V1 supplies 4.6 A; something is shorted",
+    "R1 dissipates 9.9 W",
+    "D1 carries 4.58 A, enough to destroy it"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.14
+  },
+  {
+   "id": "zener_regulator/reversed-1",
+   "base": "zener_regulator",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "reversed",
+   "predicted_faulty": true,
+   "suspects": [
+    "D1"
+   ],
+   "sims": 1,
+   "fix": [
+    {
+     "op": "swap_pins",
+     "ref": "D1",
+     "pins": [
+      0,
+      1
+     ]
+    }
+   ],
+   "notes": [
+    "Zener D1 is forward biased; it is probably in backwards"
+   ],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.29
+  },
+  {
+   "id": "zener_regulator/reversed-2",
+   "base": "zener_regulator",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "reversed",
+   "predicted_faulty": true,
+   "suspects": [
+    "D1"
+   ],
+   "sims": 1,
+   "fix": [
+    {
+     "op": "swap_pins",
+     "ref": "D1",
+     "pins": [
+      0,
+      1
+     ]
+    }
+   ],
+   "notes": [
+    "Zener D1 is forward biased; it is probably in backwards"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": true,
+   "fix_exact": true,
+   "seconds": 0.27
+  },
+  {
+   "id": "zener_regulator/open-1",
+   "base": "zener_regulator",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "open",
+   "predicted_faulty": true,
+   "suspects": [
+    "V1"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "Node 'n100' connects only to V1 (neg); that terminal is open."
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.15
+  },
+  {
+   "id": "zener_regulator/open-2",
+   "base": "zener_regulator",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "open",
+   "predicted_faulty": true,
+   "suspects": [
+    "D1"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "Node 'n100' connects only to D1 (cathode); that terminal is open."
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.13
+  },
+  {
+   "id": "zener_regulator/open-3",
+   "base": "zener_regulator",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "open",
+   "predicted_faulty": true,
+   "suspects": [
+    "D1"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "Node 'n100' connects only to D1 (anode); that terminal is open."
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.13
+  },
+  {
+   "id": "zener_regulator/short-1",
+   "base": "zener_regulator",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "short",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.14
+  },
+  {
+   "id": "zener_regulator/short-2",
+   "base": "zener_regulator",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "short",
+   "predicted_faulty": true,
+   "suspects": [
+    "R1",
+    "R2",
+    "V1",
+    "D1",
+    "RL"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "V1 supplies 6.7 A; something is shorted",
+    "D1 carries 6.71 A, enough to destroy it"
+   ],
+   "top1": true,
+   "top3": true,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.16
+  },
+  {
+   "id": "zener_regulator/short-3",
+   "base": "zener_regulator",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "short",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.16
+  },
+  {
+   "id": "zener_regulator/miswire-1",
+   "base": "zener_regulator",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "miswire",
+   "predicted_faulty": true,
+   "suspects": [
+    "R1",
+    "D1",
+    "RL",
+    "V1"
+   ],
+   "sims": 1,
+   "fix": null,
+   "notes": [
+    "Node 'in' connects only to R1 (pin1); that terminal is open.",
+    "V1 supplies 6.7 A; something is shorted",
+    "D1 carries 6.72 A, enough to destroy it"
+   ],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.15
+  },
+  {
+   "id": "zener_regulator/miswire-2",
+   "base": "zener_regulator",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "miswire",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.14
+  },
+  {
+   "id": "zener_regulator/miswire-3",
+   "base": "zener_regulator",
+   "split": "test",
+   "label": "faulty",
+   "fault_type": "miswire",
+   "predicted_faulty": false,
+   "suspects": [],
+   "sims": 1,
+   "fix": null,
+   "notes": [],
+   "top1": false,
+   "top3": false,
+   "fix_pass": false,
+   "fix_exact": false,
+   "seconds": 0.14
+  }
+ ]
+}

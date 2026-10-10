@@ -26,10 +26,69 @@ netlist + intent ─► spec ─► ngspice ─► assertion results ─► diag
 | Stage | What | Status |
 |---|---|---|
 | 1 | Netlist parser, ngspice runner, spec checker, static checks, edit ops, CLI | ✅ done |
-| 2 | Fault injector + benchmark set + rules-only baseline | next |
+| 2 | Fault injector + benchmark set + rules-only baseline + oracle search reference | ✅ done |
 | 3 | LLM spec compiler, diagnosis, verify-and-retry fix loop, ablations | |
 | 4 | 3D frontend (React Three Fiber): node height = voltage, current particles, fault glow | |
 | 5 | Results table, demo GIF, deploy | |
+
+## Benchmark
+
+15 base circuits (dividers, RC/RLC filters, op-amp amplifiers, a summer, an oscillator,
+rectifiers, a Zener regulator, BJT switch and amplifier, a Wheatstone bridge), each with a
+plain-English description and a hidden **oracle spec** used only for grading.
+
+From these, `bench build` generates ~315 cases:
+
+* **Faulty cases.** Seven student-style fault types are injected: wrong value (×10),
+  unit-prefix error (×1000), reversed part (diode, transistor, battery), swapped op-amp
+  inputs, open pin, short across a part, and a pin in the wrong breadboard row. A mutation
+  is kept only if it actually violates the oracle spec; harmless mutations are discarded
+  and counted. Injected parts and nodes get neutral names, so the netlist leaves no clues.
+* **Clean cases.** The original design plus copies with values drifted within ±5 %
+  tolerance and parts reordered. These measure false alarms.
+* **Splits.** The 5 original examples form `dev` (fine to look at while tuning prompts);
+  the other 10 circuits are held out as `test`.
+
+A diagnoser sees only the netlist and the description. It returns a verdict, ranked
+suspect components, and optionally a fix as structured edits. The grader then measures:
+
+| Metric | Meaning |
+|---|---|
+| Detection | faulty cases flagged |
+| False alarm | clean cases flagged |
+| Loc@1 / Loc@3 | the truly faulty part ranked first / in the top 3 |
+| Fix passes sim | the edited circuit passes the hidden oracle spec in ngspice (≤ 3 edits) |
+| Fix = original | the edit restores the original design exactly (stricter) |
+
+Results, with 95 % confidence intervals, are in [benchmark/RESULTS.md](benchmark/RESULTS.md).
+
+Diagnosers so far:
+
+* **`rules`**: the no-AI baseline. Static topology checks plus physics sanity checks on
+  the simulated operating point (dark LED, part dissipating watts, op-amp pinned to a
+  rail, transistor in cutoff). It catches every open connection but almost no wrong
+  values, because a 10 kΩ resistor isn't "wrong" without knowing the intent. All of its
+  false alarms are the relaxation oscillator, whose op-amp sits at a rail *by design*.
+* **`search`**: given a spec, tries every plausible single edit, re-simulates each one,
+  ranks components by how close their best edit comes to passing, and returns the
+  cheapest verified fix. Run with the oracle spec, it is an upper-bound reference. In
+  stage 3 it runs on a spec the LLM writes from the description instead.
+
+  Its 100 % detection and fix rates are true by construction: it grades with the same
+  oracle that defines "faulty", and its edit vocabulary covers the fault model. The
+  informative numbers are the ones below 100 %. Loc@1 of 85 % and exact-fix of 84 % show
+  that some faults are genuinely **ambiguous**: halving R1 and doubling R2 give the same
+  divider ratio, so even perfect knowledge of the intent can't say which resistor the
+  student misread. That sets the realistic ceiling for any method on localization.
+
+### A simulation subtlety worth knowing
+
+An op-amp with swapped inputs has positive feedback. Its DC equations still have a
+solution at the "correct" output voltage, and Newton iteration finds it, so a naive
+simulator reports the faulty circuit as working. A real circuit can't sit at that unstable
+point; it latches to a rail. The simulator therefore kicks each op-amp output with a 1 pC
+pulse, watches for 2 ms, and if the circuit runs away it re-solves from the latched state.
+Without this check, half of the swapped-input faults were invisible.
 
 ## Setup
 
@@ -49,6 +108,11 @@ python -m venv .venv
 python -m workbench check examples/voltage_divider
 python -m workbench check my_circuit.cir --spec my_spec.json --json
 python -m workbench deck examples/inverting_amp      # show the generated ngspice deck
+
+python -m workbench bench build                      # regenerate the benchmark (~30 s)
+python -m workbench bench run rules                  # evaluate a diagnoser
+python -m workbench bench run search --workers 3
+python -m workbench bench report                     # rebuild benchmark/RESULTS.md
 ```
 
 ## Layout
@@ -61,7 +125,10 @@ workbench/
   checks.py       static topology checks (floating nodes, missing ground, shorts, ...)
   edits.py        structured edits shared by fault injection and proposed fixes
   models/         standard parts library (diodes, LEDs, BJTs, op-amp macromodel)
-examples/         circuit.cir + spec.json pairs
+  diagnose/       diagnosers: rules baseline, spec-guided search (LLM agents in stage 3)
+  bench/          fault injection, dataset builder, evaluator
+examples/         15 base circuits: circuit.cir + spec.json (the hidden oracle)
+benchmark/        cases.jsonl, manifest.json, results/, RESULTS.md
 tests/
 ```
 
@@ -73,6 +140,7 @@ tests/
 | `dc_current` | DC current through an element (magnitude unless `signed`) | `element` |
 | `ac_gain_db` | gain at a frequency | `node`, `input`, `freq` |
 | `cutoff_freq` | −3 dB point relative to passband peak | `node`, `input`, `response` (`lowpass`/`highpass`) |
+| `peak_freq` | frequency of maximum gain (resonance) | `node`, `input` |
 | `tran_max` / `tran_min` / `tran_pkpk` / `tran_mean` / `tran_final` | waveform statistics | `node` |
 | `tran_frequency` | oscillation frequency | `node` |
 

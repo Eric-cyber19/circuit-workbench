@@ -1,0 +1,6 @@
+* Zener shunt regulator: 12 V in, ~5.1 V out into a 1 k load
+V1 in 0 DC 12
+R1 in out 470
+D1 0 out DZ5V1
+RL out 0 1k
+.end

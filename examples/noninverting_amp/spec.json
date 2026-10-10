@@ -1,0 +1,10 @@
+{
+  "description": "Non-inverting amplifier with a gain of 3.2 on +/-12 V supplies; a 0.5 V input should give 1.6 V out.",
+  "analyses": {"op": true, "ac": {"start": 10, "stop": "100k"}},
+  "assertions": [
+    {"type": "dc_voltage", "node": "out", "expected": 1.6, "tol_pct": 3,
+     "description": "Output for 0.5 V in"},
+    {"type": "ac_gain_db", "node": "out", "input": "in", "freq": "1k", "expected": 10.1, "tol": 0.5,
+     "description": "Gain at 1 kHz (3.2 = 10.1 dB)"}
+  ]
+}

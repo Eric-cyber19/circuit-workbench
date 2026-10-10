@@ -1,0 +1,12 @@
+{
+  "description": "Single-transistor common-emitter amplifier on 12 V, biased with the collector near mid-supply and a voltage gain over 40 dB at 1 kHz.",
+  "analyses": {"op": true, "ac": {"start": 10, "stop": "1meg"}},
+  "assertions": [
+    {"type": "dc_voltage", "node": "c", "min": 4.0, "max": 8.0,
+     "description": "Collector bias"},
+    {"type": "dc_voltage", "node": "e", "min": 0.9, "max": 1.8,
+     "description": "Emitter bias"},
+    {"type": "ac_gain_db", "node": "out", "input": "in", "freq": "1k", "min": 40,
+     "description": "Midband gain"}
+  ]
+}

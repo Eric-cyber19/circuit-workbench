@@ -1,0 +1,10 @@
+* Inverting summer: out = -(V1 + 0.5*V2)
+VCC vcc 0 DC 12
+VEE vee 0 DC -12
+V1 a 0 DC 1
+V2 b 0 DC 0.5
+R1 a sum 10k
+R2 b sum 20k
+Rf sum out 10k
+X1 0 sum out vcc vee OPAMP
+.end

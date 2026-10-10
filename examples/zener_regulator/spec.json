@@ -1,0 +1,10 @@
+{
+  "description": "Regulate 12 V down to about 5.1 V with a 5.1 V Zener and a series resistor, keeping the Zener in regulation (at least 1 mA) with a 1 k load.",
+  "analyses": {"op": true},
+  "assertions": [
+    {"type": "dc_voltage", "node": "out", "expected": 5.1, "tol_pct": 5,
+     "description": "Regulated output"},
+    {"type": "dc_current", "element": "D1", "min": "1m", "max": "30m",
+     "description": "Zener current"}
+  ]
+}

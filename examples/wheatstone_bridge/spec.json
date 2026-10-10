@@ -1,0 +1,10 @@
+{
+  "description": "Balanced Wheatstone bridge on 10 V: both midpoints sit at 5 V so the differential output between a and b is zero.",
+  "analyses": {"op": true},
+  "assertions": [
+    {"type": "dc_voltage", "node": "a", "ref_node": "b", "expected": 0, "tol": 0.05,
+     "description": "Bridge differential output"},
+    {"type": "dc_voltage", "node": "a", "expected": 5, "tol_pct": 2,
+     "description": "Left midpoint"}
+  ]
+}

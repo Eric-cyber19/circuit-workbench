@@ -1,0 +1,9 @@
+* Full-wave bridge rectifier with reservoir capacitor, 12 V peak 60 Hz
+Vin a b SIN(0 12 60)
+D1 a out D1N4001
+D2 b out D1N4001
+D3 0 a D1N4001
+D4 0 b D1N4001
+RL out 0 1k
+C1 out 0 220u
+.end

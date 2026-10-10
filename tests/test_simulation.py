@@ -27,7 +27,10 @@ def run(name, edits=()):
     return check_spec(spec, simulate(circuit, spec.analyses), circuit)
 
 
-@pytest.mark.parametrize("name", sorted(FAULTS))
+ALL_EXAMPLES = sorted(p.name for p in EXAMPLES.iterdir() if (p / "spec.json").exists())
+
+
+@pytest.mark.parametrize("name", ALL_EXAMPLES)
 def test_example_meets_spec(name):
     report = run(name)
     assert report.passed, [r.message for r in report.failures]
@@ -44,5 +47,8 @@ def test_divider_values():
     assert report.results[0].measured == pytest.approx(9 * 6.8 / 18.8, rel=1e-6)
 
 
-def test_every_example_has_a_fault_case():
-    assert {p.name for p in EXAMPLES.iterdir() if p.is_dir()} == set(FAULTS)
+def test_swapped_opamp_inputs_latch_to_rail():
+    # Positive feedback has a valid but unstable DC solution; the simulator must not report it.
+    report = run("summing_amp", [Edit("swap_pins", ref="X1", pins=(0, 1))])
+    assert not report.passed
+    assert abs(report.results[0].measured) > 10

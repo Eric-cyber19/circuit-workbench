@@ -1,0 +1,10 @@
+{
+  "description": "Op-amp square-wave oscillator running near 455 Hz with a nearly rail-to-rail output on +/-12 V.",
+  "analyses": {"op": false, "tran": {"step": "2u", "stop": "20m", "start": "5m"}},
+  "assertions": [
+    {"type": "tran_frequency", "node": "out", "expected": 455, "tol_pct": 10,
+     "description": "Oscillation frequency"},
+    {"type": "tran_pkpk", "node": "out", "min": 20,
+     "description": "Output swing"}
+  ]
+}

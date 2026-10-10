@@ -174,10 +174,14 @@ def _transfer(a: dict, sim: SimResult):
     ac = _require(sim.ac, "AC")
     try:
         out = ac.node(a["node"])
-        h = out / ac.node(a["input"]) if a.get("input") else out
+        with np.errstate(divide="ignore", invalid="ignore"):
+            h = out / ac.node(a["input"]) if a.get("input") else out
     except KeyError as e:
         raise MeasureError(f"node {e} not found in circuit") from None
-    return ac.x, np.abs(h)
+    mag = np.abs(h)
+    if not np.all(np.isfinite(mag)):
+        raise MeasureError("input node carries no AC signal")
+    return ac.x, mag
 
 
 def _ac_gain_db(a: dict, sim: SimResult, circuit: Circuit):
@@ -203,6 +207,14 @@ def _cutoff_freq(a: dict, sim: SimResult, circuit: Circuit):
     lf = np.log10([f[k - 1], f[k]])
     frac = (mag[k - 1] - target) / (mag[k - 1] - mag[k])
     return 10 ** (lf[0] + frac * (lf[1] - lf[0])), "Hz"
+
+
+def _peak_freq(a: dict, sim: SimResult, circuit: Circuit):
+    f, mag = _transfer(a, sim)
+    k = int(np.argmax(mag))
+    if k in (0, len(f) - 1):
+        raise MeasureError("response peaks at the edge of the sweep; no resonance inside it")
+    return float(f[k]), "Hz"
 
 
 def _tran_signal(a: dict, sim: SimResult):
@@ -248,6 +260,7 @@ MEASURES: dict[str, Callable] = {
     "dc_current": _dc_current,
     "ac_gain_db": _ac_gain_db,
     "cutoff_freq": _cutoff_freq,
+    "peak_freq": _peak_freq,
     "tran_max": _tran_stat(np.max),
     "tran_min": _tran_stat(np.min),
     "tran_pkpk": _tran_stat(lambda v: v.max() - v.min()),

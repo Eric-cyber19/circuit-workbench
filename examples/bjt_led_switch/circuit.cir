@@ -1,0 +1,8 @@
+* NPN low-side switch driving a red LED from a 5 V logic signal
+V1 vcc 0 DC 5
+Vctl ctl 0 DC 5
+RB ctl b 4.7k
+Q1 c b 0 2N3904
+RLED vcc a 220
+D1 a c LED_RED
+.end

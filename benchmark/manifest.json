@@ -1,0 +1,36 @@
+{
+  "seed": 7,
+  "n_cases": 315,
+  "by_label": {
+    "clean": 73,
+    "faulty": 242
+  },
+  "by_split": {
+    "test": 215,
+    "dev": 100
+  },
+  "by_fault_type": {
+    "wrong_value": 41,
+    "unit_error": 44,
+    "reversed": 25,
+    "open": 45,
+    "short": 38,
+    "miswire": 45,
+    "swapped_inputs": 4
+  },
+  "benign_mutations_discarded": {
+    "wrong_value": 16,
+    "unit_error": 8,
+    "short": 2,
+    "miswire": 34,
+    "reversed": 4,
+    "open": 5
+  },
+  "dev_bases": [
+    "half_wave_rectifier",
+    "inverting_amp",
+    "led_driver",
+    "rc_lowpass",
+    "voltage_divider"
+  ]
+}
