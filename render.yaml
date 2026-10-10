@@ -1,0 +1,18 @@
+# Render Blueprint: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: circuit-workbench
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false          # entered by you in the Render dashboard, never committed
+      - key: WORKBENCH_DAILY_BUDGET_USD
+        value: "3"
+      - key: WORKBENCH_QUOTA_EXTRACT
+        value: "5"
+      - key: WORKBENCH_QUOTA_CHAT
+        value: "25"
+      - key: WORKBENCH_QUOTA_DEBUG
+        value: "3"

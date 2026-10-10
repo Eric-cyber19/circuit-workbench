@@ -1,0 +1,12 @@
+.git
+.venv
+.state
+.claude
+.pytest_cache
+**/__pycache__
+*.egg-info
+web/node_modules
+web/dist
+test_images
+workbench.local.json
+.env

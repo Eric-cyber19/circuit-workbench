@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -195,8 +196,8 @@ def main(argv: list[str] | None = None) -> int:
                                    .run(Path(a.folder), a.dry_run), 0)[1])
 
     p = sub.add_parser("serve", help="run the 3D web app (API + built frontend)")
-    p.add_argument("--host", default="127.0.0.1")
-    p.add_argument("--port", type=int, default=8000)
+    p.add_argument("--host", default=os.environ.get("HOST", "127.0.0.1"))
+    p.add_argument("--port", type=int, default=int(os.environ.get("PORT", "8000")))  # hosts set PORT
     p.set_defaults(func=cmd_serve)
 
     p = sub.add_parser("debug", help="AI debugging: describe what the circuit should do")

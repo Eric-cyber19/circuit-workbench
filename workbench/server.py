@@ -109,6 +109,13 @@ async def _llm_error(request: Request, exc: LLMError):
 
 # ---------------------------------------------------------------- free endpoints
 
+@app.get("/api/health")
+def health():
+    """For the host's health check: the app is up and ngspice is installed."""
+    from .simulator import ngspice_available
+    return {"ok": True, "ngspice": ngspice_available()}
+
+
 @app.get("/api/status")
 def status(request: Request):
     return {"ai_configured": credentials_available(), **guard.status(client_ip(request))}
