@@ -379,7 +379,7 @@ function ComponentView({ g, showLabel, suspect, onHover }: { g: ComponentGeom; s
       </group>
       {showLabel && (
         <Label position={[g.center[0], g.center[1] + 0.62, g.center[2]]}>
-          <div className={`chip${suspect ? " chip-suspect" : ""}`}>
+          <div className={`chip chip-comp${suspect ? " chip-suspect" : ""}`}>
             {c.label && c.label !== valueWithUnit(c) ? <b>{c.label}</b> : null}
             {valueWithUnit(c)}
           </div>

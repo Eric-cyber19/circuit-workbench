@@ -309,3 +309,11 @@ main { grid-area: main; position: relative; padding: 14px; overflow: hidden; }
   .stage { min-height: 0; }
   .dropzone, .example, details, textarea { max-width: 100%; }
 }
+
+/* phones: keep the 3D view readable */
+@media (max-width: 860px) {
+  .chip { font-size: 10px; padding: 2px 6px; gap: 4px; }
+  .chip-comp:not(.chip-suspect) { display: none; }   /* part values: hover shows them */
+  .legend { display: none; }
+  .toolbar { top: auto; bottom: 10px; left: 10px; }
+}
