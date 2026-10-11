@@ -1,5 +1,7 @@
 # Circuit Workbench
 
+**Live demo: https://circuit-workbench-ju5j.onrender.com** (free hosting: the first visit after a quiet spell takes about a minute to wake up)
+
 An AI circuit-debugging workbench. A student uploads a small circuit and describes what it
 should do. The workbench simulates it, highlights where behavior differs from intent,
 proposes a correction, and **verifies the correction by re-simulating it** before showing it.
