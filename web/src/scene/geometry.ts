@@ -69,18 +69,17 @@ export function voltageColor(v: number, vMin: number, vMax: number): string {
 }
 
 export function buildGeometry(scene: Scene, heightScale: number, other?: Scene | null, mix = 0): Geometry {
-  // Optional before/after blend: voltages and currents are interpolated by name.
+  // Optional before/after blend. Node voltages morph smoothly by name. Parts switch from the
+  // "before" circuit to the "after" one halfway: a fix can flip or rewire a part, which
+  // changes which direction counts as positive current, so blending currents is meaningless.
   const otherV = new Map(other?.nodes.map((n) => [n.name, n.voltage]));
-  const otherI = new Map(other?.components.map((c) => [c.ref, c.current]));
   const nodes = scene.nodes.map((n) =>
     other && otherV.has(n.name) ? { ...n, voltage: n.voltage + (otherV.get(n.name)! - n.voltage) * mix } : n,
   );
-  const comps = scene.components.map((c) => {
-    if (!other || !otherI.has(c.ref)) return c;
-    const o = otherI.get(c.ref);
-    if (c.current === null || o === null || o === undefined) return c;
-    return { ...c, current: c.current + (o - c.current) * mix };
-  });
+  const known = new Set(nodes.map((n) => n.name));
+  const comps = other && mix >= 0.5
+    ? other.components.filter((c) => c.nodes.every((n) => known.has(n)))
+    : scene.components;
 
   const volts = nodes.map((n) => n.voltage).concat(other ? other.nodes.map((n) => n.voltage) : []);
   const vMin = Math.min(0, ...volts);

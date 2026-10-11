@@ -519,8 +519,9 @@ function renderBody(c: SceneComponent, L: number, mat: Mat) {
           <group>
             <mesh rotation={[0, 0, -Math.PI / 2]}>
               <cylinderGeometry args={[0.17, 0.17, 0.22, 32]} />
+              {/* no `transmission`: it renders invisible over the transparent canvas */}
               {lit
-                ? <meshPhysicalMaterial color="#ff5a5a" emissive="#ff2a2a" emissiveIntensity={1.8} transmission={0.3} roughness={0.1} toneMapped={false} />
+                ? <meshStandardMaterial color="#ff5a5a" emissive="#ff2a2a" emissiveIntensity={1.8} roughness={0.2} toneMapped={false} />
                 : mat("#fca5a5", { transparent: true, opacity: 0.85 })}
             </mesh>
             <mesh position={[0.11, 0, 0]} rotation={[0, 0, -Math.PI / 2]}>
