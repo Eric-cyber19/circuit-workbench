@@ -14,7 +14,7 @@ import anthropic
 
 from .diagnose.llm import EDIT_SCHEMA, _edits
 from .edits import EditError, apply_edits
-from .llm import DEFAULT_MODEL, FALLBACK_BETA, Usage, make_client, unescape_text
+from .llm import DEFAULT_MODEL, FALLBACK_BETA, Usage, api_errors, make_client, unescape_text
 from .netlist import Circuit
 from .scene import build_scene
 from .simulator import simulate
@@ -99,7 +99,7 @@ class CircuitChat:
         cost = 0.0
 
         for _ in range(MAX_TOOL_ROUNDS + 1):
-            with self.client.beta.messages.stream(
+            with api_errors(), self.client.beta.messages.stream(
                 model=self.model, max_tokens=16000,
                 system=[{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}],
                 messages=messages, tools=TOOLS,

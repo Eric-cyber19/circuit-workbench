@@ -17,6 +17,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 from .netlist import Circuit, NetlistError, normalize_node, parse_component
+from .safety import UnsafeNetlist, validate_circuit
 
 
 class EditError(ValueError):
@@ -60,6 +61,10 @@ def apply_edits(circuit: Circuit, edits: list[Edit]) -> Circuit:
     out = circuit.copy()
     for e in edits:
         _apply(out, e)
+    try:
+        validate_circuit(out)
+    except UnsafeNetlist as err:
+        raise EditError(str(err)) from None
     return out
 
 
