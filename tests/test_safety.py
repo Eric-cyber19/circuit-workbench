@@ -147,8 +147,9 @@ def test_chat_explains_api_failures(server, client, monkeypatch, status, words):
     import importlib
 
     import anthropic
-    # SDK 2 moved from httpx to httpx2
-    httpx = importlib.import_module("httpx2" if anthropic.__version__[0] != "1" else "httpx")
+    # the SDK moved from httpx to httpx2; use whichever one its client is built on
+    base = next(c for c in anthropic.DefaultHttpxClient.__mro__ if c.__module__.startswith("httpx"))
+    httpx = importlib.import_module(base.__module__.split(".")[0])
     from workbench.chat import CircuitChat
     http = httpx.Client(transport=httpx.MockTransport(
         lambda req: httpx.Response(status, json={"type": "error", "error": {"type": "x", "message": "x"}})))
