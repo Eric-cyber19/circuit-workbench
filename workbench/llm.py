@@ -11,6 +11,7 @@ import json
 import os
 import re
 import threading
+from contextlib import contextmanager
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Protocol
@@ -47,6 +48,21 @@ class LLMTruncated(LLMError):
     On a few hard cases the model can reason at great length without converging. Retrying
     just repeats the expense, so callers treat this as "no answer" and move on."""
     cost: float = 0.0
+
+
+@contextmanager
+def api_errors():
+    """Turn SDK exceptions into LLMError, with a message that is safe to show visitors."""
+    try:
+        yield
+    except (anthropic.AuthenticationError, anthropic.PermissionDeniedError) as e:
+        raise LLMError("Claude API rejected the credentials; check your API key") from e
+    except anthropic.RateLimitError as e:
+        raise LLMError("the Claude API is rate limiting this app; try again in a minute") from e
+    except anthropic.APIConnectionError as e:
+        raise LLMError("could not reach the Claude API; try again shortly") from e
+    except anthropic.APIStatusError as e:
+        raise LLMError(f"the Claude API returned an error (HTTP {e.status_code})") from e
 
 
 _ESCAPED_UNICODE = re.compile(r"\\u([0-9a-fA-F]{4})")
@@ -167,8 +183,8 @@ class ClaudeJSON:
         kwargs = {}
         if self.model in ("claude-opus-5", "claude-fable-5-1"):
             kwargs = {"betas": [FALLBACK_BETA], "fallbacks": "default"}
-        try:
-            # Streamed so a large max_tokens can't hit HTTP timeouts.
+        # Streamed so a large max_tokens can't hit HTTP timeouts.
+        with api_errors():
             with self.client.beta.messages.stream(
                 model=self.model,
                 max_tokens=self.max_tokens,
@@ -180,10 +196,6 @@ class ClaudeJSON:
                 **kwargs,
             ) as stream:
                 response = stream.get_final_message()
-        except anthropic.AuthenticationError as e:
-            raise LLMError("Claude API rejected the credentials; check your API key") from e
-        except anthropic.APIConnectionError as e:
-            raise LLMError(f"could not reach the Claude API: {e}") from e
 
         cost = self.usage.add(response.usage, response.model)
         if response.stop_reason == "refusal":

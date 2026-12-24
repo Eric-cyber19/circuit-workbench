@@ -1,8 +1,9 @@
 """Parse a SPICE netlist into an editable Circuit model and serialize it back.
 
 Only the top level is parsed into components. `.subckt` blocks, `.model` cards and other
-directives are kept verbatim so they round-trip unchanged. Analysis commands (`.op`, `.ac`,
-`.tran`) and `.control` blocks are stripped: the simulator generates its own.
+supported directives are kept verbatim so they round-trip unchanged. Analysis and output
+commands (`.op`, `.tran`, `.print`) and `.control` blocks are stripped: the simulator
+generates its own. Anything that could touch files is refused (see safety.py).
 """
 
 from __future__ import annotations
@@ -11,6 +12,7 @@ import copy
 import re
 from dataclasses import dataclass, field
 
+from .safety import UnsafeNetlist, validate_circuit
 from .units import try_parse_value
 
 GROUND_NAMES = {"0", "gnd"}
@@ -26,6 +28,10 @@ NODE_COUNT = {
 _RAW_TAIL = {"V", "I", "B", "E", "G", "F", "H"}
 
 ANALYSIS_DIRECTIVES = {".op", ".ac", ".tran", ".dc", ".noise", ".tf", ".sens", ".pz", ".disto"}
+
+# Output commands: harmless but pointless here, so they are dropped.
+IGNORED_DIRECTIVES = {".print", ".plot", ".probe", ".save", ".meas", ".measure", ".four",
+                      ".width", ".title", ".backanno"}
 
 PIN_NAMES = {
     "D": ["anode", "cathode"],
@@ -119,7 +125,8 @@ class Circuit:
         return out
 
     def to_spice(self, include_end: bool = True) -> str:
-        lines = [f"* {self.title}" if not self.title.startswith("*") else self.title]
+        title = " ".join(self.title.split())  # a line break here would start a new SPICE line
+        lines = [f"* {title}" if not title.startswith("*") else title]
         lines += self.directives
         lines += [c.to_line() for c in self.components]
         if include_end:
@@ -220,11 +227,11 @@ def parse_netlist(text: str) -> Circuit:
         if in_control:
             in_control = not low.startswith(".endc")
             continue
+        if line.startswith("*"):
+            continue
         if in_subckt:
             circuit.directives.append(line)
             in_subckt = not low.startswith(".ends")
-            continue
-        if line.startswith("*"):
             continue
         if low.startswith(".control"):
             in_control = True
@@ -236,7 +243,7 @@ def parse_netlist(text: str) -> Circuit:
         elif line.startswith("."):
             if low.split()[0] in ANALYSIS_DIRECTIVES:
                 circuit.analyses.append(line)
-            else:
+            elif low.split()[0] not in IGNORED_DIRECTIVES:
                 circuit.directives.append(line)
         else:
             comp = parse_component(line)
@@ -248,6 +255,10 @@ def parse_netlist(text: str) -> Circuit:
         raise NetlistError("unterminated .subckt block")
     if not circuit.components:
         raise NetlistError("netlist has no components")
+    try:
+        validate_circuit(circuit)
+    except UnsafeNetlist as e:
+        raise NetlistError(str(e)) from None
     return circuit
 
 

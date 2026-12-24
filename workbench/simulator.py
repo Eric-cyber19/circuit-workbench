@@ -17,6 +17,7 @@ from pathlib import Path
 import numpy as np
 
 from .netlist import Circuit
+from .safety import validate_circuit
 from .units import parse_value
 
 STANDARD_LIB = Path(__file__).parent / "models" / "standard.lib"
@@ -171,6 +172,7 @@ def build_deck(circuit: Circuit, analyses: Analyses, stability_probe: bool = Fal
     stab.txt), so the caller can tell a stable operating point from an unstable one.
     nodeset: initial guesses for the DC solution (used to land on the latched state).
     """
+    validate_circuit(circuit)  # last line of defense: every simulation goes through here
     probes = _probe_vectors(circuit)
     node_vecs = [f"v({n})" for n in circuit.nodes()]
     device_vecs = [p for p in probes if p.startswith("@")]
@@ -239,6 +241,12 @@ def _errors_from_log(log: str) -> list[str]:
     return errs
 
 
+def _simulator_env() -> dict[str, str]:
+    """ngspice has no business seeing API keys."""
+    secret = ("KEY", "TOKEN", "SECRET", "PASSWORD")
+    return {k: v for k, v in os.environ.items() if not any(s in k.upper() for s in secret)}
+
+
 def _run(exe: str, deck: str, analyses: Analyses, timeout: float,
          want_stab: bool) -> tuple[SimResult, dict[str, float] | None]:
     with tempfile.TemporaryDirectory(prefix="wb_sim_") as tmp:
@@ -247,7 +255,7 @@ def _run(exe: str, deck: str, analyses: Analyses, timeout: float,
         (tmpdir / "deck.cir").write_text(deck, encoding="ascii", errors="replace")
         try:
             proc = subprocess.run([exe, "-b", "deck.cir"], cwd=tmpdir, capture_output=True,
-                                  text=True, timeout=timeout)
+                                  text=True, timeout=timeout, env=_simulator_env())
             log = proc.stdout + proc.stderr
         except subprocess.TimeoutExpired:
             return SimResult(ok=False, errors=[f"simulation timed out after {timeout:g}s"]), None

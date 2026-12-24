@@ -45,6 +45,11 @@ class SpendGuard:
     def _today() -> str:
         return dt.datetime.now(dt.timezone.utc).date().isoformat()
 
+    def _roll_over(self) -> None:
+        """Start a fresh day if the date changed. Call with the lock held."""
+        if self._state["day"] != self._today():
+            self._state = {"day": self._today(), "spent": 0.0, "visitors": {}}
+
     def _load(self) -> dict:
         try:
             state = json.loads(self.path.read_text())
@@ -67,8 +72,7 @@ class SpendGuard:
     def check(self, action: str, ip: str) -> None:
         """Raise LimitExceeded if this visitor may not run `action` now."""
         with self._lock:
-            if self._state["day"] != self._today():
-                self._state = {"day": self._today(), "spent": 0.0, "visitors": {}}
+            self._roll_over()
             if self._state["spent"] >= self.daily_budget:
                 raise LimitExceeded("The demo has used today's AI budget. The 3D viewer, "
                                     "examples and simulation still work; AI features "
@@ -80,6 +84,7 @@ class SpendGuard:
 
     def record(self, action: str, ip: str, cost_usd: float) -> None:
         with self._lock:
+            self._roll_over()
             v = self._state["visitors"].setdefault(self._visitor_key(ip), {})
             v[action] = v.get(action, 0) + 1
             self._state["spent"] = round(self._state["spent"] + cost_usd, 6)
@@ -87,6 +92,7 @@ class SpendGuard:
 
     def status(self, ip: str) -> dict:
         with self._lock:
+            self._roll_over()
             used = self._state["visitors"].get(self._visitor_key(ip), {})
             return {
                 "budget_remaining_today": max(0.0, round(self.daily_budget - self._state["spent"], 4)),

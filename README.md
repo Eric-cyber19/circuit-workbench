@@ -79,9 +79,13 @@ The AI endpoints spend real money, so the server enforces two limits, both persi
 |---|---|
 | `WORKBENCH_DAILY_BUDGET_USD`: total AI spend per day; when reached, AI features pause until tomorrow while the viewer, examples and simulation keep working | 3 |
 | `WORKBENCH_QUOTA_EXTRACT` / `_CHAT` / `_DEBUG`: per-visitor daily quotas (IPs are hashed) | 5 / 25 / 3 |
-| `WORKBENCH_TRUST_PROXY=1`: take the client IP from `X-Forwarded-For` behind a proxy | off |
+| `WORKBENCH_TRUST_PROXY=1`: behind a proxy, take the client IP from `CF-Connecting-IP` (Cloudflare, Render), else the last `X-Forwarded-For` entry | off |
 
 Also set a spend limit in the Anthropic Console as a hard ceiling outside the app.
+
+Netlists from visitors and AI-proposed edits are checked against an allowlist before they
+reach ngspice (`workbench/safety.py`): no file access, no `.control` commands. ngspice also
+runs without the server's API keys in its environment.
 Measured costs: a screenshot read is about $0.08, a chat answer $0.01–0.03, and a debug
 run about $0.05–0.08.
 

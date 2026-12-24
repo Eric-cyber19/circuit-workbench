@@ -72,10 +72,20 @@ def _inside(base: Path, *parts: str) -> Path:
 
 
 def client_ip(request: Request) -> str:
+    """The visitor's address, for quotas.
+
+    Proxies append to X-Forwarded-For, so its first entries are whatever the visitor sent
+    and can't be trusted. Render sits behind Cloudflare, which overwrites CF-Connecting-IP.
+    Without that header, use the last entry: at worst visitors share a quota, but nobody
+    can invent a new address to escape theirs.
+    """
     if os.environ.get("WORKBENCH_TRUST_PROXY") == "1":
-        fwd = request.headers.get("x-forwarded-for")
-        if fwd:
-            return fwd.split(",")[0].strip()
+        ip = request.headers.get("cf-connecting-ip", "").strip()
+        if ip:
+            return ip
+        fwd = ",".join(request.headers.getlist("x-forwarded-for"))
+        if fwd.strip(", "):
+            return fwd.strip(", ").split(",")[-1].strip()
     return request.client.host if request.client else "unknown"
 
 
